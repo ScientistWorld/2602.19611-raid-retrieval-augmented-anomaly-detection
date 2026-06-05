@@ -3,22 +3,22 @@
     "synthetic_texture_smoke": {
       "results": {
         "flat_retrieval": {
-          "image_auroc": 100.0,
-          "image_ap": 100.0,
-          "image_f1max": 100.0,
-          "pixel_auroc": 98.50767446451486,
-          "pixel_ap": 71.95869208344911,
-          "pixel_f1max": 68.88888888888889,
+          "image_auroc": 56.640625,
+          "image_ap": 66.63244009782912,
+          "image_f1max": 66.66666666666666,
+          "pixel_auroc": 46.94105774213785,
+          "pixel_ap": 1.5569011911078592,
+          "pixel_f1max": 3.5674470457079153,
           "retrieval_candidates_per_patch": 9216,
           "train_images": 36
         },
         "raid_repro": {
-          "image_auroc": 48.828125,
-          "image_ap": 49.78049065874677,
-          "image_f1max": 66.66666666666666,
-          "pixel_auroc": 45.46780919948672,
-          "pixel_ap": 1.7991527068832078,
-          "pixel_f1max": 4.675939627108612,
+          "image_auroc": 53.125,
+          "image_ap": 33.52973104304435,
+          "image_f1max": 68.08510638297872,
+          "pixel_auroc": 45.25455219318723,
+          "pixel_ap": 1.3904978570966446,
+          "pixel_f1max": 3.2252756294224123,
           "retrieval_candidates_per_patch": 8,
           "train_images": 36
         }
