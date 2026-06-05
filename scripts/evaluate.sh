@@ -5,20 +5,31 @@ cd /home/user
 mkdir -p scoring
 rm -f scoring/scores.json
 
+DATASET_ROOT="${DATASET_ROOT:-data/synthetic_textures}"
+EXPERIMENT="${EXPERIMENT:-synthetic_texture_smoke}"
+FOUND=0
+
 if [ -f outputs/flat_retrieval/predictions.jsonl ]; then
+  FOUND=$((FOUND + 1))
   python -m eval.evaluate_outputs \
-    --dataset-root data/synthetic_textures \
-    --experiment synthetic_texture_smoke \
+    --dataset-root "$DATASET_ROOT" \
+    --experiment "$EXPERIMENT" \
     --method-name flat_retrieval \
     --predictions outputs/flat_retrieval/predictions.jsonl \
     --scores scoring/scores.json
 fi
 
 if [ -f outputs/raid_repro/predictions.jsonl ]; then
+  FOUND=$((FOUND + 1))
   python -m eval.evaluate_outputs \
-    --dataset-root data/synthetic_textures \
-    --experiment synthetic_texture_smoke \
+    --dataset-root "$DATASET_ROOT" \
+    --experiment "$EXPERIMENT" \
     --method-name raid_repro \
     --predictions outputs/raid_repro/predictions.jsonl \
     --scores scoring/scores.json
+fi
+
+if [ "$FOUND" -eq 0 ]; then
+  echo "No prediction artifacts found under outputs/flat_retrieval or outputs/raid_repro" >&2
+  exit 2
 fi

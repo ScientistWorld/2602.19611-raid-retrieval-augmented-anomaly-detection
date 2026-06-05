@@ -2,8 +2,23 @@
 set -euo pipefail
 
 cd /home/user
-python -m data.synthetic_textures --root data/synthetic_textures
+rm -rf outputs/flat_retrieval outputs/raid_repro scoring/scores.json
+python -m data.mvtec --root data/mvtec_ad --category bottle
+
+export DATASET_KIND=mvtec
+export DATASET_ROOT=data/mvtec_ad
+export EXPERIMENT=mvtec_bottle_dinov2
+export EXTRACTOR=dinov2
+export IMAGE_SIZE=224
+export TRAIN_LIMIT=40
+export TEST_LIMIT=40
+export SEMANTIC_PROTOTYPES=16
+export K_SEMANTIC=5
+export K_INSTANCES=50
+export RAID_EPOCHS=8
+export RAID_BATCH_SIZE=4
+
 bash scripts/baseline.sh
-RAID_EPOCHS=80 RAID_BATCH_SIZE=4 bash scripts/method.sh
+bash scripts/method.sh
 bash scripts/evaluate.sh
 python validate.py --compare

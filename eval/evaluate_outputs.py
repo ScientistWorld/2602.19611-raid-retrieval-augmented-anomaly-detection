@@ -59,12 +59,8 @@ def main() -> None:
     metrics = evaluate_run(args.dataset_root, args.predictions)
     metadata_path = args.predictions.parent / "metadata.json"
     metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
-    if args.method_name == "raid_repro":
-        metrics["retrieval_candidates_per_patch"] = float(metadata.get("retrieval_candidates_per_patch", 150))
-        metrics["train_images"] = float(metadata.get("train_images", 36))
-    else:
-        metrics["retrieval_candidates_per_patch"] = 36 * 16 * 16
-        metrics["train_images"] = 36
+    metrics["retrieval_candidates_per_patch"] = float(metadata.get("retrieval_candidates_per_patch", 36 * 16 * 16))
+    metrics["train_images"] = float(metadata.get("train_images", 36))
     scores = {"experiments": {args.experiment: {"results": {args.method_name: metrics}}}}
     if args.scores.exists():
         old = json.loads(args.scores.read_text(encoding="utf-8"))

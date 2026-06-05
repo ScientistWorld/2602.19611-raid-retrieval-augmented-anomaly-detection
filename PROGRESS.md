@@ -84,3 +84,4 @@ This strengthens `core_claim`: the reproduced RAID hierarchy and guided cost-vol
 ## Issues
 
 - The official RAID scripts hardcode device IDs and local dataset paths, so the environment uses a separate wrapper instead of running those scripts directly.
+- Continuation audit found the prior `core_claim` was too weak because it used synthetic data and deterministic patch statistics. The workspace now includes a real MVTec bottle + frozen DINOv2-small path, and the next scheduler job evaluates that setting.

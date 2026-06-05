@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
-test: false
-milestone: core_claim
-notes: "Reproduced RAID core claim on the packaged synthetic texture smoke benchmark. Validation passed; scores show RAID improves pixel AUROC/AP while using 150 retrieval candidates per patch versus 9216 for flat retrieval."
+test: true
+milestone: method_runs
+notes: "Audit found prior core_claim was synthetic/stat-feature only. Submit GPU test job for real MVTec bottle with frozen DINOv2-small tokens, flat retrieval baseline, RAID hierarchical retrieval + guided MoE, and independent evaluation."

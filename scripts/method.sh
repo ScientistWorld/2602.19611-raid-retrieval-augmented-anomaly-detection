@@ -3,7 +3,15 @@ set -euo pipefail
 
 cd /home/user
 python -m method.raid_repro.run \
-  --dataset-root data/synthetic_textures \
+  --dataset "${DATASET_KIND:-synthetic}" \
+  --dataset-root "${DATASET_ROOT:-data/synthetic_textures}" \
   --output-dir outputs/raid_repro \
+  --extractor "${EXTRACTOR:-stats}" \
+  --image-size "${IMAGE_SIZE:-224}" \
+  --semantic-prototypes "${SEMANTIC_PROTOTYPES:-16}" \
+  --k-semantic "${K_SEMANTIC:-5}" \
+  --k-instances "${K_INSTANCES:-150}" \
+  --train-limit "${TRAIN_LIMIT:-0}" \
+  --test-limit "${TEST_LIMIT:-0}" \
   --epochs "${RAID_EPOCHS:-4}" \
   --batch-size "${RAID_BATCH_SIZE:-4}"

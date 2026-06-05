@@ -9,8 +9,9 @@ from PIL import Image
 import torch
 import torch.nn.functional as F
 
+from data.mvtec import prepare_mvtec
 from data.synthetic_textures import generate_dataset, synthesize_defect
-from method.raid_repro.model import GuidedCostMoE, PatchFeatureExtractor, build_index, retrieve_cost_volume
+from method.raid_repro.model import DinoV2FeatureExtractor, GuidedCostMoE, PatchFeatureExtractor, build_index, retrieve_cost_volume
 
 
 def _load_manifest(root: Path, split: str) -> list[dict[str, object]]:
@@ -57,15 +58,28 @@ def _synthetic_training_batch(
 
 
 def train_and_predict(args: argparse.Namespace) -> None:
-    if not (args.dataset_root / "manifest.json").exists():
+    if args.dataset == "mvtec":
+        prepare_mvtec(args.mvtec_archive, args.dataset_root, args.mvtec_category)
+    elif not (args.dataset_root / "manifest.json").exists():
         generate_dataset(args.dataset_root, size=args.image_size, seed=args.seed)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(args.seed)
-    extractor = PatchFeatureExtractor(dim=args.token_dim).to(device).eval()
+    if args.extractor == "dinov2":
+        extractor = DinoV2FeatureExtractor(str(args.dinov2_dir)).to(device).eval()
+        args.token_dim = 384
+    else:
+        extractor = PatchFeatureExtractor(dim=args.token_dim).to(device).eval()
     train_records = _load_manifest(args.dataset_root, "train")
     val_records = _load_manifest(args.dataset_root, "val")
     test_records = _load_manifest(args.dataset_root, "test")
+    if args.train_limit:
+        train_records = train_records[: args.train_limit]
+    if args.test_limit:
+        normal = [r for r in test_records if int(r["label"]) == 0]
+        anomalous = [r for r in test_records if int(r["label"]) == 1]
+        half = max(1, args.test_limit // 2)
+        test_records = normal[:half] + anomalous[: max(1, args.test_limit - half)]
 
     with torch.no_grad():
         train_cls, train_patch, grid = _extract_batch(extractor, args.dataset_root, train_records, args.image_size, device)
@@ -119,6 +133,8 @@ def train_and_predict(args: argparse.Namespace) -> None:
                 "semantic_prototypes": args.semantic_prototypes,
                 "semantic_candidates_per_patch": args.k_semantic,
                 "train_images": len(train_records),
+                "extractor": args.extractor,
+                "dataset": args.dataset,
             },
             indent=2,
         ),
@@ -145,8 +161,15 @@ def train_and_predict(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", choices=["synthetic", "mvtec"], default="synthetic")
     parser.add_argument("--dataset-root", type=Path, default=Path("data/synthetic_textures"))
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/raid_repro"))
+    parser.add_argument("--extractor", choices=["stats", "dinov2"], default="stats")
+    parser.add_argument("--dinov2-dir", type=Path, default=Path("data/downloads/dinov2-small"))
+    parser.add_argument("--mvtec-archive", type=Path, default=Path("data/downloads/mvtec_ad/mvtec_anomaly_detection.tar.xz"))
+    parser.add_argument("--mvtec-category", default="bottle")
+    parser.add_argument("--train-limit", type=int, default=0)
+    parser.add_argument("--test-limit", type=int, default=0)
     parser.add_argument("--image-size", type=int, default=224)
     parser.add_argument("--token-dim", type=int, default=64)
     parser.add_argument("--semantic-prototypes", type=int, default=16)

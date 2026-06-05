@@ -3,3 +3,7 @@
 ## synthetic_texture_smoke
 
 This experiment checks whether a method can localize and score localized defects on structured normal textures. It compares a flat nearest-neighbor retrieval baseline against the RAID reproduction under the same training images and output format. The efficiency constraint records how many candidate normal tokens each query patch searches.
+
+## mvtec_bottle_dinov2
+
+This experiment checks the same anomaly-localization goal on a real industrial category from MVTec AD using frozen DINOv2 image tokens. It is the primary path for restoring `core_claim` because it removes the synthetic-data and hand-built-feature substitutions from the smoke run.

@@ -6,6 +6,8 @@ uv pip install --system \
   pillow \
   torch \
   torchvision \
+  transformers \
+  safetensors \
   scikit-learn \
   scikit-image \
   tqdm \

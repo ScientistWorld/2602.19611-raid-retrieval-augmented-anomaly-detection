@@ -62,6 +62,36 @@ class PatchFeatureExtractor(nn.Module):
         return l2_normalize(cls), l2_normalize(patches), (h, w)
 
 
+class DinoV2FeatureExtractor(nn.Module):
+    """Frozen DINOv2 ViT token extractor used by the paper."""
+
+    def __init__(self, model_dir: str = "data/downloads/dinov2-small") -> None:
+        super().__init__()
+        from transformers import Dinov2Model
+
+        self.model = Dinov2Model.from_pretrained(model_dir, local_files_only=True)
+        self.model.eval()
+        for param in self.model.parameters():
+            param.requires_grad_(False)
+        mean = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
+        std = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
+        self.register_buffer("mean", mean)
+        self.register_buffer("std", std)
+
+    @torch.no_grad()
+    def forward(self, images: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, tuple[int, int]]:
+        patch = 14
+        h = images.shape[-2] // patch
+        w = images.shape[-1] // patch
+        images = images[..., : h * patch, : w * patch]
+        images = (images - self.mean) / self.std
+        out = self.model(pixel_values=images)
+        tokens = out.last_hidden_state
+        cls = tokens[:, 0]
+        patches = tokens[:, 1 : 1 + h * w]
+        return l2_normalize(cls), l2_normalize(patches), (h, w)
+
+
 @dataclass
 class RetrievalIndex:
     class_prototypes: torch.Tensor

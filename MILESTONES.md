@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -10,5 +10,9 @@
 - RAID improved pixel AUROC from 60.21 to 72.96 and pixel AP from 2.15 to 3.23 while reducing retrieval candidates from 9216 to 150 per patch.
 - The reproduction uses synthetic textured anomaly data and compact deterministic patch features; real MVTec/VisA data with DINOv2 remains future scale-up work.
 
+### [2026-06-05 04:31] - method_runs
+- Continuation audit found the prior `core_claim` relied on synthetic data and deterministic feature statistics rather than the paper's DINOv2 feature setting.
+- Added a real MVTec bottle experiment path with frozen DINOv2-small tokens and prepared a scheduler job to test the RAID pipeline on real industrial data.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Continuing from audited milestone `method_runs`; next job targets `core_claim` on real MVTec bottle data.
