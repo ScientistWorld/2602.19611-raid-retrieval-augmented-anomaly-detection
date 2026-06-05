@@ -11,4 +11,4 @@ Outputs:
 - A prediction artifact with one record per test image.
 - Each record must contain the image path, an image-level anomaly score, and a dense anomaly score map.
 
-The smoke benchmark in this workspace uses deterministic textured synthetic data because a verified direct MVTec AD archive URL was not available during this turn. The task remains non-trivial: anomalies are localized texture/color disruptions on structured normal textures.
+The primary benchmark in this workspace uses the MVTec AD bottle category with a verified Hugging Face mirror of the public MVTec AD archive. A deterministic synthetic texture benchmark remains available as a lightweight smoke setting, but it is not the primary target.

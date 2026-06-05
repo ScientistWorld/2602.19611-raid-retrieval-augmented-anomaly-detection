@@ -6,6 +6,6 @@ Metrics:
 - `image_auroc`, `image_ap`, `image_f1max`: image-level detection quality.
 - `pixel_auroc`, `pixel_ap`, `pixel_f1max`: pixel-level localization quality.
 - `retrieval_candidates_per_patch`: hardware-independent retrieval-efficiency constraint.
-- `train_images`: resource constraint for the smoke experiment.
+- `train_images`: resource constraint for the active benchmark.
 
 The primary metric is `pixel_auroc`. Benefit metrics should improve while keeping retrieval candidates and training images fixed or lower.
