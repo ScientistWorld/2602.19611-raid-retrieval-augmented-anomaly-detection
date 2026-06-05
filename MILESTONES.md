@@ -29,5 +29,10 @@
 - RAID kept the 150-candidate constraint but pixel AUROC fell to 95.95, so conservative residual scaling did not improve the expanded setting.
 - Added a hierarchical-retrieval ablation output to diagnose whether the top-K hierarchy or the guided filter is limiting expanded real-data performance.
 
+### [2026-06-05 05:39] - core_claim
+- Diagnostic run completed method computation but failed final validation because the non-paper `raid_hierarchical` ablation was written into `scores.json`.
+- Full guided RAID scored image AUROC 99.84 and pixel AUROC 97.19 with 150 candidates; raw hierarchical retrieval scored pixel AUROC 97.89 and pixel F1 71.38 but weaker image AUROC 78.97.
+- Fixed the scoring contract so diagnostics go to `scoring/diagnostics.json` and paper-comparable results remain in `scoring/scores.json`.
+
 ## Stop Justification
 - Current environment reaches `core_claim` on real MVTec bottle data. Further jobs target stronger coverage and more paper-like hyperparameters.

@@ -4,6 +4,7 @@ set -euo pipefail
 cd /home/user
 mkdir -p scoring
 rm -f scoring/scores.json
+rm -f scoring/diagnostics.json
 
 DATASET_ROOT="${DATASET_ROOT:-data/synthetic_textures}"
 EXPERIMENT="${EXPERIMENT:-synthetic_texture_smoke}"
@@ -36,7 +37,7 @@ if [ -f outputs/raid_hierarchical/predictions.jsonl ]; then
     --experiment "$EXPERIMENT" \
     --method-name raid_hierarchical \
     --predictions outputs/raid_hierarchical/predictions.jsonl \
-    --scores scoring/scores.json
+    --scores scoring/diagnostics.json
 fi
 
 if [ "$FOUND" -eq 0 ]; then

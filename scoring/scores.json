@@ -21,16 +21,6 @@
           "pixel_f1max": 65.91093117408907,
           "retrieval_candidates_per_patch": 150.0,
           "train_images": 80.0
-        },
-        "raid_hierarchical": {
-          "image_auroc": 78.96825396825396,
-          "image_ap": 89.0725458747613,
-          "image_f1max": 90.0,
-          "pixel_auroc": 97.89382729845077,
-          "pixel_ap": 68.62666684713876,
-          "pixel_f1max": 71.38437741686002,
-          "retrieval_candidates_per_patch": 150.0,
-          "train_images": 80.0
         }
       }
     }

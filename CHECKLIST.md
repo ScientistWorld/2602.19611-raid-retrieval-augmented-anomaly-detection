@@ -17,4 +17,5 @@
 - [x] Analyze scores and update milestone to `core_claim`.
 - [x] Run expanded MVTec bottle + DINOv2 job with paper-like K=150 settings.
 - [x] Run stabilized expanded MVTec bottle + DINOv2 job with conservative guided-filter residual.
-- [ ] Run expanded MVTec bottle diagnostic with raw hierarchical-retrieval ablation.
+- [x] Run expanded MVTec bottle diagnostic with raw hierarchical-retrieval ablation.
+- [ ] Validate fixed diagnostic scoring contract inside the container.

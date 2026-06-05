@@ -89,6 +89,16 @@ Ninth scheduler job completed the conservative residual-scale rerun:
 
 The lower learning rate and smaller residual did not improve the expanded setting; longer training appears to overfit synthetic self-supervised defects and still harms pixel ranking on real anomalies. The next run adds a `raid_hierarchical` diagnostic artifact that scores the hierarchical top-K retrieval map before the guided filter, while also retrying the full guided model with shorter training and a smaller residual.
 
+Tenth scheduler job ran the diagnostic configuration but exited with code 1 only because `validate.py --compare` rejected the extra `raid_hierarchical` method in `scores.json`. The computation itself completed and produced useful metrics:
+
+| Method | Image AUROC | Pixel AUROC | Pixel AP | Pixel F1max | Retrieval candidates / patch |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| flat_retrieval | 100.00 | 98.70 | 75.38 | 76.21 | 20480 |
+| raid_repro | 99.84 | 97.19 | 68.69 | 65.91 | 150 |
+| raid_hierarchical diagnostic | 78.97 | 97.89 | 68.63 | 71.38 | 150 |
+
+The diagnostic shows the constrained hierarchy preserves stronger pixel F1 than the learned filter, while the full guided model recovers image-level ranking. `scripts/evaluate.sh` now writes paper-comparable methods to `scoring/scores.json` and the non-paper diagnostic ablation to `scoring/diagnostics.json`, so `validate.py --compare` remains a strict paper-reference check.
+
 ## Deviations From Paper
 
 - Real MVTec AD now uses a verified HuggingFace-hosted archive fetched into `data/downloads/mvtec_ad`; the runnable real-data reproduction uses the bottle category rather than all MVTec categories.
@@ -102,6 +112,7 @@ The lower learning rate and smaller residual did not improve the expanded settin
 - The sixth job raised K to the paper's 150-candidate default and trained longer on synthetic data; the seventh job moved the core claim to real MVTec bottle data with DINOv2-small but used 40 train images, 40 test images, 16 semantic prototypes, 50 retrieved instances, and 8 filter epochs.
 - The eighth job used the paper-like 80 train images, all bottle test images, 50 semantic prototypes, and 150 retrieved instances. It preserves the retrieval constraint but trails exhaustive retrieval, so the next job reduces the learned residual magnitude rather than changing the retrieval procedure.
 - The ninth job showed that conservative residual scaling plus longer training worsens the expanded setting. The next job records both full guided RAID and a raw hierarchical-retrieval ablation to identify whether the learned filter or top-K hierarchy is responsible.
+- The tenth job exposed a scoring-contract issue rather than a method failure. The diagnostic ablation is now kept out of `scores.json` because there is no paper reference row for it.
 
 ## What Remains
 
