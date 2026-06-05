@@ -34,7 +34,7 @@
           "pixel_auroc": 98.6,
           "pixel_ap": 71.7,
           "pixel_f1max": 70.0,
-          "retrieval_candidates_per_patch": 8,
+          "retrieval_candidates_per_patch": 150,
           "train_images": 36
         }
       }

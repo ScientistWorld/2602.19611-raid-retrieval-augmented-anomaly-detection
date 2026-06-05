@@ -9,5 +9,6 @@
 - [x] Add scoring reference and target docs.
 - [x] Run scheduler smoke job.
 - [x] Run corrected RAID filter smoke job.
-- [ ] Run deterministic-feature RAID smoke job.
+- [x] Run deterministic-feature RAID smoke job.
+- [ ] Run larger-K RAID smoke job with sparse-mask loss.
 - [ ] Analyze scores and update milestone.

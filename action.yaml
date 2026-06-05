@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Third GPU smoke job: rerun RAID with deterministic patch-statistic features, moderated synthetic defects, cost-volume prior, per-pixel focal loss, and 20 epochs."
+notes: "Fourth GPU smoke job: larger hierarchical retrieval K=64 plus positive-weighted focal BCE and Dice loss for sparse anomaly masks."

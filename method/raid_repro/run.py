@@ -70,11 +70,15 @@ def train_and_predict(args: argparse.Namespace) -> None:
             query = patches.transpose(1, 2).reshape(len(batch_records), args.token_dim, *grid)
             labels = torch.stack([_load_mask(args.dataset_root, r, grid, args.image_size) for r in batch_records]).to(device)
             logits, weights = model(query, semantic, cost)
-            bce = F.binary_cross_entropy_with_logits(logits, labels, reduction="none")
+            pos = labels.sum().clamp_min(1.0)
+            neg = (labels.numel() - labels.sum()).clamp_min(1.0)
+            pos_weight = (neg / pos).clamp(max=40.0)
+            bce = F.binary_cross_entropy_with_logits(logits, labels, reduction="none", pos_weight=pos_weight)
             prob = torch.sigmoid(logits)
             focal = (0.25 * labels + 0.75 * (1 - labels)) * (prob - labels).abs().pow(2.0) * bce
+            dice = 1.0 - (2.0 * (prob * labels).sum() + 1.0) / (prob.sum() + labels.sum() + 1.0)
             balance = ((weights.mean(dim=(0, 2, 3)) - 1.0 / weights.shape[1]) ** 2).mean()
-            loss = focal.mean() + 0.005 * balance
+            loss = focal.mean() + 0.5 * dice + 0.005 * balance
             opt.zero_grad()
             loss.backward()
             opt.step()
@@ -82,6 +86,18 @@ def train_and_predict(args: argparse.Namespace) -> None:
         print(f"epoch={epoch + 1} loss={total / max(1, len(train_eval)):.6f}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    (args.output_dir / "metadata.json").write_text(
+        json.dumps(
+            {
+                "retrieval_candidates_per_patch": args.k_instances,
+                "semantic_prototypes": args.semantic_prototypes,
+                "semantic_candidates_per_patch": args.k_semantic,
+                "train_images": len(train_records),
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     ckpt = {
         "model": model.state_dict(),
         "grid": grid,
@@ -107,9 +123,9 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/raid_repro"))
     parser.add_argument("--image-size", type=int, default=224)
     parser.add_argument("--token-dim", type=int, default=64)
-    parser.add_argument("--semantic-prototypes", type=int, default=8)
-    parser.add_argument("--k-semantic", type=int, default=3)
-    parser.add_argument("--k-instances", type=int, default=8)
+    parser.add_argument("--semantic-prototypes", type=int, default=16)
+    parser.add_argument("--k-semantic", type=int, default=5)
+    parser.add_argument("--k-instances", type=int, default=64)
     parser.add_argument("--hidden", type=int, default=64)
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=4)

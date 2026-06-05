@@ -18,3 +18,8 @@
 - Second scheduler job completed with exit code 0.
 - Residual anchoring fixed map calibration, but both baseline and RAID remained near random on subtler defects.
 - Identified the compact random feature extractor as the main blocker and replaced it with deterministic patch statistics for the next run.
+
+### [2026-06-05 03:55] - method_runs
+- Third scheduler job completed with exit code 0.
+- Deterministic features improved the flat retrieval baseline to 60.2 pixel AUROC, but RAID stayed at 45.4 pixel AUROC.
+- Increased hierarchical retrieval to 64 instance candidates per patch and added sparse-mask Dice/positive-weighted focal loss for the next run.
