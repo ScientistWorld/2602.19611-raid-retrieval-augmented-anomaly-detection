@@ -53,6 +53,15 @@ Fifth scheduler smoke job completed after on-the-fly synthetic filter training:
 
 This reaches `core_claim` on the smoke benchmark: the RAID retrieval/filter method improves the primary pixel-localization metric and pixel AP while using far fewer retrieval candidates. The result is still weak at image level, so the next run increases K to the paper's 150-candidate default and trains longer.
 
+Sixth scheduler smoke job completed with the paper-default 150 retrieved instances and 80 epochs of self-supervised filter training:
+
+| Method | Image AUROC | Pixel AUROC | Pixel AP | Retrieval candidates / patch |
+| --- | ---: | ---: | ---: | ---: |
+| flat_retrieval | 57.03 | 60.21 | 2.15 | 9216 |
+| raid_repro | 61.72 | 72.96 | 3.23 | 150 |
+
+This strengthens `core_claim`: the reproduced RAID hierarchy and guided cost-volume filter improves image AUROC, pixel AUROC, pixel AP, and pixel F1 on the synthetic smoke benchmark while keeping the retrieval candidate constraint at 150 candidates per patch instead of an exhaustive 9216-patch bank.
+
 ## Deviations From Paper
 
 - Real MVTec AD download is unresolved: a tested mydrive archive URL returned 404 on 2026-06-05. The first job therefore uses deterministic synthetic textured anomaly data.
@@ -62,14 +71,15 @@ This reaches `core_claim` on the smoke benchmark: the RAID retrieval/filter meth
 - After the second job, the smoke extractor was changed from random frozen convolutions to deterministic patch statistics. This is still a scale substitute for DINOv2 tokens, not a substitute for RAID's retrieval-and-filter algorithm.
 - After the third job, the retrieval candidate count was raised toward the paper's larger top-K setting and the filter loss now combines positive-weighted focal BCE with Dice loss for sparse masks.
 - After the fourth job, filter training was moved to on-the-fly synthetic anomalies generated from normal training images.
-- After the fifth job, the compact method reached `core_claim` on synthetic data; the next run raises K to the paper's 150-candidate default.
+- After the fifth job, the compact method reached `core_claim` on synthetic data.
+- The sixth job raised K to the paper's 150-candidate default and trained longer; this improved the core metric margin, but the reproduction still uses synthetic data and compact deterministic features rather than real MVTec/VisA images with DINOv2.
 
 ## What Remains
 
-- Improve image-level scoring and margin over flat retrieval.
+- Improve image-level AP and close the gap to full paper-scale performance.
 - Acquire a verified public MVTec or VisA dataset URL and run the method on a real benchmark category.
 - Replace the compact feature extractor with local DINOv2-small weights for a closer reproduction.
-- Expand from `method_runs` toward `core_claim` once the smoke job returns valid metrics.
+- Expand beyond `core_claim` by adding real-data categories, DINOv2 features, and additional paper baselines.
 
 ## Issues
 

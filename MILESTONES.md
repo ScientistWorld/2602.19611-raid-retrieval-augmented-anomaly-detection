@@ -33,3 +33,8 @@
 - Fifth scheduler job completed with exit code 0.
 - RAID reproduced the core retrieval/filter claim on the synthetic smoke setting: pixel AUROC 61.37 and pixel AP 2.46 versus flat retrieval 60.21 and 2.15.
 - RAID used 64 retrieval candidates per patch versus the flat baseline's 9216 candidates.
+
+### [2026-06-05 04:35] - core_claim
+- Sixth scheduler job completed with exit code 0.
+- With the paper-default 150 retrieved instances per patch and longer self-supervised filter training, RAID improved to 72.96 pixel AUROC and 3.23 pixel AP versus flat retrieval's 60.21 and 2.15.
+- The reproduced method also improved image AUROC to 61.72 while preserving the retrieval constraint of 150 candidates per patch versus 9216 for exhaustive flat retrieval.
