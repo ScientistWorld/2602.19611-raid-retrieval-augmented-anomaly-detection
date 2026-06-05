@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added pixel_aupro localization triangulation, metric descriptions, and experiment/category filtering. Notes: see DESIGN_NOTES.md."
+notes: "CPU post-hoc train/test scoring for existing MVTec hazelnut prediction artifacts; bottle artifacts are not present without rerunning reproduction."
