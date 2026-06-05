@@ -10,6 +10,9 @@ instance retrieval hierarchy, uses query CLS tokens for class selection, passes
 that hierarchy into cost-volume retrieval, and aligns the training objective
 with the paper's focal-plus-balance loss. Job `515cd7bf-48e` validated this
 stricter implementation on real MVTec bottle data, restoring `core_claim`.
+Job `d2b2b1fe-b0f` then ran the same pipeline on bottle and hazelnut, reaching
+`core_claim_plus` by demonstrating the constrained RAID retrieval/localization
+claim on an additional real MVTec category.
 
 ## What Works
 
@@ -28,6 +31,17 @@ Strict class-aware RAID job `515cd7bf-48e` completed on real MVTec AD bottle ima
 | raid_hierarchical diagnostic | 78.97 | 97.89 | 68.63 | 71.38 | 150 |
 
 This supports `core_claim`: the runnable implementation now includes RAID's class-guided hierarchy, semantic/instance retrieval, cost volume, guided MoE filter, and self-supervised focal-plus-balance training, and it preserves strong detection while using 136x fewer retrieval candidates than exhaustive flat retrieval. The raw hierarchy remains stronger than the learned filter for pixel F1/AP, so future improvements should focus on guided-filter training and aggregation.
+
+Multi-category job `d2b2b1fe-b0f` completed the same DINOv2/MVTec protocol on bottle and hazelnut with accumulated scoring:
+
+| Experiment | Method | Image AUROC | Pixel AUROC | Pixel AP | Pixel F1max | Retrieval candidates / patch |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| mvtec_bottle_dinov2 | flat_retrieval | 100.00 | 98.70 | 75.38 | 76.21 | 20480 |
+| mvtec_bottle_dinov2 | raid_repro | 98.57 | 96.41 | 61.83 | 63.06 | 150 |
+| mvtec_hazelnut_dinov2 | flat_retrieval | 99.71 | 99.60 | 81.69 | 77.14 | 20480 |
+| mvtec_hazelnut_dinov2 | raid_repro | 74.11 | 96.11 | 35.60 | 49.54 | 150 |
+
+This supports `core_claim_plus`: the paper's retrieval hierarchy and guided cost filtering run unchanged on a second real MVTec category and preserve high pixel AUROC with a 136x smaller retrieval set. The hazelnut image AUROC and AP are substantially weaker than flat retrieval, so the expanded result should be treated as a constrained localization reproduction rather than a full aggregate-performance match. The diagnostic raw hierarchy on hazelnut reached 98.05 pixel AUROC, 38.77 pixel AP, and 47.26 pixel F1max, which suggests future effort should improve guided filtering and image-level aggregation rather than replacing the retrieval hierarchy.
 
 First scheduler smoke job completed successfully.
 
@@ -124,7 +138,7 @@ Final CPU validation job completed successfully inside the container. It reran `
 
 ## Deviations From Paper
 
-- Real MVTec AD now uses a verified HuggingFace-hosted archive fetched into `data/downloads/mvtec_ad`; the runnable real-data reproduction uses the bottle category rather than all MVTec categories.
+- Real MVTec AD now uses a verified HuggingFace-hosted archive fetched into `data/downloads/mvtec_ad`; the runnable real-data reproduction covers bottle and hazelnut rather than all MVTec categories.
 - The smoke benchmark still uses a compact frozen patch-token extractor; the real-data benchmark uses local DINOv2-small weights fetched by `scripts/download.sh`.
 - Image scale, number of semantic prototypes, number of retrieved instances, and epochs are reduced to fit a first scheduler smoke run.
 - After the first job, the filter was changed to start from the retrieved cost-volume prior and learn a residual, matching RAID's role as a cost-volume denoiser rather than an unconstrained map generator.
@@ -139,9 +153,9 @@ Final CPU validation job completed successfully inside the container. It reran `
 
 ## What Remains
 
-- Add more MVTec categories or VisA categories if budget remains after the expanded bottle run.
-- Improve image-level AP and close the gap to full paper-scale aggregate performance.
-- Use the new hierarchical ablation output to decide whether future effort should target retrieval grouping or guided filter training.
+- Add more MVTec categories or VisA categories if pushing beyond `core_claim_plus`.
+- Improve guided-filter training and top-percent image aggregation, especially for hazelnut where image AUROC trails the exhaustive flat retrieval baseline.
+- Use the hierarchical ablation output to separate retrieval-grouping errors from guided-filter and scoring errors.
 
 ## Issues
 

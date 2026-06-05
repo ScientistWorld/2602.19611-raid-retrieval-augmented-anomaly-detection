@@ -21,4 +21,5 @@
 - [x] Validate fixed diagnostic scoring contract inside the container.
 - [x] Package real MVTec bottle + DINOv2 reproduction as default `scripts/reproduce.sh`.
 - [x] Validate stricter class-aware RAID implementation after fidelity audit.
-- [ ] Run second MVTec category to target `core_claim_plus`.
+- [x] Run second MVTec category to target `core_claim_plus`.
+- [ ] Improve hazelnut guided-filter image ranking while preserving the 150-candidate retrieval constraint.
