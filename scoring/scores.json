@@ -1,26 +1,26 @@
 {
   "experiments": {
-    "synthetic_texture_smoke": {
+    "mvtec_bottle_dinov2": {
       "results": {
         "flat_retrieval": {
-          "image_auroc": 57.03125,
-          "image_ap": 62.801100280644064,
-          "image_f1max": 66.66666666666666,
-          "pixel_auroc": 60.20639977199491,
-          "pixel_ap": 2.1529015479343734,
-          "pixel_f1max": 4.936068986024383,
-          "retrieval_candidates_per_patch": 9216,
-          "train_images": 36
+          "image_auroc": 100.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 99.04477074288394,
+          "pixel_ap": 84.92487670922812,
+          "pixel_f1max": 79.12772585669782,
+          "retrieval_candidates_per_patch": 10240.0,
+          "train_images": 40.0
         },
         "raid_repro": {
-          "image_auroc": 61.71875,
-          "image_ap": 55.49439404408979,
-          "image_f1max": 66.66666666666666,
-          "pixel_auroc": 72.96011289929622,
-          "pixel_ap": 3.227346132112375,
-          "pixel_f1max": 6.500445235975066,
-          "retrieval_candidates_per_patch": 150.0,
-          "train_images": 36.0
+          "image_auroc": 100.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 98.92719963474681,
+          "pixel_ap": 84.69518148207129,
+          "pixel_f1max": 80.06617038875103,
+          "retrieval_candidates_per_patch": 50.0,
+          "train_images": 40.0
         }
       }
     }
