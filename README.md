@@ -2,7 +2,7 @@
 
 The paper proposes RAID, a retrieval-augmented anomaly detector for industrial visual inspection. RAID builds a hierarchical memory of normal patch features and uses retrieved semantic/instance evidence to guide a mixture-of-experts cost filter.
 
-The current environment packages a smoke-scale reproduction with a deterministic anomaly dataset, flat retrieval baseline, RAID implementation, independent evaluator, and scheduler entry points. The next iteration should replace the synthetic smoke data with a verified MVTec or VisA download once a public URL is confirmed.
+The current environment packages a reduced MVTec bottle reproduction with local DINOv2-small features, a flat retrieval baseline, a RAID implementation, independent evaluator, and scheduler entry points. A synthetic texture benchmark is retained only as a smoke/debug setting.
 
 ---
 
@@ -19,7 +19,7 @@ Outputs:
 - A prediction artifact with one record per test image.
 - Each record must contain the image path, an image-level anomaly score, and a dense anomaly score map.
 
-The smoke benchmark in this workspace uses deterministic textured synthetic data because a verified direct MVTec AD archive URL was not available during this turn. The task remains non-trivial: anomalies are localized texture/color disruptions on structured normal textures.
+The primary benchmark in this workspace uses the MVTec AD bottle category with a verified Hugging Face mirror of the public MVTec AD archive. A deterministic synthetic texture benchmark remains available as a lightweight smoke setting, but it is not the primary target.
 
 ---
 
@@ -41,7 +41,7 @@ Metrics:
 - `image_auroc`, `image_ap`, `image_f1max`: image-level detection quality.
 - `pixel_auroc`, `pixel_ap`, `pixel_f1max`: pixel-level localization quality.
 - `retrieval_candidates_per_patch`: hardware-independent retrieval-efficiency constraint.
-- `train_images`: resource constraint for the smoke experiment.
+- `train_images`: resource constraint for the active benchmark.
 
 The primary metric is `pixel_auroc`. Benefit metrics should improve while keeping retrieval candidates and training images fixed or lower.
 
@@ -139,12 +139,34 @@ The primary metric is `pixel_auroc`. Benefit metrics should improve while keepin
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.3h
+- **Jobs**: 13 total (12 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 05:30] - none
+- Continuation audit found that the previous runnable path was too simplified to count as RAID.
+- Updated the active implementation toward the paper's class-to-semantic-to-instance retrieval and guided cost-filter computation.
+- Submitting a scheduler validation job before claiming `method_runs`.
+
+### [2026-06-05 05:41] - core_claim
+- Job `515cd7bf-48e` completed the stricter class-aware RAID implementation on MVTec bottle with frozen DINOv2-small tokens.
+- Reproduced high image-level detection and pixel localization while reducing retrieval candidates from 20480 per patch for flat retrieval to 150 per patch for RAID.
+- Submitting a second MVTec category run to test generalization beyond the minimum core claim.
+
+### [2026-06-05 05:58] - core_claim_plus
+- Job `d2b2b1fe-b0f` completed the same RAID reproduction pipeline on MVTec bottle and hazelnut with accumulated scoring.
+- Bottle remained strong: RAID reached 98.57 image AUROC and 96.41 pixel AUROC while using 150 retrieval candidates per patch instead of 20480.
+- Hazelnut exposed weaker image ranking but still supported constrained pixel localization: RAID reached 96.11 pixel AUROC with the same 150-candidate retrieval budget.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+**Current: core_claim_plus**
