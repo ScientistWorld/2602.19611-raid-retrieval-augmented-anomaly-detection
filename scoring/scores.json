@@ -13,12 +13,12 @@
           "train_images": 80.0
         },
         "raid_repro": {
-          "image_auroc": 99.68253968253968,
-          "image_ap": 99.90155677655677,
-          "image_f1max": 98.4375,
-          "pixel_auroc": 97.1413309594369,
-          "pixel_ap": 67.21811348322382,
-          "pixel_f1max": 64.96969696969697,
+          "image_auroc": 99.28571428571429,
+          "image_ap": 99.78001338224539,
+          "image_f1max": 98.4126984126984,
+          "pixel_auroc": 95.94645600252356,
+          "pixel_ap": 66.78194158628024,
+          "pixel_f1max": 65.80921757770632,
           "retrieval_candidates_per_patch": 150.0,
           "train_images": 80.0
         }
