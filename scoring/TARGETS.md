@@ -3,7 +3,7 @@
 Optimize `mvtec_bottle_dinov2`.
 
 Primary target:
-- Improve `pixel_auroc` on the real MVTec bottle test subset.
+- Improve `pixel_auroc` on the real MVTec bottle test split.
 
 Secondary targets:
 - Improve `pixel_ap`, `pixel_f1max`, `image_auroc`, `image_ap`, and `image_f1max`.

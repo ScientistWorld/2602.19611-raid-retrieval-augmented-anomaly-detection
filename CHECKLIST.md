@@ -18,4 +18,5 @@
 - [x] Run expanded MVTec bottle + DINOv2 job with paper-like K=150 settings.
 - [x] Run stabilized expanded MVTec bottle + DINOv2 job with conservative guided-filter residual.
 - [x] Run expanded MVTec bottle diagnostic with raw hierarchical-retrieval ablation.
-- [ ] Validate fixed diagnostic scoring contract inside the container.
+- [x] Validate fixed diagnostic scoring contract inside the container.
+- [x] Package real MVTec bottle + DINOv2 reproduction as default `scripts/reproduce.sh`.

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -34,5 +34,10 @@
 - Full guided RAID scored image AUROC 99.84 and pixel AUROC 97.19 with 150 candidates; raw hierarchical retrieval scored pixel AUROC 97.89 and pixel F1 71.38 but weaker image AUROC 78.97.
 - Fixed the scoring contract so diagnostics go to `scoring/diagnostics.json` and paper-comparable results remain in `scoring/scores.json`.
 
+### [2026-06-05 05:44] - core_claim_plus
+- CPU container validation passed after the diagnostic scoring fix.
+- `scores.json` now contains only paper-comparable flat retrieval and RAID rows, while `diagnostics.json` preserves the raw hierarchical retrieval ablation.
+- Packaged `scripts/reproduce.sh` to reproduce the real MVTec bottle + DINOv2 experiment by default.
+
 ## Stop Justification
-- Current environment reaches `core_claim` on real MVTec bottle data. Further jobs target stronger coverage and more paper-like hyperparameters.
+- Current environment reaches `core_claim_plus`: the core claim is reproduced on real MVTec bottle data and expanded to the all-test, 80-template, 150-candidate setting with a validated reusable evaluator.

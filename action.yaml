@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "Diagnostic run computed successfully but failed validation because raid_hierarchical was written to scores.json. Submit CPU validation job to rerun evaluate.sh after moving diagnostics to scoring/diagnostics.json."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced RAID's core constrained-retrieval claim on real MVTec bottle with local DINOv2, expanded to all bottle test images with 80 train images and 150 candidates, and validated the reusable evaluator."

@@ -99,6 +99,8 @@ Tenth scheduler job ran the diagnostic configuration but exited with code 1 only
 
 The diagnostic shows the constrained hierarchy preserves stronger pixel F1 than the learned filter, while the full guided model recovers image-level ranking. `scripts/evaluate.sh` now writes paper-comparable methods to `scoring/scores.json` and the non-paper diagnostic ablation to `scoring/diagnostics.json`, so `validate.py --compare` remains a strict paper-reference check.
 
+Final CPU validation job completed successfully inside the container. It reran `scripts/evaluate.sh` over the existing prediction artifacts, wrote the diagnostic ablation separately, and `python validate.py --compare` passed.
+
 ## Deviations From Paper
 
 - Real MVTec AD now uses a verified HuggingFace-hosted archive fetched into `data/downloads/mvtec_ad`; the runnable real-data reproduction uses the bottle category rather than all MVTec categories.
@@ -116,8 +118,6 @@ The diagnostic shows the constrained hierarchy preserves stronger pixel F1 than 
 
 ## What Remains
 
-- Improve image-level AP and close the gap to full paper-scale performance.
-- Expand the real-data experiment to all bottle test images and more paper-like RAID hyperparameters.
 - Add more MVTec categories or VisA categories if budget remains after the expanded bottle run.
 - Improve image-level AP and close the gap to full paper-scale aggregate performance.
 - Use the new hierarchical ablation output to decide whether future effort should target retrieval grouping or guided filter training.
