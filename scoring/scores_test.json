@@ -1,0 +1,41 @@
+{
+  "experiments": {
+    "mvtec_hazelnut_dinov2": {
+      "results": {
+        "flat_retrieval": {
+          "image_auroc": 99.70588235294117,
+          "image_ap": 99.83660130718954,
+          "image_f1max": 98.50746268656717,
+          "pixel_auroc": 99.5173624957637,
+          "pixel_ap": 80.28889515978057,
+          "pixel_f1max": 76.22950819672131,
+          "pixel_aupro": 96.65195147467641,
+          "retrieval_candidates_per_patch": 20480.0,
+          "train_images": 80.0
+        },
+        "raid_hierarchical": {
+          "image_auroc": 80.88235294117648,
+          "image_ap": 89.4045233383037,
+          "image_f1max": 84.21052631578947,
+          "pixel_auroc": 98.37027137394662,
+          "pixel_ap": 42.45664062341857,
+          "pixel_f1max": 52.38095238095239,
+          "pixel_aupro": 95.23540712333671,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "raid_repro": {
+          "image_auroc": 77.94117647058823,
+          "image_ap": 87.8128504420751,
+          "image_f1max": 83.11688311688312,
+          "pixel_auroc": 95.79951787144914,
+          "pixel_ap": 34.86431422895441,
+          "pixel_f1max": 50.0,
+          "pixel_aupro": 88.52177357096716,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        }
+      }
+    }
+  }
+}
