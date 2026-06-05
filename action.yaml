@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim_plus
-notes: "Reproduced RAID's core constrained-retrieval claim on real MVTec bottle with local DINOv2, expanded to all bottle test images with 80 train images and 150 candidates, and validated the reusable evaluator."
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""
