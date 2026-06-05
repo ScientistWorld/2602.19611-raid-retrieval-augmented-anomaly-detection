@@ -20,4 +20,5 @@
 - [x] Run expanded MVTec bottle diagnostic with raw hierarchical-retrieval ablation.
 - [x] Validate fixed diagnostic scoring contract inside the container.
 - [x] Package real MVTec bottle + DINOv2 reproduction as default `scripts/reproduce.sh`.
-- [ ] Validate stricter class-aware RAID implementation after fidelity audit.
+- [x] Validate stricter class-aware RAID implementation after fidelity audit.
+- [ ] Run second MVTec category to target `core_claim_plus`.

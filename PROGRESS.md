@@ -8,9 +8,8 @@ retrieval and used a simplified cost expert that was too far from RAID's
 computational procedure. The active code now builds a class -> semantic ->
 instance retrieval hierarchy, uses query CLS tokens for class selection, passes
 that hierarchy into cost-volume retrieval, and aligns the training objective
-with the paper's focal-plus-balance loss. These changes are pending scheduler
-validation and should not be counted above `none` until the submitted job
-finishes.
+with the paper's focal-plus-balance loss. Job `515cd7bf-48e` validated this
+stricter implementation on real MVTec bottle data, restoring `core_claim`.
 
 ## What Works
 
@@ -19,6 +18,16 @@ finishes.
 - Added an independent smoke benchmark, baseline, RAID reproduction, evaluator, scripts, and container metadata.
 
 ## Results Achieved
+
+Strict class-aware RAID job `515cd7bf-48e` completed on real MVTec AD bottle images with frozen local DINOv2-small features, 80 normal training images, 50 semantic prototypes, and 150 retrieved instances:
+
+| Method | Image AUROC | Pixel AUROC | Pixel AP | Pixel F1max | Retrieval candidates / patch |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| flat_retrieval | 100.00 | 98.70 | 75.38 | 76.21 | 20480 |
+| raid_repro | 99.37 | 96.26 | 60.16 | 57.39 | 150 |
+| raid_hierarchical diagnostic | 78.97 | 97.89 | 68.63 | 71.38 | 150 |
+
+This supports `core_claim`: the runnable implementation now includes RAID's class-guided hierarchy, semantic/instance retrieval, cost volume, guided MoE filter, and self-supervised focal-plus-balance training, and it preserves strong detection while using 136x fewer retrieval candidates than exhaustive flat retrieval. The raw hierarchy remains stronger than the learned filter for pixel F1/AP, so future improvements should focus on guided-filter training and aggregation.
 
 First scheduler smoke job completed successfully.
 

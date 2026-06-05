@@ -2,7 +2,10 @@
 set -euo pipefail
 
 cd /home/user
-rm -rf outputs/flat_retrieval outputs/raid_repro outputs/raid_hierarchical scoring/scores.json scoring/diagnostics.json
+rm -rf outputs/flat_retrieval outputs/raid_repro outputs/raid_hierarchical
+if [ "${RESET_SCORES:-1}" = "1" ]; then
+  rm -f scoring/scores.json scoring/diagnostics.json
+fi
 
 export DATASET_KIND="${DATASET_KIND:-mvtec}"
 export DATASET_ROOT="${DATASET_ROOT:-data/mvtec_ad}"

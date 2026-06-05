@@ -3,8 +3,10 @@ set -euo pipefail
 
 cd /home/user
 mkdir -p scoring
-rm -f scoring/scores.json
-rm -f scoring/diagnostics.json
+if [ "${RESET_SCORES:-1}" = "1" ]; then
+  rm -f scoring/scores.json
+  rm -f scoring/diagnostics.json
+fi
 
 DATASET_ROOT="${DATASET_ROOT:-data/mvtec_ad}"
 EXPERIMENT="${EXPERIMENT:-mvtec_bottle_dinov2}"

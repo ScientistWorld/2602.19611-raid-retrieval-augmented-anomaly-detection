@@ -30,4 +30,5 @@ assert logits.shape == (2, 1, 2, 2)
 assert weights.shape == (2, 3, 2, 2)
 print("preflight_ok")
 PY
-bash scripts/reproduce.sh
+RESET_SCORES=1 MVTEC_CATEGORY=bottle EXPERIMENT=mvtec_bottle_dinov2 bash scripts/reproduce.sh
+RESET_SCORES=0 MVTEC_CATEGORY=hazelnut EXPERIMENT=mvtec_hazelnut_dinov2 bash scripts/reproduce.sh

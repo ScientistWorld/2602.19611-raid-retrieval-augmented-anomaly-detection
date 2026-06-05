@@ -75,6 +75,7 @@ def main() -> None:
                 "train_images": len(train_records),
                 "extractor": args.extractor,
                 "dataset": args.dataset,
+                "mvtec_category": args.mvtec_category if args.dataset == "mvtec" else None,
             },
             indent=2,
         ),

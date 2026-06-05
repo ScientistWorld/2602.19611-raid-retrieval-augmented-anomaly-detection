@@ -8,6 +8,7 @@ python -m method.raid_repro.run \
   --output-dir outputs/raid_repro \
   --raw-output-dir outputs/raid_hierarchical \
   --extractor "${EXTRACTOR:-dinov2}" \
+  --mvtec-category "${MVTEC_CATEGORY:-bottle}" \
   --image-size "${IMAGE_SIZE:-224}" \
   --semantic-prototypes "${SEMANTIC_PROTOTYPES:-16}" \
   --k-semantic "${K_SEMANTIC:-5}" \
