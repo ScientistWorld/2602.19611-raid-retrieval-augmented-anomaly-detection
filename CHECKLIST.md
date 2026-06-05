@@ -10,5 +10,6 @@
 - [x] Run scheduler smoke job.
 - [x] Run corrected RAID filter smoke job.
 - [x] Run deterministic-feature RAID smoke job.
-- [ ] Run larger-K RAID smoke job with sparse-mask loss.
+- [x] Run larger-K RAID smoke job with sparse-mask loss.
+- [ ] Run self-supervised synthetic training smoke job.
 - [ ] Analyze scores and update milestone.

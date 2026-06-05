@@ -67,6 +67,13 @@ def _add_defect(img: Image.Image, rng: np.random.Generator) -> tuple[Image.Image
     return Image.fromarray(np.uint8(np.clip(out, 0, 255))), Image.fromarray(hard_mask, mode="L")
 
 
+def synthesize_defect(img: Image.Image, seed: int) -> tuple[Image.Image, Image.Image]:
+    """Create one deterministic localized defect for self-supervised training."""
+
+    rng = np.random.default_rng(seed)
+    return _add_defect(img.convert("RGB"), rng)
+
+
 def generate_dataset(root: Path, *, size: int = 224, seed: int = 13) -> None:
     rng = np.random.default_rng(seed)
     splits = {"train": 36, "val": 16, "test": 32}

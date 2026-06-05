@@ -23,3 +23,8 @@
 - Third scheduler job completed with exit code 0.
 - Deterministic features improved the flat retrieval baseline to 60.2 pixel AUROC, but RAID stayed at 45.4 pixel AUROC.
 - Increased hierarchical retrieval to 64 instance candidates per patch and added sparse-mask Dice/positive-weighted focal loss for the next run.
+
+### [2026-06-05 04:05] - method_runs
+- Fourth scheduler job completed with exit code 0.
+- Larger K and sparse loss did not improve RAID, which remained near 45.5 pixel AUROC.
+- Switched filter training to on-the-fly synthetic anomalies from normal training images for the next run.

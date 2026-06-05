@@ -9,7 +9,7 @@ from PIL import Image
 import torch
 import torch.nn.functional as F
 
-from data.synthetic_textures import generate_dataset
+from data.synthetic_textures import generate_dataset, synthesize_defect
 from method.raid_repro.model import GuidedCostMoE, PatchFeatureExtractor, build_index, retrieve_cost_volume
 
 
@@ -36,6 +36,26 @@ def _extract_batch(extractor: PatchFeatureExtractor, root: Path, records: list[d
     return extractor(images)
 
 
+def _synthetic_training_batch(
+    root: Path,
+    records: list[dict[str, object]],
+    size: int,
+    grid: tuple[int, int],
+    device: torch.device,
+    seed: int,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    images, masks = [], []
+    for offset, record in enumerate(records):
+        normal = Image.open(root / str(record["image"])).convert("RGB").resize((size, size))
+        images.append(torch.from_numpy(np.asarray(normal, dtype=np.float32) / 255.0).permute(2, 0, 1))
+        masks.append(torch.zeros(1, *grid))
+        defect, mask = synthesize_defect(normal, seed + offset)
+        images.append(torch.from_numpy(np.asarray(defect, dtype=np.float32) / 255.0).permute(2, 0, 1))
+        mask_tensor = torch.from_numpy((np.asarray(mask.resize((size, size))) > 127).astype(np.float32))[None, None]
+        masks.append(F.interpolate(mask_tensor, size=grid, mode="nearest")[0])
+    return torch.stack(images).to(device), torch.stack(masks).to(device)
+
+
 def train_and_predict(args: argparse.Namespace) -> None:
     if not (args.dataset_root / "manifest.json").exists():
         generate_dataset(args.dataset_root, size=args.image_size, seed=args.seed)
@@ -60,15 +80,21 @@ def train_and_predict(args: argparse.Namespace) -> None:
     model = GuidedCostMoE(args.token_dim, args.k_instances, hidden=args.hidden, experts=3).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
 
-    train_eval = val_records
     for epoch in range(args.epochs):
         total = 0.0
-        for start in range(0, len(train_eval), args.batch_size):
-            batch_records = train_eval[start : start + args.batch_size]
-            _, patches, _ = _extract_batch(extractor, args.dataset_root, batch_records, args.image_size, device)
+        for start in range(0, len(train_records), args.batch_size):
+            batch_records = train_records[start : start + args.batch_size]
+            batch_images, labels = _synthetic_training_batch(
+                args.dataset_root,
+                batch_records,
+                args.image_size,
+                grid,
+                device,
+                args.seed + epoch * 1000 + start,
+            )
+            _, patches, _ = extractor(batch_images)
             cost, semantic = retrieve_cost_volume(patches, index)
-            query = patches.transpose(1, 2).reshape(len(batch_records), args.token_dim, *grid)
-            labels = torch.stack([_load_mask(args.dataset_root, r, grid, args.image_size) for r in batch_records]).to(device)
+            query = patches.transpose(1, 2).reshape(batch_images.shape[0], args.token_dim, *grid)
             logits, weights = model(query, semantic, cost)
             pos = labels.sum().clamp_min(1.0)
             neg = (labels.numel() - labels.sum()).clamp_min(1.0)
@@ -83,7 +109,7 @@ def train_and_predict(args: argparse.Namespace) -> None:
             loss.backward()
             opt.step()
             total += float(loss.detach())
-        print(f"epoch={epoch + 1} loss={total / max(1, len(train_eval)):.6f}")
+        print(f"epoch={epoch + 1} loss={total / max(1, len(train_records)):.6f}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "metadata.json").write_text(
@@ -129,7 +155,7 @@ def main() -> None:
     parser.add_argument("--hidden", type=int, default=64)
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=4)
-    parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--seed", type=int, default=13)
     train_and_predict(parser.parse_args())
 

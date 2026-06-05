@@ -35,6 +35,15 @@ Third scheduler smoke job completed after deterministic patch statistics:
 
 The deterministic extractor improved the flat baseline but RAID remained worse. The next run raises RAID's hierarchical instance candidates from 8 to 64 and trains the filter with positive-weighted focal BCE plus Dice loss so sparse anomaly pixels affect optimization.
 
+Fourth scheduler smoke job completed after larger K and sparse loss:
+
+| Method | Image AUROC | Pixel AUROC | Pixel AP | Retrieval candidates / patch |
+| --- | ---: | ---: | ---: | ---: |
+| flat_retrieval | 57.03 | 60.21 | 2.15 | 9216 |
+| raid_repro | 25.78 | 45.46 | 1.46 | 64 |
+
+Increasing K did not help, so the remaining issue is training signal. The next run trains the MoE filter using on-the-fly synthetic defects from normal training images, matching the paper's self-supervised filter-training regime more closely than the previous small validation split.
+
 ## Deviations From Paper
 
 - Real MVTec AD download is unresolved: a tested mydrive archive URL returned 404 on 2026-06-05. The first job therefore uses deterministic synthetic textured anomaly data.
@@ -43,10 +52,11 @@ The deterministic extractor improved the flat baseline but RAID remained worse. 
 - After the first job, the filter was changed to start from the retrieved cost-volume prior and learn a residual, matching RAID's role as a cost-volume denoiser rather than an unconstrained map generator.
 - After the second job, the smoke extractor was changed from random frozen convolutions to deterministic patch statistics. This is still a scale substitute for DINOv2 tokens, not a substitute for RAID's retrieval-and-filter algorithm.
 - After the third job, the retrieval candidate count was raised toward the paper's larger top-K setting and the filter loss now combines positive-weighted focal BCE with Dice loss for sparse masks.
+- After the fourth job, filter training was moved to on-the-fly synthetic anomalies generated from normal training images.
 
 ## What Remains
 
-- Rerun the larger-K RAID filter and check whether it beats the flat retrieval baseline while preserving lower candidate count.
+- Rerun self-supervised filter training and check whether RAID beats flat retrieval while preserving lower candidate count.
 - Acquire a verified public MVTec or VisA dataset URL and run the method on a real benchmark category.
 - Replace the compact feature extractor with local DINOv2-small weights for a closer reproduction.
 - Expand from `method_runs` toward `core_claim` once the smoke job returns valid metrics.
