@@ -70,7 +70,7 @@ def train_and_predict(args: argparse.Namespace) -> None:
             query = patches.transpose(1, 2).reshape(len(batch_records), args.token_dim, *grid)
             labels = torch.stack([_load_mask(args.dataset_root, r, grid, args.image_size) for r in batch_records]).to(device)
             logits, weights = model(query, semantic, cost)
-            bce = F.binary_cross_entropy_with_logits(logits, labels)
+            bce = F.binary_cross_entropy_with_logits(logits, labels, reduction="none")
             prob = torch.sigmoid(logits)
             focal = (0.25 * labels + 0.75 * (1 - labels)) * (prob - labels).abs().pow(2.0) * bce
             balance = ((weights.mean(dim=(0, 2, 3)) - 1.0 / weights.shape[1]) ** 2).mean()

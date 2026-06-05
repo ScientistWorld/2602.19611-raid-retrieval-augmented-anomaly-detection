@@ -7,5 +7,6 @@
 - [x] Implement independent evaluator.
 - [x] Add container and setup scripts.
 - [x] Add scoring reference and target docs.
-- [ ] Run scheduler smoke job.
+- [x] Run scheduler smoke job.
+- [ ] Run corrected RAID filter smoke job.
 - [ ] Analyze scores and update milestone.

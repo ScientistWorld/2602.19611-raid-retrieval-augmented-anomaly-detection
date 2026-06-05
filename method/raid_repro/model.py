@@ -159,6 +159,8 @@ class CostExpert(nn.Module):
         self.conf = nn.Sequential(nn.Conv2d(k, k, 3, padding=1), nn.GELU(), nn.Conv2d(k, k, 1), nn.Sigmoid())
         self.conv = nn.Sequential(nn.Conv2d(k, k, 3, padding=1), nn.GELU(), nn.Conv2d(k, k, 3, padding=1))
         self.out = nn.Conv2d(k, 1, 1)
+        nn.init.zeros_(self.out.weight)
+        nn.init.zeros_(self.out.bias)
 
     def forward(self, cost: torch.Tensor, guidance: torch.Tensor) -> torch.Tensor:
         attn = torch.softmax(self.q(guidance) * self.key(cost) / (cost.shape[1] ** 0.5), dim=1)
@@ -178,5 +180,11 @@ class GuidedCostMoE(nn.Module):
         fused, sparse_weights = self.guidance(torch.cat([query_tokens, semantic_tokens], dim=1))
         weights = torch.softmax(self.router(torch.cat([cost, fused], dim=1)), dim=1)
         maps = torch.stack([expert(cost, fused) for expert in self.experts], dim=1)
-        anomaly = (maps * weights.unsqueeze(2)).sum(dim=1)
-        return anomaly, sparse_weights
+        residual = (maps * weights.unsqueeze(2)).sum(dim=1)
+        base = cost.min(dim=1, keepdim=True).values
+        flat = base.flatten(1)
+        lo = flat.min(dim=1).values[:, None, None, None]
+        hi = flat.max(dim=1).values[:, None, None, None]
+        base = (base - lo) / (hi - lo + 1e-6)
+        base_logit = torch.logit(base.clamp(1e-4, 1.0 - 1e-4))
+        return base_logit + residual, sparse_weights

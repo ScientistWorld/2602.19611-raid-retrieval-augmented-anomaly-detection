@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "First GPU smoke job: generate synthetic texture data, run flat retrieval baseline, run compact RAID hierarchical retrieval + guided MoE, evaluate scores."
+milestone: method_runs
+notes: "Second GPU smoke job: rerun with subtler synthetic defects, cost-volume-prior initialized RAID MoE, per-pixel focal loss, and 12 epochs."
