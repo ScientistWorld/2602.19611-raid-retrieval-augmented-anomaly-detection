@@ -13,12 +13,22 @@
           "train_images": 80.0
         },
         "raid_repro": {
-          "image_auroc": 99.28571428571429,
-          "image_ap": 99.78001338224539,
-          "image_f1max": 98.4126984126984,
-          "pixel_auroc": 95.94645600252356,
-          "pixel_ap": 66.78194158628024,
-          "pixel_f1max": 65.80921757770632,
+          "image_auroc": 99.84126984126985,
+          "image_ap": 99.95115995115995,
+          "image_f1max": 99.2,
+          "pixel_auroc": 97.19339327155187,
+          "pixel_ap": 68.68877285360163,
+          "pixel_f1max": 65.91093117408907,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "raid_hierarchical": {
+          "image_auroc": 78.96825396825396,
+          "image_ap": 89.0725458747613,
+          "image_f1max": 90.0,
+          "pixel_auroc": 97.89382729845077,
+          "pixel_ap": 68.62666684713876,
+          "pixel_f1max": 71.38437741686002,
           "retrieval_candidates_per_patch": 150.0,
           "train_images": 80.0
         }
