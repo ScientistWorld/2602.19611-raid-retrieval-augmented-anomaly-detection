@@ -19,5 +19,10 @@
 - RAID reproduced the paper's constrained retrieval claim: pixel AUROC 98.93 versus 99.04 for exhaustive flat retrieval, pixel F1 80.07 versus 79.13, while reducing per-patch retrieval candidates from 10240 to 50.
 - The next job expands this setting toward paper defaults with more normal templates, all bottle test images, 50 semantic prototypes, and 150 retrieved instances.
 
+### [2026-06-05 05:17] - core_claim
+- Expanded MVTec bottle run completed with 80 train images, all bottle test images, 50 semantic prototypes, and 150 retrieved instances.
+- RAID maintained high image AUROC 99.68 and pixel AUROC 97.14 while reducing per-patch candidates from 20480 to 150, but the guided filter lagged the exhaustive baseline on pixel AP and F1.
+- Added a residual-scale control for the guided filter and prepared a stabilized rerun under the same expanded protocol.
+
 ## Stop Justification
 - Current environment reaches `core_claim` on real MVTec bottle data. Further jobs target stronger coverage and more paper-like hyperparameters.

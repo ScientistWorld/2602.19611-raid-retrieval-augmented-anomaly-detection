@@ -15,4 +15,5 @@
 - [x] Run paper-default K=150 longer smoke job.
 - [x] Run real MVTec bottle + DINOv2 core-claim job.
 - [x] Analyze scores and update milestone to `core_claim`.
-- [ ] Run expanded MVTec bottle + DINOv2 job with paper-like K=150 settings.
+- [x] Run expanded MVTec bottle + DINOv2 job with paper-like K=150 settings.
+- [ ] Run stabilized expanded MVTec bottle + DINOv2 job with conservative guided-filter residual.

@@ -221,8 +221,9 @@ class CostExpert(nn.Module):
 
 
 class GuidedCostMoE(nn.Module):
-    def __init__(self, token_dim: int, k: int, hidden: int = 64, experts: int = 3) -> None:
+    def __init__(self, token_dim: int, k: int, hidden: int = 64, experts: int = 3, residual_scale: float = 1.0) -> None:
         super().__init__()
+        self.residual_scale = residual_scale
         self.guidance = GuidanceMoE(token_dim * 2, hidden=hidden, experts=experts)
         self.router = nn.Conv2d(hidden + k, experts, 1)
         self.experts = nn.ModuleList([CostExpert(k, hidden) for _ in range(experts)])
@@ -238,4 +239,4 @@ class GuidedCostMoE(nn.Module):
         hi = flat.max(dim=1).values[:, None, None, None]
         base = (base - lo) / (hi - lo + 1e-6)
         base_logit = torch.logit(base.clamp(1e-4, 1.0 - 1e-4))
-        return base_logit + residual, sparse_weights
+        return base_logit + self.residual_scale * residual, sparse_weights

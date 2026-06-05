@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Core claim restored on real MVTec bottle+DINOv2. Submit expanded GPU test with 80 train images, all bottle test images, 50 semantic prototypes, and paper-default 150 retrieved instances."
+notes: "Expanded MVTec bottle+DINOv2 run completed but the guided filter residual hurt pixel AP/F1. Submit stabilized rerun with the same 80-train/all-test/K=150 protocol, lower LR, 24 epochs, and residual_scale=0.25."

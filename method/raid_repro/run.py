@@ -91,7 +91,13 @@ def train_and_predict(args: argparse.Namespace) -> None:
         k_instances=args.k_instances,
         k_semantic=args.k_semantic,
     )
-    model = GuidedCostMoE(args.token_dim, args.k_instances, hidden=args.hidden, experts=3).to(device)
+    model = GuidedCostMoE(
+        args.token_dim,
+        args.k_instances,
+        hidden=args.hidden,
+        experts=3,
+        residual_scale=args.residual_scale,
+    ).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
 
     for epoch in range(args.epochs):
@@ -135,6 +141,7 @@ def train_and_predict(args: argparse.Namespace) -> None:
                 "train_images": len(train_records),
                 "extractor": args.extractor,
                 "dataset": args.dataset,
+                "residual_scale": args.residual_scale,
             },
             indent=2,
         ),
@@ -179,6 +186,7 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--lr", type=float, default=1e-3)
+    parser.add_argument("--residual-scale", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=13)
     train_and_predict(parser.parse_args())
 

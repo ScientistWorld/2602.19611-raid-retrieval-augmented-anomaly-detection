@@ -15,8 +15,10 @@ export TEST_LIMIT=0
 export SEMANTIC_PROTOTYPES=50
 export K_SEMANTIC=5
 export K_INSTANCES=150
-export RAID_EPOCHS=12
+export RAID_EPOCHS=24
 export RAID_BATCH_SIZE=4
+export RAID_LR=5e-4
+export RAID_RESIDUAL_SCALE=0.25
 
 bash scripts/baseline.sh
 bash scripts/method.sh

@@ -71,6 +71,15 @@ Seventh scheduler job completed on real MVTec AD bottle images with frozen local
 
 This restores `core_claim` after the continuation audit: on real industrial anomaly data and DINOv2 tokens, the reproduced RAID computation preserves nearly the same localization quality as exhaustive flat retrieval while using 205x fewer per-patch retrieval candidates. The next run increases the setting toward the paper configuration with 80 normal templates, 50 semantic prototypes, and 150 retrieved instances.
 
+Eighth scheduler job completed the expanded MVTec bottle setting with 80 train images, all bottle test images, 50 semantic prototypes, and 150 retrieved instances:
+
+| Method | Image AUROC | Pixel AUROC | Pixel AP | Pixel F1max | Retrieval candidates / patch |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| flat_retrieval | 100.00 | 98.70 | 75.38 | 76.21 | 20480 |
+| raid_repro | 99.68 | 97.14 | 67.22 | 64.97 | 150 |
+
+This keeps the paper's retrieval-efficiency constraint on the fuller bottle evaluation, but the guided filter residual is too strong at this scale and degrades the cost prior more than expected. The next job keeps the same expanded protocol and RAID computation while using a conservative residual scale and lower learning rate to stabilize the guided cost filter.
+
 ## Deviations From Paper
 
 - Real MVTec AD now uses a verified HuggingFace-hosted archive fetched into `data/downloads/mvtec_ad`; the runnable real-data reproduction uses the bottle category rather than all MVTec categories.
@@ -82,6 +91,7 @@ This restores `core_claim` after the continuation audit: on real industrial anom
 - After the fourth job, filter training was moved to on-the-fly synthetic anomalies generated from normal training images.
 - After the fifth job, the compact method reached `core_claim` on synthetic data.
 - The sixth job raised K to the paper's 150-candidate default and trained longer on synthetic data; the seventh job moved the core claim to real MVTec bottle data with DINOv2-small but used 40 train images, 40 test images, 16 semantic prototypes, 50 retrieved instances, and 8 filter epochs.
+- The eighth job used the paper-like 80 train images, all bottle test images, 50 semantic prototypes, and 150 retrieved instances. It preserves the retrieval constraint but trails exhaustive retrieval, so the next job reduces the learned residual magnitude rather than changing the retrieval procedure.
 
 ## What Remains
 
