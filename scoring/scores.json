@@ -16,11 +16,11 @@
           "image_auroc": 25.78125,
           "image_ap": 40.17213281378326,
           "image_f1max": 66.66666666666666,
-          "pixel_auroc": 45.44017394582121,
-          "pixel_ap": 1.4633072669186107,
-          "pixel_f1max": 3.268945022288262,
-          "retrieval_candidates_per_patch": 8,
-          "train_images": 36
+          "pixel_auroc": 45.463939799300356,
+          "pixel_ap": 1.4640650968170699,
+          "pixel_f1max": 3.269349845201239,
+          "retrieval_candidates_per_patch": 64.0,
+          "train_images": 36.0
         }
       }
     }
