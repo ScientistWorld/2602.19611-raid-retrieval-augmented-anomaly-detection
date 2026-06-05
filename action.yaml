@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim
-notes: "Core claim reproduced and packaged: RAID improves pixel AUROC/AP/F1 and image AUROC over flat retrieval on the synthetic smoke benchmark while using 150 vs 9216 retrieval candidates per patch. Validation passes."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""

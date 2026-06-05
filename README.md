@@ -99,4 +99,7 @@ The primary metric is `pixel_auroc`. Benefit metrics should improve while keepin
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
+
+## Stop Justification
+- Completed at milestone `method_runs`.
