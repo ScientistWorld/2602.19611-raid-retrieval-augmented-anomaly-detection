@@ -13,4 +13,4 @@
 - [x] Run larger-K RAID smoke job with sparse-mask loss.
 - [x] Run self-supervised synthetic training smoke job.
 - [x] Run paper-default K=150 longer smoke job.
-- [x] Analyze scores and update milestone.
+- [x] Analyze scores and update milestone to `core_claim`.
