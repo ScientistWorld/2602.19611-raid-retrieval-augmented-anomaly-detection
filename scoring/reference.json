@@ -5,14 +5,15 @@
       "weight": 0.2,
       "primary_metric": "pixel_auroc",
       "metrics": {
-        "image_auroc": {"higher_is_better": true, "coefficient": 0.6},
-        "image_ap": {"higher_is_better": true, "coefficient": 0.3},
-        "image_f1max": {"higher_is_better": true, "coefficient": 0.2},
-        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0},
-        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6},
-        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3},
-        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2},
-        "train_images": {"higher_is_better": false, "coefficient": -0.05}
+        "image_auroc": {"higher_is_better": true, "coefficient": 0.6, "description": "Image-level anomaly ranking quality across normal and defective samples."},
+        "image_ap": {"higher_is_better": true, "coefficient": 0.3, "description": "Image-level average precision under class imbalance."},
+        "image_f1max": {"higher_is_better": true, "coefficient": 0.2, "description": "Best image-level F1 over score thresholds."},
+        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level anomaly ranking quality for localization."},
+        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6, "description": "Pixel-level average precision, emphasizing rare anomalous pixels."},
+        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3, "description": "Best pixel-level F1 over anomaly-map thresholds."},
+        "pixel_aupro": {"higher_is_better": true, "coefficient": 0.4, "description": "Per-region overlap area under low false-positive rates, catching coarse or smeared heatmaps."},
+        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2, "description": "Candidate normal tokens searched per query patch; lower preserves the paper's retrieval-efficiency constraint."},
+        "train_images": {"higher_is_better": false, "coefficient": -0.05, "description": "Normal training templates used by the method; lower discourages solving the task by adding more data."}
       },
       "results": {
         "flat_retrieval": {
@@ -44,14 +45,15 @@
       "weight": 0.4,
       "primary_metric": "pixel_auroc",
       "metrics": {
-        "image_auroc": {"higher_is_better": true, "coefficient": 0.6},
-        "image_ap": {"higher_is_better": true, "coefficient": 0.3},
-        "image_f1max": {"higher_is_better": true, "coefficient": 0.2},
-        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0},
-        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6},
-        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3},
-        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2},
-        "train_images": {"higher_is_better": false, "coefficient": -0.05}
+        "image_auroc": {"higher_is_better": true, "coefficient": 0.6, "description": "Image-level anomaly ranking quality across normal and defective samples."},
+        "image_ap": {"higher_is_better": true, "coefficient": 0.3, "description": "Image-level average precision under class imbalance."},
+        "image_f1max": {"higher_is_better": true, "coefficient": 0.2, "description": "Best image-level F1 over score thresholds."},
+        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level anomaly ranking quality for localization."},
+        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6, "description": "Pixel-level average precision, emphasizing rare anomalous pixels."},
+        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3, "description": "Best pixel-level F1 over anomaly-map thresholds."},
+        "pixel_aupro": {"higher_is_better": true, "coefficient": 0.4, "description": "Per-region overlap area under low false-positive rates, catching coarse or smeared heatmaps."},
+        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2, "description": "Candidate normal tokens searched per query patch; lower preserves the paper's retrieval-efficiency constraint."},
+        "train_images": {"higher_is_better": false, "coefficient": -0.05, "description": "Normal training templates used by the method; lower discourages solving the task by adding more data."}
       },
       "results": {
         "flat_retrieval": {
@@ -83,14 +85,15 @@
       "weight": 0.4,
       "primary_metric": "pixel_auroc",
       "metrics": {
-        "image_auroc": {"higher_is_better": true, "coefficient": 0.6},
-        "image_ap": {"higher_is_better": true, "coefficient": 0.3},
-        "image_f1max": {"higher_is_better": true, "coefficient": 0.2},
-        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0},
-        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6},
-        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3},
-        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2},
-        "train_images": {"higher_is_better": false, "coefficient": -0.05}
+        "image_auroc": {"higher_is_better": true, "coefficient": 0.6, "description": "Image-level anomaly ranking quality across normal and defective samples."},
+        "image_ap": {"higher_is_better": true, "coefficient": 0.3, "description": "Image-level average precision under class imbalance."},
+        "image_f1max": {"higher_is_better": true, "coefficient": 0.2, "description": "Best image-level F1 over score thresholds."},
+        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level anomaly ranking quality for localization."},
+        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6, "description": "Pixel-level average precision, emphasizing rare anomalous pixels."},
+        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3, "description": "Best pixel-level F1 over anomaly-map thresholds."},
+        "pixel_aupro": {"higher_is_better": true, "coefficient": 0.4, "description": "Per-region overlap area under low false-positive rates, catching coarse or smeared heatmaps."},
+        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2, "description": "Candidate normal tokens searched per query patch; lower preserves the paper's retrieval-efficiency constraint."},
+        "train_images": {"higher_is_better": false, "coefficient": -0.05, "description": "Normal training templates used by the method; lower discourages solving the task by adding more data."}
       },
       "results": {
         "flat_retrieval": {
