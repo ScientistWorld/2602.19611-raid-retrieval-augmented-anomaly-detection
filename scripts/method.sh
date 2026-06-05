@@ -3,11 +3,11 @@ set -euo pipefail
 
 cd /home/user
 python -m method.raid_repro.run \
-  --dataset "${DATASET_KIND:-synthetic}" \
-  --dataset-root "${DATASET_ROOT:-data/synthetic_textures}" \
+  --dataset "${DATASET_KIND:-mvtec}" \
+  --dataset-root "${DATASET_ROOT:-data/mvtec_ad}" \
   --output-dir outputs/raid_repro \
   --raw-output-dir outputs/raid_hierarchical \
-  --extractor "${EXTRACTOR:-stats}" \
+  --extractor "${EXTRACTOR:-dinov2}" \
   --image-size "${IMAGE_SIZE:-224}" \
   --semantic-prototypes "${SEMANTIC_PROTOTYPES:-16}" \
   --k-semantic "${K_SEMANTIC:-5}" \

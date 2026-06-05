@@ -1,5 +1,17 @@
 # Progress
 
+## Current Status
+
+A continuation fidelity audit retracted the previous `core_claim`: the old
+runnable path produced useful anomaly scores, but it skipped class-level
+retrieval and used a simplified cost expert that was too far from RAID's
+computational procedure. The active code now builds a class -> semantic ->
+instance retrieval hierarchy, uses query CLS tokens for class selection, passes
+that hierarchy into cost-volume retrieval, and aligns the training objective
+with the paper's focal-plus-balance loss. These changes are pending scheduler
+validation and should not be counted above `none` until the submitted job
+finishes.
+
 ## What Works
 
 - Read the RAID paper and identified the central pipeline: frozen patch features, hierarchical retrieval, cost-volume construction, guided MoE filtering, and top-percent image scoring.

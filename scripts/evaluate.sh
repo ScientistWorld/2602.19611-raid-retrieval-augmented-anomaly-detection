@@ -6,8 +6,8 @@ mkdir -p scoring
 rm -f scoring/scores.json
 rm -f scoring/diagnostics.json
 
-DATASET_ROOT="${DATASET_ROOT:-data/synthetic_textures}"
-EXPERIMENT="${EXPERIMENT:-synthetic_texture_smoke}"
+DATASET_ROOT="${DATASET_ROOT:-data/mvtec_ad}"
+EXPERIMENT="${EXPERIMENT:-mvtec_bottle_dinov2}"
 FOUND=0
 
 if [ -f outputs/flat_retrieval/predictions.jsonl ]; then

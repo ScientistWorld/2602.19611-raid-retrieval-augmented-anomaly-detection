@@ -101,6 +101,7 @@ def train_and_predict(args: argparse.Namespace) -> None:
         train_cls,
         train_patch,
         grid,
+        class_ids=[str(record.get("category", "default")) for record in train_records],
         n_semantic=args.semantic_prototypes,
         k_instances=args.k_instances,
         k_semantic=args.k_semantic,
@@ -126,8 +127,8 @@ def train_and_predict(args: argparse.Namespace) -> None:
                 device,
                 args.seed + epoch * 1000 + start,
             )
-            _, patches, _ = extractor(batch_images)
-            cost, semantic = retrieve_cost_volume(patches, index)
+            cls_batch, patches, _ = extractor(batch_images)
+            cost, semantic = retrieve_cost_volume(cls_batch, patches, index)
             query = patches.transpose(1, 2).reshape(batch_images.shape[0], args.token_dim, *grid)
             logits, weights = model(query, semantic, cost)
             pos = labels.sum().clamp_min(1.0)
@@ -136,9 +137,8 @@ def train_and_predict(args: argparse.Namespace) -> None:
             bce = F.binary_cross_entropy_with_logits(logits, labels, reduction="none", pos_weight=pos_weight)
             prob = torch.sigmoid(logits)
             focal = (0.25 * labels + 0.75 * (1 - labels)) * (prob - labels).abs().pow(2.0) * bce
-            dice = 1.0 - (2.0 * (prob * labels).sum() + 1.0) / (prob.sum() + labels.sum() + 1.0)
             balance = ((weights.mean(dim=(0, 2, 3)) - 1.0 / weights.shape[1]) ** 2).mean()
-            loss = focal.mean() + 0.5 * dice + 0.005 * balance
+            loss = focal.mean() + 0.005 * balance
             opt.zero_grad()
             loss.backward()
             opt.step()
@@ -190,8 +190,8 @@ def train_and_predict(args: argparse.Namespace) -> None:
         try:
             for record in test_records:
                 with torch.no_grad():
-                    _, patches, _ = _extract_batch(extractor, args.dataset_root, [record], args.image_size, device)
-                    cost, semantic = retrieve_cost_volume(patches, index)
+                    cls_batch, patches, _ = _extract_batch(extractor, args.dataset_root, [record], args.image_size, device)
+                    cost, semantic = retrieve_cost_volume(cls_batch, patches, index)
                     query = patches.transpose(1, 2).reshape(1, args.token_dim, *grid)
                     logits, _ = model(query, semantic, cost)
                     score_map = torch.sigmoid(logits)[0, 0].detach().cpu().numpy()

@@ -95,8 +95,9 @@ class DinoV2FeatureExtractor(nn.Module):
 @dataclass
 class RetrievalIndex:
     class_prototypes: torch.Tensor
-    semantic_prototypes: torch.Tensor
-    instance_groups: list[torch.Tensor]
+    semantic_prototypes: list[torch.Tensor]
+    instance_groups: list[list[torch.Tensor]]
+    class_names: list[str]
     grid: tuple[int, int]
     k_instances: int
     k_semantic: int
@@ -122,39 +123,71 @@ def build_index(
     patch_tokens: torch.Tensor,
     grid: tuple[int, int],
     *,
+    class_ids: list[str] | None = None,
+    n_class_prototypes: int | None = None,
     n_semantic: int = 8,
     k_instances: int = 8,
     k_semantic: int = 3,
 ) -> RetrievalIndex:
-    class_proto = l2_normalize(cls_tokens.mean(dim=0, keepdim=True))
-    flat = patch_tokens.reshape(-1, patch_tokens.shape[-1])
-    semantic, labels = _simple_kmeans(flat, n_semantic)
-    groups: list[torch.Tensor] = []
-    for idx in range(semantic.shape[0]):
-        group = flat[labels == idx]
-        groups.append(group if len(group) else flat)
-    return RetrievalIndex(class_proto, semantic, groups, grid, k_instances, k_semantic)
+    """Build RAID's class -> semantic -> instance retrieval hierarchy."""
+
+    cls_tokens = l2_normalize(cls_tokens)
+    patch_tokens = l2_normalize(patch_tokens)
+    if class_ids is not None:
+        names = sorted(set(class_ids))
+        encoded = torch.tensor([names.index(item) for item in class_ids], device=cls_tokens.device)
+        class_proto = []
+        for idx in range(len(names)):
+            members = cls_tokens[encoded == idx]
+            class_proto.append(members.mean(dim=0) if len(members) else cls_tokens.mean(dim=0))
+        class_prototypes = l2_normalize(torch.stack(class_proto, dim=0))
+        class_labels = encoded
+    else:
+        n_classes = n_class_prototypes or 1
+        class_prototypes, class_labels = _simple_kmeans(cls_tokens, n_classes)
+        names = [f"class_{idx}" for idx in range(class_prototypes.shape[0])]
+
+    semantic_by_class: list[torch.Tensor] = []
+    groups_by_class: list[list[torch.Tensor]] = []
+    flat_all = patch_tokens.reshape(-1, patch_tokens.shape[-1])
+    for class_idx in range(class_prototypes.shape[0]):
+        class_patches = patch_tokens[class_labels == class_idx]
+        flat = class_patches.reshape(-1, patch_tokens.shape[-1]) if len(class_patches) else flat_all
+        semantic, labels = _simple_kmeans(flat, n_semantic)
+        class_groups: list[torch.Tensor] = []
+        for sem_idx in range(semantic.shape[0]):
+            group = flat[labels == sem_idx]
+            class_groups.append(group if len(group) else flat)
+        semantic_by_class.append(semantic)
+        groups_by_class.append(class_groups)
+    return RetrievalIndex(class_prototypes, semantic_by_class, groups_by_class, names, grid, k_instances, k_semantic)
 
 
-def retrieve_cost_volume(patches: torch.Tensor, index: RetrievalIndex) -> tuple[torch.Tensor, torch.Tensor]:
+def retrieve_cost_volume(cls_tokens: torch.Tensor, patches: torch.Tensor, index: RetrievalIndex) -> tuple[torch.Tensor, torch.Tensor]:
     """Return RAID cost volume and semantic guidance tokens.
 
-    For each query patch, select top semantic prototypes, search only their
-    assigned instance-token groups, and keep top-K cosine distances.
+    Each query image is assigned to the nearest class prototype from its CLS
+    token. Query patches then retrieve top semantic prototypes inside that
+    class and search only the instance-token groups attached to those semantics.
     """
 
     b, n, d = patches.shape
+    cls_tokens = l2_normalize(cls_tokens)
     patches = l2_normalize(patches)
-    sem_scores = patches @ index.semantic_prototypes.t()
-    top_sem = sem_scores.topk(min(index.k_semantic, index.semantic_prototypes.shape[0]), dim=-1).indices
+    class_idx = (cls_tokens @ index.class_prototypes.t()).argmax(dim=1)
     costs, guidance = [], []
     for batch in range(b):
+        cls = int(class_idx[batch])
+        semantic = index.semantic_prototypes[cls]
+        groups = index.instance_groups[cls]
+        sem_scores = patches[batch] @ semantic.t()
+        top_sem = sem_scores.topk(min(index.k_semantic, semantic.shape[0]), dim=-1).indices
         batch_cost, batch_guidance = [], []
         for pos in range(n):
             q = patches[batch, pos]
             best_scores = []
-            for sem_idx in top_sem[batch, pos]:
-                group = l2_normalize(index.instance_groups[int(sem_idx)])
+            for sem_idx in top_sem[pos]:
+                group = l2_normalize(groups[int(sem_idx)])
                 sims = group @ q
                 best_scores.append(sims.topk(min(index.k_instances, sims.numel())).values)
             sims = torch.cat(best_scores)
@@ -162,7 +195,7 @@ def retrieve_cost_volume(patches: torch.Tensor, index: RetrievalIndex) -> tuple[
             if top.numel() < index.k_instances:
                 top = F.pad(top, (0, index.k_instances - top.numel()), value=float(top.min()))
             batch_cost.append(1.0 - top[: index.k_instances])
-            batch_guidance.append(index.semantic_prototypes[int(top_sem[batch, pos, 0])])
+            batch_guidance.append(semantic[int(top_sem[pos, 0])])
         batch_cost = torch.stack(batch_cost).t().reshape(index.k_instances, *index.grid)
         batch_guidance = torch.stack(batch_guidance).t().reshape(d, *index.grid)
         costs.append(batch_cost)
@@ -201,9 +234,10 @@ class GuidanceMoE(nn.Module):
 
 
 class CostExpert(nn.Module):
-    def __init__(self, k: int, guidance: int, beta: float = 0.1) -> None:
+    def __init__(self, k: int, guidance: int, beta: float = 0.1, residual_scale: float = 1.0) -> None:
         super().__init__()
         self.beta = beta
+        self.residual_scale = residual_scale
         self.q = nn.Conv2d(guidance, k, 1)
         self.key = nn.Conv2d(k, k, 1)
         self.val = nn.Conv2d(k, k, 1)
@@ -214,10 +248,20 @@ class CostExpert(nn.Module):
         nn.init.zeros_(self.out.bias)
 
     def forward(self, cost: torch.Tensor, guidance: torch.Tensor) -> torch.Tensor:
-        attn = torch.softmax(self.q(guidance) * self.key(cost) / (cost.shape[1] ** 0.5), dim=1)
-        cross = attn * self.val(cost)
+        b, k, h, w = cost.shape
+        q = self.q(guidance).flatten(2).transpose(1, 2)
+        key = self.key(cost).flatten(2)
+        val = self.val(cost).flatten(2).transpose(1, 2)
+        attn = torch.softmax((q @ key) / (k ** 0.5), dim=-1)
+        cross = (attn @ val).transpose(1, 2).reshape(b, k, h, w)
         conv = self.conv(cost) * self.conf(cost)
-        return self.out(cross + self.beta * conv)
+        base = cost.min(dim=1, keepdim=True).values
+        flat = base.flatten(1)
+        lo = flat.min(dim=1).values[:, None, None, None]
+        hi = flat.max(dim=1).values[:, None, None, None]
+        base = (base - lo) / (hi - lo + 1e-6)
+        base_logit = torch.logit(base.clamp(1e-4, 1.0 - 1e-4))
+        return base_logit + self.residual_scale * self.out(cross + self.beta * conv)
 
 
 class GuidedCostMoE(nn.Module):
@@ -226,17 +270,10 @@ class GuidedCostMoE(nn.Module):
         self.residual_scale = residual_scale
         self.guidance = GuidanceMoE(token_dim * 2, hidden=hidden, experts=experts)
         self.router = nn.Conv2d(hidden + k, experts, 1)
-        self.experts = nn.ModuleList([CostExpert(k, hidden) for _ in range(experts)])
+        self.experts = nn.ModuleList([CostExpert(k, hidden, residual_scale=residual_scale) for _ in range(experts)])
 
     def forward(self, query_tokens: torch.Tensor, semantic_tokens: torch.Tensor, cost: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         fused, sparse_weights = self.guidance(torch.cat([query_tokens, semantic_tokens], dim=1))
         weights = torch.softmax(self.router(torch.cat([cost, fused], dim=1)), dim=1)
         maps = torch.stack([expert(cost, fused) for expert in self.experts], dim=1)
-        residual = (maps * weights.unsqueeze(2)).sum(dim=1)
-        base = cost.min(dim=1, keepdim=True).values
-        flat = base.flatten(1)
-        lo = flat.min(dim=1).values[:, None, None, None]
-        hi = flat.max(dim=1).values[:, None, None, None]
-        base = (base - lo) / (hi - lo + 1e-6)
-        base_logit = torch.logit(base.clamp(1e-4, 1.0 - 1e-4))
-        return base_logit + self.residual_scale * residual, sparse_weights
+        return (maps * weights.unsqueeze(2)).sum(dim=1), sparse_weights
