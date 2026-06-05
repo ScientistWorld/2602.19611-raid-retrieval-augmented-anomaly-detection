@@ -13,6 +13,20 @@
           "train_images": 80.0
         }
       }
+    },
+    "mvtec_hazelnut_dinov2": {
+      "results": {
+        "raid_hierarchical": {
+          "image_auroc": 76.92857142857143,
+          "image_ap": 82.16115869200677,
+          "image_f1max": 85.35031847133759,
+          "pixel_auroc": 98.04802919118436,
+          "pixel_ap": 38.769189103659166,
+          "pixel_f1max": 47.26027397260274,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        }
+      }
     }
   }
 }

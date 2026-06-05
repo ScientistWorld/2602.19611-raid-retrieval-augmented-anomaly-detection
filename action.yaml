@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Validate stricter RAID implementation: class-aware hierarchical retrieval, CLS-guided class selection, spatial guided cost experts, and MVTec bottle DINOv2 reproduction."
+milestone: core_claim
+notes: "Run multi-category MVTec DINOv2 reproduction: bottle plus hazelnut with accumulated scoring to target core_claim_plus."
