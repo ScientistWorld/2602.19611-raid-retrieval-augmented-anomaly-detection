@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU post-hoc train/test scoring for existing MVTec hazelnut prediction artifacts; bottle artifacts are not present without rerunning reproduction."
+notes: "Removed diagnostic-only raid_hierarchical rows from split scores so scoring methods match reference.json."
