@@ -62,26 +62,35 @@ Sixth scheduler smoke job completed with the paper-default 150 retrieved instanc
 
 This strengthens `core_claim`: the reproduced RAID hierarchy and guided cost-volume filter improves image AUROC, pixel AUROC, pixel AP, and pixel F1 on the synthetic smoke benchmark while keeping the retrieval candidate constraint at 150 candidates per patch instead of an exhaustive 9216-patch bank.
 
+Seventh scheduler job completed on real MVTec AD bottle images with frozen local DINOv2-small features:
+
+| Method | Image AUROC | Pixel AUROC | Pixel AP | Pixel F1max | Retrieval candidates / patch |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| flat_retrieval | 100.00 | 99.04 | 84.92 | 79.13 | 10240 |
+| raid_repro | 100.00 | 98.93 | 84.70 | 80.07 | 50 |
+
+This restores `core_claim` after the continuation audit: on real industrial anomaly data and DINOv2 tokens, the reproduced RAID computation preserves nearly the same localization quality as exhaustive flat retrieval while using 205x fewer per-patch retrieval candidates. The next run increases the setting toward the paper configuration with 80 normal templates, 50 semantic prototypes, and 150 retrieved instances.
+
 ## Deviations From Paper
 
-- Real MVTec AD download is unresolved: a tested mydrive archive URL returned 404 on 2026-06-05. The first job therefore uses deterministic synthetic textured anomaly data.
-- The runnable reproduction uses a compact frozen patch-token extractor for the smoke job while preserving RAID's retrieval and MoE computation. `scripts/download.sh` includes verified DINOv2-small URLs for future scale-up.
+- Real MVTec AD now uses a verified HuggingFace-hosted archive fetched into `data/downloads/mvtec_ad`; the runnable real-data reproduction uses the bottle category rather than all MVTec categories.
+- The smoke benchmark still uses a compact frozen patch-token extractor; the real-data benchmark uses local DINOv2-small weights fetched by `scripts/download.sh`.
 - Image scale, number of semantic prototypes, number of retrieved instances, and epochs are reduced to fit a first scheduler smoke run.
 - After the first job, the filter was changed to start from the retrieved cost-volume prior and learn a residual, matching RAID's role as a cost-volume denoiser rather than an unconstrained map generator.
 - After the second job, the smoke extractor was changed from random frozen convolutions to deterministic patch statistics. This is still a scale substitute for DINOv2 tokens, not a substitute for RAID's retrieval-and-filter algorithm.
 - After the third job, the retrieval candidate count was raised toward the paper's larger top-K setting and the filter loss now combines positive-weighted focal BCE with Dice loss for sparse masks.
 - After the fourth job, filter training was moved to on-the-fly synthetic anomalies generated from normal training images.
 - After the fifth job, the compact method reached `core_claim` on synthetic data.
-- The sixth job raised K to the paper's 150-candidate default and trained longer; this improved the core metric margin, but the reproduction still uses synthetic data and compact deterministic features rather than real MVTec/VisA images with DINOv2.
+- The sixth job raised K to the paper's 150-candidate default and trained longer on synthetic data; the seventh job moved the core claim to real MVTec bottle data with DINOv2-small but used 40 train images, 40 test images, 16 semantic prototypes, 50 retrieved instances, and 8 filter epochs.
 
 ## What Remains
 
 - Improve image-level AP and close the gap to full paper-scale performance.
-- Acquire a verified public MVTec or VisA dataset URL and run the method on a real benchmark category.
-- Replace the compact feature extractor with local DINOv2-small weights for a closer reproduction.
-- Expand beyond `core_claim` by adding real-data categories, DINOv2 features, and additional paper baselines.
+- Expand the real-data experiment to all bottle test images and more paper-like RAID hyperparameters.
+- Add more MVTec categories or VisA categories if budget remains after the expanded bottle run.
+- Improve image-level AP and close the gap to full paper-scale aggregate performance.
 
 ## Issues
 
 - The official RAID scripts hardcode device IDs and local dataset paths, so the environment uses a separate wrapper instead of running those scripts directly.
-- Continuation audit found the prior `core_claim` was too weak because it used synthetic data and deterministic patch statistics. The workspace now includes a real MVTec bottle + frozen DINOv2-small path, and the next scheduler job evaluates that setting.
+- Continuation audit found the prior `core_claim` was too weak because it used synthetic data and deterministic patch statistics. The subsequent real MVTec bottle + frozen DINOv2-small job completed successfully and supports `core_claim`.

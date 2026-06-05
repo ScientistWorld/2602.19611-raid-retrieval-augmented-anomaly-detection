@@ -13,4 +13,6 @@
 - [x] Run larger-K RAID smoke job with sparse-mask loss.
 - [x] Run self-supervised synthetic training smoke job.
 - [x] Run paper-default K=150 longer smoke job.
+- [x] Run real MVTec bottle + DINOv2 core-claim job.
 - [x] Analyze scores and update milestone to `core_claim`.
+- [ ] Run expanded MVTec bottle + DINOv2 job with paper-like K=150 settings.

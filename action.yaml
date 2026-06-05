@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Audit found prior core_claim was synthetic/stat-feature only. Submit GPU test job for real MVTec bottle with frozen DINOv2-small tokens, flat retrieval baseline, RAID hierarchical retrieval + guided MoE, and independent evaluation."
+milestone: core_claim
+notes: "Core claim restored on real MVTec bottle+DINOv2. Submit expanded GPU test with 80 train images, all bottle test images, 50 semantic prototypes, and paper-default 150 retrieved instances."

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -14,5 +14,10 @@
 - Continuation audit found the prior `core_claim` relied on synthetic data and deterministic feature statistics rather than the paper's DINOv2 feature setting.
 - Added a real MVTec bottle experiment path with frozen DINOv2-small tokens and prepared a scheduler job to test the RAID pipeline on real industrial data.
 
+### [2026-06-05 05:07] - core_claim
+- Real MVTec AD bottle + frozen local DINOv2-small job completed successfully on 40 normal training images and 40 test images.
+- RAID reproduced the paper's constrained retrieval claim: pixel AUROC 98.93 versus 99.04 for exhaustive flat retrieval, pixel F1 80.07 versus 79.13, while reducing per-patch retrieval candidates from 10240 to 50.
+- The next job expands this setting toward paper defaults with more normal templates, all bottle test images, 50 semantic prototypes, and 150 retrieved instances.
+
 ## Stop Justification
-- Continuing from audited milestone `method_runs`; next job targets `core_claim` on real MVTec bottle data.
+- Current environment reaches `core_claim` on real MVTec bottle data. Further jobs target stronger coverage and more paper-like hyperparameters.

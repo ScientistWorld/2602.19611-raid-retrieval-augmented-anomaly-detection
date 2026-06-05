@@ -62,8 +62,8 @@
           "pixel_auroc": 95.7,
           "pixel_ap": 60.0,
           "pixel_f1max": 60.0,
-          "retrieval_candidates_per_patch": 10240,
-          "train_images": 40
+          "retrieval_candidates_per_patch": 20480,
+          "train_images": 80
         },
         "raid_repro": {
           "type": "proposed",
@@ -73,8 +73,8 @@
           "pixel_auroc": 98.6,
           "pixel_ap": 71.7,
           "pixel_f1max": 70.0,
-          "retrieval_candidates_per_patch": 50,
-          "train_images": 40
+          "retrieval_candidates_per_patch": 150,
+          "train_images": 80
         }
       }
     }
