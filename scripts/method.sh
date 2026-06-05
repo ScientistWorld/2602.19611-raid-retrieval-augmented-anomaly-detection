@@ -6,6 +6,7 @@ python -m method.raid_repro.run \
   --dataset "${DATASET_KIND:-synthetic}" \
   --dataset-root "${DATASET_ROOT:-data/synthetic_textures}" \
   --output-dir outputs/raid_repro \
+  --raw-output-dir outputs/raid_hierarchical \
   --extractor "${EXTRACTOR:-stats}" \
   --image-size "${IMAGE_SIZE:-224}" \
   --semantic-prototypes "${SEMANTIC_PROTOTYPES:-16}" \

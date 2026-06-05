@@ -57,6 +57,20 @@ def _synthetic_training_batch(
     return torch.stack(images).to(device), torch.stack(masks).to(device)
 
 
+def _normalized_min_cost(cost: torch.Tensor) -> torch.Tensor:
+    base = cost.min(dim=1, keepdim=True).values
+    flat = base.flatten(1)
+    lo = flat.min(dim=1).values[:, None, None, None]
+    hi = flat.max(dim=1).values[:, None, None, None]
+    return (base - lo) / (hi - lo + 1e-6)
+
+
+def _image_score(score_map: np.ndarray) -> float:
+    flat = np.sort(score_map.reshape(-1))
+    top = flat[-max(1, int(0.01 * flat.size)) :]
+    return float(top.mean())
+
+
 def train_and_predict(args: argparse.Namespace) -> None:
     if args.dataset == "mvtec":
         prepare_mvtec(args.mvtec_archive, args.dataset_root, args.mvtec_category)
@@ -153,17 +167,47 @@ def train_and_predict(args: argparse.Namespace) -> None:
         "config": vars(args),
     }
     torch.save(ckpt, args.output_dir / "guided_cost_moe.pt")
+    raw_fh = None
+    if args.raw_output_dir:
+        args.raw_output_dir.mkdir(parents=True, exist_ok=True)
+        (args.raw_output_dir / "metadata.json").write_text(
+            json.dumps(
+                {
+                    "retrieval_candidates_per_patch": args.k_instances,
+                    "semantic_prototypes": args.semantic_prototypes,
+                    "semantic_candidates_per_patch": args.k_semantic,
+                    "train_images": len(train_records),
+                    "extractor": args.extractor,
+                    "dataset": args.dataset,
+                    "ablation": "hierarchical_retrieval_before_guided_filter",
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        raw_fh = (args.raw_output_dir / "predictions.jsonl").open("w", encoding="utf-8")
     with (args.output_dir / "predictions.jsonl").open("w", encoding="utf-8") as fh:
-        for record in test_records:
-            with torch.no_grad():
-                _, patches, _ = _extract_batch(extractor, args.dataset_root, [record], args.image_size, device)
-                cost, semantic = retrieve_cost_volume(patches, index)
-                query = patches.transpose(1, 2).reshape(1, args.token_dim, *grid)
-                logits, _ = model(query, semantic, cost)
-                score_map = torch.sigmoid(logits)[0, 0].detach().cpu().numpy()
-            flat = np.sort(score_map.reshape(-1))
-            top = flat[-max(1, int(0.01 * flat.size)) :]
-            fh.write(json.dumps({"image": record["image"], "image_score": float(top.mean()), "score_map": score_map.tolist()}) + "\n")
+        try:
+            for record in test_records:
+                with torch.no_grad():
+                    _, patches, _ = _extract_batch(extractor, args.dataset_root, [record], args.image_size, device)
+                    cost, semantic = retrieve_cost_volume(patches, index)
+                    query = patches.transpose(1, 2).reshape(1, args.token_dim, *grid)
+                    logits, _ = model(query, semantic, cost)
+                    score_map = torch.sigmoid(logits)[0, 0].detach().cpu().numpy()
+                    raw_map = _normalized_min_cost(cost)[0, 0].detach().cpu().numpy()
+                fh.write(
+                    json.dumps({"image": record["image"], "image_score": _image_score(score_map), "score_map": score_map.tolist()})
+                    + "\n"
+                )
+                if raw_fh:
+                    raw_fh.write(
+                        json.dumps({"image": record["image"], "image_score": _image_score(raw_map), "score_map": raw_map.tolist()})
+                        + "\n"
+                    )
+        finally:
+            if raw_fh:
+                raw_fh.close()
 
 
 def main() -> None:
@@ -171,6 +215,7 @@ def main() -> None:
     parser.add_argument("--dataset", choices=["synthetic", "mvtec"], default="synthetic")
     parser.add_argument("--dataset-root", type=Path, default=Path("data/synthetic_textures"))
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/raid_repro"))
+    parser.add_argument("--raw-output-dir", type=Path, default=None)
     parser.add_argument("--extractor", choices=["stats", "dinov2"], default="stats")
     parser.add_argument("--dinov2-dir", type=Path, default=Path("data/downloads/dinov2-small"))
     parser.add_argument("--mvtec-archive", type=Path, default=Path("data/downloads/mvtec_ad/mvtec_anomaly_detection.tar.xz"))

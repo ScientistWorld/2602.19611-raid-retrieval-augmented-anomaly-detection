@@ -80,6 +80,15 @@ Eighth scheduler job completed the expanded MVTec bottle setting with 80 train i
 
 This keeps the paper's retrieval-efficiency constraint on the fuller bottle evaluation, but the guided filter residual is too strong at this scale and degrades the cost prior more than expected. The next job keeps the same expanded protocol and RAID computation while using a conservative residual scale and lower learning rate to stabilize the guided cost filter.
 
+Ninth scheduler job completed the conservative residual-scale rerun:
+
+| Method | Image AUROC | Pixel AUROC | Pixel AP | Pixel F1max | Retrieval candidates / patch |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| flat_retrieval | 100.00 | 98.70 | 75.38 | 76.21 | 20480 |
+| raid_repro | 99.29 | 95.95 | 66.78 | 65.81 | 150 |
+
+The lower learning rate and smaller residual did not improve the expanded setting; longer training appears to overfit synthetic self-supervised defects and still harms pixel ranking on real anomalies. The next run adds a `raid_hierarchical` diagnostic artifact that scores the hierarchical top-K retrieval map before the guided filter, while also retrying the full guided model with shorter training and a smaller residual.
+
 ## Deviations From Paper
 
 - Real MVTec AD now uses a verified HuggingFace-hosted archive fetched into `data/downloads/mvtec_ad`; the runnable real-data reproduction uses the bottle category rather than all MVTec categories.
@@ -92,6 +101,7 @@ This keeps the paper's retrieval-efficiency constraint on the fuller bottle eval
 - After the fifth job, the compact method reached `core_claim` on synthetic data.
 - The sixth job raised K to the paper's 150-candidate default and trained longer on synthetic data; the seventh job moved the core claim to real MVTec bottle data with DINOv2-small but used 40 train images, 40 test images, 16 semantic prototypes, 50 retrieved instances, and 8 filter epochs.
 - The eighth job used the paper-like 80 train images, all bottle test images, 50 semantic prototypes, and 150 retrieved instances. It preserves the retrieval constraint but trails exhaustive retrieval, so the next job reduces the learned residual magnitude rather than changing the retrieval procedure.
+- The ninth job showed that conservative residual scaling plus longer training worsens the expanded setting. The next job records both full guided RAID and a raw hierarchical-retrieval ablation to identify whether the learned filter or top-K hierarchy is responsible.
 
 ## What Remains
 
@@ -99,6 +109,7 @@ This keeps the paper's retrieval-efficiency constraint on the fuller bottle eval
 - Expand the real-data experiment to all bottle test images and more paper-like RAID hyperparameters.
 - Add more MVTec categories or VisA categories if budget remains after the expanded bottle run.
 - Improve image-level AP and close the gap to full paper-scale aggregate performance.
+- Use the new hierarchical ablation output to decide whether future effort should target retrieval grouping or guided filter training.
 
 ## Issues
 

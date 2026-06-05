@@ -24,5 +24,10 @@
 - RAID maintained high image AUROC 99.68 and pixel AUROC 97.14 while reducing per-patch candidates from 20480 to 150, but the guided filter lagged the exhaustive baseline on pixel AP and F1.
 - Added a residual-scale control for the guided filter and prepared a stabilized rerun under the same expanded protocol.
 
+### [2026-06-05 05:29] - core_claim
+- Stabilized rerun completed with lower learning rate, 24 epochs, and residual scale 0.25.
+- RAID kept the 150-candidate constraint but pixel AUROC fell to 95.95, so conservative residual scaling did not improve the expanded setting.
+- Added a hierarchical-retrieval ablation output to diagnose whether the top-K hierarchy or the guided filter is limiting expanded real-data performance.
+
 ## Stop Justification
 - Current environment reaches `core_claim` on real MVTec bottle data. Further jobs target stronger coverage and more paper-like hyperparameters.

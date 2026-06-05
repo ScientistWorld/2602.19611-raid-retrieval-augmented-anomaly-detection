@@ -2,7 +2,7 @@
 set -euo pipefail
 
 cd /home/user
-rm -rf outputs/flat_retrieval outputs/raid_repro scoring/scores.json
+rm -rf outputs/flat_retrieval outputs/raid_repro outputs/raid_hierarchical scoring/scores.json
 python -m data.mvtec --root data/mvtec_ad --category bottle
 
 export DATASET_KIND=mvtec
@@ -15,10 +15,10 @@ export TEST_LIMIT=0
 export SEMANTIC_PROTOTYPES=50
 export K_SEMANTIC=5
 export K_INSTANCES=150
-export RAID_EPOCHS=24
+export RAID_EPOCHS=8
 export RAID_BATCH_SIZE=4
-export RAID_LR=5e-4
-export RAID_RESIDUAL_SCALE=0.25
+export RAID_LR=1e-3
+export RAID_RESIDUAL_SCALE=0.10
 
 bash scripts/baseline.sh
 bash scripts/method.sh

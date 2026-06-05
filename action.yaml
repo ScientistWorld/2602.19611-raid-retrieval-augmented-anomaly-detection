@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Expanded MVTec bottle+DINOv2 run completed but the guided filter residual hurt pixel AP/F1. Submit stabilized rerun with the same 80-train/all-test/K=150 protocol, lower LR, 24 epochs, and residual_scale=0.25."
+notes: "Stabilized rerun worsened expanded MVTec pixel AUROC. Submit diagnostic run with same 80-train/all-test/K=150 protocol, shorter guided-filter training, residual_scale=0.10, and a raid_hierarchical raw top-K retrieval ablation output."

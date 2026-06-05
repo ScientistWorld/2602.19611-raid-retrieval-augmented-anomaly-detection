@@ -29,7 +29,17 @@ if [ -f outputs/raid_repro/predictions.jsonl ]; then
     --scores scoring/scores.json
 fi
 
+if [ -f outputs/raid_hierarchical/predictions.jsonl ]; then
+  FOUND=$((FOUND + 1))
+  python -m eval.evaluate_outputs \
+    --dataset-root "$DATASET_ROOT" \
+    --experiment "$EXPERIMENT" \
+    --method-name raid_hierarchical \
+    --predictions outputs/raid_hierarchical/predictions.jsonl \
+    --scores scoring/scores.json
+fi
+
 if [ "$FOUND" -eq 0 ]; then
-  echo "No prediction artifacts found under outputs/flat_retrieval or outputs/raid_repro" >&2
+  echo "No prediction artifacts found under outputs/flat_retrieval, outputs/raid_repro, or outputs/raid_hierarchical" >&2
   exit 2
 fi
