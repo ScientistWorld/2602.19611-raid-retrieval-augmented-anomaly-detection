@@ -60,10 +60,10 @@ def _add_defect(img: Image.Image, rng: np.random.Generator) -> tuple[Image.Image
     # Keep defects subtle enough that full-bank nearest neighbor retrieval does
     # not saturate the benchmark, while still giving the supervised RAID filter
     # a localized target during its self-supervised denoising step.
-    tint = img_arr.mean(axis=(0, 1)) + rng.normal(0.0, 22.0, size=3)
-    patch = 0.78 * img_arr + 0.14 * defect_arr + 0.08 * tint
-    out = img_arr * (1.0 - 0.45 * mask_arr[..., None]) + patch * (0.45 * mask_arr[..., None])
-    hard_mask = (mask_arr > 0.28).astype(np.uint8) * 255
+    tint = img_arr.mean(axis=(0, 1)) + rng.normal(0.0, 38.0, size=3)
+    patch = 0.58 * img_arr + 0.28 * defect_arr + 0.14 * tint
+    out = img_arr * (1.0 - 0.62 * mask_arr[..., None]) + patch * (0.62 * mask_arr[..., None])
+    hard_mask = (mask_arr > 0.25).astype(np.uint8) * 255
     return Image.fromarray(np.uint8(np.clip(out, 0, 255))), Image.fromarray(hard_mask, mode="L")
 
 

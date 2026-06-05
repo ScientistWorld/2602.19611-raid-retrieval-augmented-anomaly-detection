@@ -8,5 +8,6 @@
 - [x] Add container and setup scripts.
 - [x] Add scoring reference and target docs.
 - [x] Run scheduler smoke job.
-- [ ] Run corrected RAID filter smoke job.
+- [x] Run corrected RAID filter smoke job.
+- [ ] Run deterministic-feature RAID smoke job.
 - [ ] Analyze scores and update milestone.

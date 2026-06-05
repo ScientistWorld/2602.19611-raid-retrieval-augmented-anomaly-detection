@@ -12,32 +12,53 @@ def l2_normalize(x: torch.Tensor, dim: int = -1) -> torch.Tensor:
 
 
 class PatchFeatureExtractor(nn.Module):
-    """Small frozen patch-token extractor used for the smoke reproduction.
+    """Deterministic patch-token extractor used for the smoke reproduction.
 
     RAID uses frozen DINOv2 ViT CLS and patch tokens. This module exposes the
-    same token interface for the synthetic smoke run while the environment also
-    records DINOv2 download instructions for scale-up experiments.
+    same token interface for the synthetic smoke run. It uses fixed RGB,
+    gradient, and local-contrast patch statistics instead of random weights so
+    the retrieval memory has a meaningful normality signal.
     """
 
     def __init__(self, dim: int = 64) -> None:
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Conv2d(3, 32, 7, stride=2, padding=3),
-            nn.GroupNorm(4, 32),
-            nn.GELU(),
-            nn.Conv2d(32, dim, 7, stride=2, padding=3),
-            nn.GroupNorm(8, dim),
-            nn.GELU(),
-            nn.AvgPool2d(4),
-        )
-        for p in self.parameters():
-            p.requires_grad_(False)
+        self.dim = dim
+        sobel_x = torch.tensor([[-1.0, 0.0, 1.0], [-2.0, 0.0, 2.0], [-1.0, 0.0, 1.0]]) / 8.0
+        sobel_y = sobel_x.t()
+        self.register_buffer("sobel_x", sobel_x.view(1, 1, 3, 3).repeat(3, 1, 1, 1))
+        self.register_buffer("sobel_y", sobel_y.view(1, 1, 3, 3).repeat(3, 1, 1, 1))
+        freq = torch.arange(1, 8, dtype=torch.float32)
+        self.register_buffer("freq", freq)
 
     def forward(self, images: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, tuple[int, int]]:
-        fmap = self.net(images)
-        b, c, h, w = fmap.shape
+        patch = 14
+        h = images.shape[-2] // patch
+        w = images.shape[-1] // patch
+        images = images[..., : h * patch, : w * patch]
+        rgb = F.avg_pool2d(images, patch, stride=patch)
+        gx = F.conv2d(images, self.sobel_x, padding=1, groups=3)
+        gy = F.conv2d(images, self.sobel_y, padding=1, groups=3)
+        grad = F.avg_pool2d(torch.sqrt(gx.square() + gy.square() + 1e-6), patch, stride=patch)
+        sq = F.avg_pool2d(images.square(), patch, stride=patch)
+        contrast = torch.sqrt((sq - rgb.square()).clamp_min(0.0) + 1e-6)
+        yy, xx = torch.meshgrid(
+            torch.linspace(-1.0, 1.0, h, device=images.device),
+            torch.linspace(-1.0, 1.0, w, device=images.device),
+            indexing="ij",
+        )
+        coords = torch.stack([xx, yy], dim=0).expand(images.shape[0], -1, -1, -1)
+        base = torch.cat([rgb, grad, contrast, coords], dim=1)
+        channels = [base]
+        for f in self.freq:
+            channels.append(torch.sin(base[:, :3] * f * torch.pi))
+            channels.append(torch.cos(base[:, :3] * f * torch.pi))
+        fmap = torch.cat(channels, dim=1)
+        if fmap.shape[1] < self.dim:
+            reps = (self.dim + fmap.shape[1] - 1) // fmap.shape[1]
+            fmap = fmap.repeat(1, reps, 1, 1)
+        fmap = fmap[:, : self.dim]
         patches = fmap.flatten(2).transpose(1, 2)
-        cls = fmap.mean(dim=(2, 3))
+        cls = patches.mean(dim=1)
         return l2_normalize(cls), l2_normalize(patches), (h, w)
 
 

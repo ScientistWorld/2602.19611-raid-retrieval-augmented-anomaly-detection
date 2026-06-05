@@ -17,12 +17,22 @@ First scheduler smoke job completed successfully.
 
 This establishes `method_runs`: the implemented RAID path executes and scores. It is not `core_claim` because the guided filter output was near-constant and the synthetic benchmark was too easy for the flat baseline.
 
+Second scheduler smoke job also completed successfully after residual anchoring, but the subtler data exposed a different issue:
+
+| Method | Image AUROC | Pixel AUROC | Pixel AP | Retrieval candidates / patch |
+| --- | ---: | ---: | ---: | ---: |
+| flat_retrieval | 56.64 | 46.94 | 1.56 | 9216 |
+| raid_repro | 53.13 | 45.25 | 1.39 | 8 |
+
+The compact extractor was still a frozen random convolutional network, so the retrieval memory did not contain stable texture semantics. The next run replaces it with deterministic RGB, gradient, contrast, coordinate, and sinusoidal patch statistics.
+
 ## Deviations From Paper
 
 - Real MVTec AD download is unresolved: a tested mydrive archive URL returned 404 on 2026-06-05. The first job therefore uses deterministic synthetic textured anomaly data.
 - The runnable reproduction uses a compact frozen patch-token extractor for the smoke job while preserving RAID's retrieval and MoE computation. `scripts/download.sh` includes verified DINOv2-small URLs for future scale-up.
 - Image scale, number of semantic prototypes, number of retrieved instances, and epochs are reduced to fit a first scheduler smoke run.
 - After the first job, the filter was changed to start from the retrieved cost-volume prior and learn a residual, matching RAID's role as a cost-volume denoiser rather than an unconstrained map generator.
+- After the second job, the smoke extractor was changed from random frozen convolutions to deterministic patch statistics. This is still a scale substitute for DINOv2 tokens, not a substitute for RAID's retrieval-and-filter algorithm.
 
 ## What Remains
 
