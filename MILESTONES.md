@@ -40,4 +40,4 @@
 - Packaged `scripts/reproduce.sh` to reproduce the real MVTec bottle + DINOv2 experiment by default.
 
 ## Stop Justification
-- Current environment reaches `core_claim_plus`: the core claim is reproduced on real MVTec bottle data and expanded to the all-test, 80-template, 150-candidate setting with a validated reusable evaluator.
+- Completed at milestone `core_claim_plus`.
