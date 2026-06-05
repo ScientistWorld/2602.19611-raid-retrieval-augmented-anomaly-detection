@@ -151,7 +151,7 @@ def main() -> None:
     parser.add_argument("--token-dim", type=int, default=64)
     parser.add_argument("--semantic-prototypes", type=int, default=16)
     parser.add_argument("--k-semantic", type=int, default=5)
-    parser.add_argument("--k-instances", type=int, default=64)
+    parser.add_argument("--k-instances", type=int, default=150)
     parser.add_argument("--hidden", type=int, default=64)
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=4)

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -28,3 +28,8 @@
 - Fourth scheduler job completed with exit code 0.
 - Larger K and sparse loss did not improve RAID, which remained near 45.5 pixel AUROC.
 - Switched filter training to on-the-fly synthetic anomalies from normal training images for the next run.
+
+### [2026-06-05 04:15] - core_claim
+- Fifth scheduler job completed with exit code 0.
+- RAID reproduced the core retrieval/filter claim on the synthetic smoke setting: pixel AUROC 61.37 and pixel AP 2.46 versus flat retrieval 60.21 and 2.15.
+- RAID used 64 retrieval candidates per patch versus the flat baseline's 9216 candidates.

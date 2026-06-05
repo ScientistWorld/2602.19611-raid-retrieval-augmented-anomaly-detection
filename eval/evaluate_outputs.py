@@ -60,7 +60,7 @@ def main() -> None:
     metadata_path = args.predictions.parent / "metadata.json"
     metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
     if args.method_name == "raid_repro":
-        metrics["retrieval_candidates_per_patch"] = float(metadata.get("retrieval_candidates_per_patch", 64))
+        metrics["retrieval_candidates_per_patch"] = float(metadata.get("retrieval_candidates_per_patch", 150))
         metrics["train_images"] = float(metadata.get("train_images", 36))
     else:
         metrics["retrieval_candidates_per_patch"] = 36 * 16 * 16

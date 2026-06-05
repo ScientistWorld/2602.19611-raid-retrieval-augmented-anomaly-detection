@@ -11,5 +11,6 @@
 - [x] Run corrected RAID filter smoke job.
 - [x] Run deterministic-feature RAID smoke job.
 - [x] Run larger-K RAID smoke job with sparse-mask loss.
-- [ ] Run self-supervised synthetic training smoke job.
+- [x] Run self-supervised synthetic training smoke job.
+- [ ] Run paper-default K=150 longer smoke job.
 - [ ] Analyze scores and update milestone.

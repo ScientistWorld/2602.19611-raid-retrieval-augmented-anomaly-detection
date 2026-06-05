@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Fifth GPU smoke job: train RAID filter on on-the-fly synthetic defects from normal training images with larger K and sparse-mask loss."
+milestone: core_claim
+notes: "Sixth GPU smoke job: strengthen core-claim result with paper-default K=150 retrieval and 80 epochs of self-supervised synthetic filter training."
