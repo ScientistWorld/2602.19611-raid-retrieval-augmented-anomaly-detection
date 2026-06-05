@@ -1,0 +1,512 @@
+{
+  "train": [
+    {
+      "image": "train/images/0000.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0001.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0002.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0003.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0004.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0005.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0006.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0007.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0008.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0009.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0010.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0011.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0012.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0013.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0014.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0015.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0016.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0017.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0018.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0019.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0020.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0021.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0022.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0023.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0024.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0025.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0026.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0027.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0028.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0029.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0030.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0031.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0032.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0033.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0034.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "train/images/0035.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    }
+  ],
+  "val": [
+    {
+      "image": "val/images/0000.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0001.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0002.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0003.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0004.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0005.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0006.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0007.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0008.png",
+      "mask": "val/masks/0008.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0009.png",
+      "mask": "val/masks/0009.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0010.png",
+      "mask": "val/masks/0010.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0011.png",
+      "mask": "val/masks/0011.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0012.png",
+      "mask": "val/masks/0012.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0013.png",
+      "mask": "val/masks/0013.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0014.png",
+      "mask": "val/masks/0014.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "val/images/0015.png",
+      "mask": "val/masks/0015.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    }
+  ],
+  "test": [
+    {
+      "image": "test/images/0000.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0001.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0002.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0003.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0004.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0005.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0006.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0007.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0008.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0009.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0010.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0011.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0012.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0013.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0014.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0015.png",
+      "mask": null,
+      "label": 0,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0016.png",
+      "mask": "test/masks/0016.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0017.png",
+      "mask": "test/masks/0017.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0018.png",
+      "mask": "test/masks/0018.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0019.png",
+      "mask": "test/masks/0019.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0020.png",
+      "mask": "test/masks/0020.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0021.png",
+      "mask": "test/masks/0021.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0022.png",
+      "mask": "test/masks/0022.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0023.png",
+      "mask": "test/masks/0023.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0024.png",
+      "mask": "test/masks/0024.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0025.png",
+      "mask": "test/masks/0025.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0026.png",
+      "mask": "test/masks/0026.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0027.png",
+      "mask": "test/masks/0027.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0028.png",
+      "mask": "test/masks/0028.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0029.png",
+      "mask": "test/masks/0029.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0030.png",
+      "mask": "test/masks/0030.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    },
+    {
+      "image": "test/images/0031.png",
+      "mask": "test/masks/0031.png",
+      "label": 1,
+      "category": "synthetic_texture"
+    }
+  ]
+}

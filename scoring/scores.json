@@ -1,0 +1,28 @@
+{
+  "experiments": {
+    "synthetic_texture_smoke": {
+      "results": {
+        "flat_retrieval": {
+          "image_auroc": 100.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 98.50767446451486,
+          "pixel_ap": 71.95869208344911,
+          "pixel_f1max": 68.88888888888889,
+          "retrieval_candidates_per_patch": 9216,
+          "train_images": 36
+        },
+        "raid_repro": {
+          "image_auroc": 48.828125,
+          "image_ap": 49.78049065874677,
+          "image_f1max": 66.66666666666666,
+          "pixel_auroc": 45.46780919948672,
+          "pixel_ap": 1.7991527068832078,
+          "pixel_f1max": 4.675939627108612,
+          "retrieval_candidates_per_patch": 8,
+          "train_images": 36
+        }
+      }
+    }
+  }
+}
