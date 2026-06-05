@@ -1,17 +1,14 @@
-# Problem Definition
+# Problem
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Industrial anomaly detection learns from normal training images and identifies anomalous test images and anomalous pixels. The reusable task is to score test images with an anomaly map and an image-level anomaly score.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+Inputs:
+- Normal training images for one visual category.
+- Test images containing normal and defective examples.
+- Pixel masks for defective test images, used only by evaluation.
 
-## Research Question
+Outputs:
+- A prediction artifact with one record per test image.
+- Each record must contain the image path, an image-level anomaly score, and a dense anomaly score map.
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The smoke benchmark in this workspace uses deterministic textured synthetic data because a verified direct MVTec AD archive URL was not available during this turn. The task remains non-trivial: anomalies are localized texture/color disruptions on structured normal textures.

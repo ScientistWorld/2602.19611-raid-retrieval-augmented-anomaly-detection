@@ -1,14 +1,9 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
+set -euo pipefail
 
 cd /home/user
-
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python -m method.raid_repro.run \
+  --dataset-root data/synthetic_textures \
+  --output-dir outputs/raid_repro \
+  --epochs "${RAID_EPOCHS:-4}" \
+  --batch-size "${RAID_BATCH_SIZE:-4}"

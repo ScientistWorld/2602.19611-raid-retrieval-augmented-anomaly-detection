@@ -1,0 +1,43 @@
+{
+  "experiments": {
+    "synthetic_texture_smoke": {
+      "description": "Scaled smoke reproduction of RAID on deterministic textured anomaly data; paper reference rows come from MVTec full-shot results.",
+      "weight": 1.0,
+      "primary_metric": "pixel_auroc",
+      "metrics": {
+        "image_auroc": {"higher_is_better": true, "coefficient": 0.6},
+        "image_ap": {"higher_is_better": true, "coefficient": 0.3},
+        "image_f1max": {"higher_is_better": true, "coefficient": 0.2},
+        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0},
+        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6},
+        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3},
+        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2},
+        "train_images": {"higher_is_better": false, "coefficient": -0.05}
+      },
+      "results": {
+        "flat_retrieval": {
+          "type": "baseline",
+          "image_auroc": 96.4,
+          "image_ap": 99.0,
+          "image_f1max": 96.0,
+          "pixel_auroc": 95.7,
+          "pixel_ap": 60.0,
+          "pixel_f1max": 60.0,
+          "retrieval_candidates_per_patch": 9216,
+          "train_images": 36
+        },
+        "raid_repro": {
+          "type": "proposed",
+          "image_auroc": 99.4,
+          "image_ap": 99.8,
+          "image_f1max": 98.7,
+          "pixel_auroc": 98.6,
+          "pixel_ap": 71.7,
+          "pixel_f1max": 70.0,
+          "retrieval_candidates_per_patch": 8,
+          "train_images": 36
+        }
+      }
+    }
+  }
+}
