@@ -1,267 +1,227 @@
+"""Visible train slice evaluator for the unified MVTec AD benchmark (development feedback).
+
+Scores every submission directory under ``outputs/`` (no method names are
+hardcoded) from its raw ``predictions.jsonl`` alone. Nothing the method writes
+besides image scores and anomaly maps is read (no metadata, no self-reported
+numbers). Answers come only from ``eval/train/gt/`` (the hidden slice holds other defect types).
+
+Protocol (fixed here, not by the submission):
+* every submitted map is resized bilinearly to 256x256, the resolution of the
+  ground-truth masks; maps must be 2-D, between 1x1 and 256x256;
+* metrics are computed per category and macro-averaged over the 15 MVTec AD
+  categories, in percent;
+* AP and F1-max are tie-aware (one operating point per distinct score);
+* AUPRO integrates per-region overlap up to a false-positive rate of 0.3;
+* a submission that is unreadable, misses an image of the slice, repeats an
+  image, or contains a non-finite / malformed score or map is a failed run and
+  receives the worst value (0) in every metric.
+"""
+
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-from collections import defaultdict
+import math
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
-
-from eval.metrics import average_precision, f1_max, roc_auc
+from scipy import ndimage
+from sklearn.metrics import precision_recall_curve, roc_auc_score
 
 SLICE = "train"
-SLICE_PARITY = 0
-SPLIT_SEED = "raid-eval-split-v1"
+EXPERIMENT = "mvtec_ad_multiclass"
+METRICS = (
+    "image_auroc", "image_ap", "image_f1max",
+    "pixel_auroc", "pixel_ap", "pixel_f1max", "pixel_aupro",
+)
+EVAL_RES = 256
+MAX_MAP_SIDE = 256
+AUPRO_MAX_FPR = 0.3
+AUPRO_STEPS = 300
+GT_DIR = Path(__file__).resolve().parent / "gt"
 
 
-def _read_json(path: Path) -> dict[str, object]:
-    return json.loads(path.read_text(encoding="utf-8"))
+class InvalidSubmission(Exception):
+    pass
 
 
-def _read_predictions(path: Path) -> dict[str, dict[str, object]]:
-    records: dict[str, dict[str, object]] = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        pred = json.loads(line)
-        image = str(pred["image"])
-        if image in records:
-            raise ValueError(f"duplicate prediction for {image} in {path}")
-        records[image] = pred
-    return records
+_trapezoid = getattr(np, "trapezoid", None) or getattr(np, "trapz")
 
 
-def _defect_group(record: dict[str, object]) -> str:
-    image = str(record["image"])
-    parts = image.split("/")
-    if len(parts) >= 3 and parts[1] == "test":
-        return parts[2]
-    return str(record.get("label", "unknown"))
+def load_labels(gt_dir: Path = GT_DIR) -> dict[str, dict]:
+    return json.loads((gt_dir / "labels.json").read_text(encoding="utf-8"))
 
 
-def _split_records(records: list[dict[str, object]]) -> list[dict[str, object]]:
-    groups: dict[tuple[str, int, str], list[dict[str, object]]] = defaultdict(list)
-    for record in records:
-        key = (str(record.get("category", "")), int(record["label"]), _defect_group(record))
-        groups[key].append(record)
-
-    selected: list[dict[str, object]] = []
-    for key in sorted(groups):
-        group = groups[key]
-        group.sort(
-            key=lambda record: hashlib.sha256(
-                f"{SPLIT_SEED}:{record['image']}".encode("utf-8")
-            ).hexdigest()
-        )
-        selected.extend(record for idx, record in enumerate(group) if idx % 2 == SLICE_PARITY)
-    selected.sort(key=lambda record: str(record["image"]))
-    return selected
+def load_mask(gt_dir: Path, rec: dict) -> np.ndarray:
+    if not rec["mask"]:
+        return np.zeros((EVAL_RES, EVAL_RES), dtype=bool)
+    return np.asarray(Image.open(gt_dir / rec["mask"]).convert("L")) > 127
 
 
-def _experiment_category(experiment: str) -> str | None:
-    if experiment.startswith("mvtec_") and experiment.endswith("_dinov2"):
-        return experiment.removeprefix("mvtec_").removesuffix("_dinov2")
-    return None
+def _image_key(value: object) -> str:
+    return Path(str(value)).stem
 
 
-def _mask_array(root: Path, record: dict[str, object], shape: tuple[int, int]) -> np.ndarray:
-    mask = record.get("mask")
-    if not mask:
-        return np.zeros(shape, dtype=np.uint8)
-    img = Image.open(root / str(mask)).convert("L").resize((shape[1], shape[0]))
-    return (np.asarray(img) > 127).astype(np.uint8)
-
-
-def _connected_regions(mask: np.ndarray) -> list[np.ndarray]:
-    mask = np.asarray(mask, dtype=bool)
-    seen = np.zeros(mask.shape, dtype=bool)
-    regions: list[np.ndarray] = []
-    height, width = mask.shape
-    for row in range(height):
-        for col in range(width):
-            if not mask[row, col] or seen[row, col]:
+def read_predictions(path: Path, wanted: set[str]) -> dict[str, tuple[float, np.ndarray]]:
+    if not path.is_file():
+        raise InvalidSubmission(f"{path} does not exist")
+    preds: dict[str, tuple[float, np.ndarray]] = {}
+    with path.open("r", encoding="utf-8") as fh:
+        for line_no, line in enumerate(fh, 1):
+            if not line.strip():
                 continue
-            stack = [(row, col)]
-            coords: list[tuple[int, int]] = []
-            seen[row, col] = True
-            while stack:
-                cur_row, cur_col = stack.pop()
-                coords.append((cur_row, cur_col))
-                for nxt_row, nxt_col in (
-                    (cur_row - 1, cur_col),
-                    (cur_row + 1, cur_col),
-                    (cur_row, cur_col - 1),
-                    (cur_row, cur_col + 1),
-                ):
-                    if (
-                        0 <= nxt_row < height
-                        and 0 <= nxt_col < width
-                        and mask[nxt_row, nxt_col]
-                        and not seen[nxt_row, nxt_col]
-                    ):
-                        seen[nxt_row, nxt_col] = True
-                        stack.append((nxt_row, nxt_col))
-            region = np.zeros(mask.shape, dtype=bool)
-            rows, cols = zip(*coords)
-            region[np.array(rows), np.array(cols)] = True
-            regions.append(region)
-    return regions
-
-
-def _pixel_aupro(score_maps: list[np.ndarray], masks: list[np.ndarray], max_fpr: float = 0.3) -> float:
-    regions: list[tuple[int, np.ndarray]] = []
-    normal_scores: list[np.ndarray] = []
-    for idx, mask in enumerate(masks):
-        mask_bool = np.asarray(mask, dtype=bool)
-        normal_scores.append(score_maps[idx][~mask_bool])
-        for region in _connected_regions(mask_bool):
-            regions.append((idx, region))
-
-    if not regions:
-        return float("nan")
-
-    normal = np.concatenate([arr.reshape(-1) for arr in normal_scores if arr.size])
-    if normal.size == 0:
-        return float("nan")
-
-    all_scores = np.concatenate([score_map.reshape(-1) for score_map in score_maps])
-    thresholds = np.unique(all_scores)
-    if thresholds.size > 256:
-        thresholds = np.quantile(thresholds, np.linspace(0.0, 1.0, 256))
-    thresholds = np.r_[np.inf, thresholds[::-1], -np.inf]
-
-    fprs: list[float] = []
-    pros: list[float] = []
-    for threshold in thresholds:
-        false_positive_rate = float((normal >= threshold).mean())
-        if false_positive_rate > max_fpr:
-            continue
-        overlaps = [
-            float((score_maps[idx][region] >= threshold).mean())
-            for idx, region in regions
-        ]
-        fprs.append(false_positive_rate)
-        pros.append(float(np.mean(overlaps)))
-
-    if not fprs:
-        return 0.0
-    if fprs[-1] < max_fpr:
-        fprs.append(max_fpr)
-        pros.append(pros[-1])
-    return float(np.trapz(pros, fprs) / max_fpr)
-
-
-def _resource_metrics(predictions_path: Path) -> dict[str, float]:
-    metadata_path = predictions_path.parent / "metadata.json"
-    metadata = _read_json(metadata_path) if metadata_path.exists() else {}
-    return {
-        "retrieval_candidates_per_patch": float(metadata.get("retrieval_candidates_per_patch", 36 * 16 * 16)),
-        "train_images": float(metadata.get("train_images", 36)),
-    }
-
-
-def evaluate_predictions(dataset_root: Path, predictions_path: Path, experiment: str) -> dict[str, float]:
-    manifest = _read_json(dataset_root / "manifest.json")
-    manifest_records = list(manifest["test"])  # type: ignore[index]
-    category = _experiment_category(experiment)
-    if category is not None:
-        manifest_records = [
-            record
-            for record in manifest_records
-            if str(record.get("category", "")) == category
-        ]
-    records = _split_records(manifest_records)
-    if not records:
-        raise ValueError(f"No {SLICE} records found for experiment {experiment} in {dataset_root}")
-    predictions = _read_predictions(predictions_path)
-
-    missing = [str(record["image"]) for record in records if str(record["image"]) not in predictions]
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise InvalidSubmission(f"line {line_no}: not JSON ({exc})") from exc
+            if not isinstance(rec, dict) or "image" not in rec:
+                raise InvalidSubmission(f"line {line_no}: record without 'image'")
+            key = _image_key(rec["image"])
+            if key not in wanted:
+                continue
+            if key in preds:
+                raise InvalidSubmission(f"duplicate prediction for {key}")
+            score = rec.get("image_score")
+            if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score):
+                raise InvalidSubmission(f"{key}: image_score {score!r} is not a finite number")
+            try:
+                smap = np.asarray(rec.get("score_map"), dtype=np.float64)
+            except (TypeError, ValueError) as exc:
+                raise InvalidSubmission(f"{key}: score_map is not a numeric 2-D array") from exc
+            if smap.ndim != 2 or not (1 <= smap.shape[0] <= MAX_MAP_SIDE and 1 <= smap.shape[1] <= MAX_MAP_SIDE):
+                raise InvalidSubmission(f"{key}: score_map shape {smap.shape} not 2-D within 1..{MAX_MAP_SIDE}")
+            if not np.isfinite(smap).all():
+                raise InvalidSubmission(f"{key}: score_map has non-finite values")
+            preds[key] = (float(score), smap.astype(np.float32))
+    missing = wanted - set(preds)
     if missing:
-        preview = ", ".join(missing[:5])
-        raise ValueError(f"{predictions_path} is missing {len(missing)} {SLICE} predictions: {preview}")
+        raise InvalidSubmission(f"{len(missing)} {SLICE}-slice images have no prediction, e.g. {sorted(missing)[:3]}")
+    return preds
 
-    image_scores: list[float] = []
-    image_labels: list[int] = []
-    pixel_scores: list[np.ndarray] = []
-    pixel_labels: list[np.ndarray] = []
-    score_maps: list[np.ndarray] = []
-    masks: list[np.ndarray] = []
-    for record in records:
-        pred = predictions[str(record["image"])]
-        score_map = np.asarray(pred["score_map"], dtype=np.float32)
-        image_scores.append(float(pred["image_score"]))
-        image_labels.append(int(record["label"]))
-        mask = _mask_array(dataset_root, record, score_map.shape)
-        score_maps.append(score_map)
-        masks.append(mask)
-        pixel_scores.append(score_map.reshape(-1))
-        pixel_labels.append(mask.reshape(-1))
 
-    ps = np.concatenate(pixel_scores)
-    pl = np.concatenate(pixel_labels)
-    metrics = {
-        "image_auroc": roc_auc(np.array(image_scores), np.array(image_labels)) * 100.0,
-        "image_ap": average_precision(np.array(image_scores), np.array(image_labels)) * 100.0,
-        "image_f1max": f1_max(np.array(image_scores), np.array(image_labels)) * 100.0,
-        "pixel_auroc": roc_auc(ps, pl) * 100.0,
-        "pixel_ap": average_precision(ps, pl) * 100.0,
-        "pixel_f1max": f1_max(ps, pl) * 100.0,
-        "pixel_aupro": _pixel_aupro(score_maps, masks) * 100.0,
+def to_eval_res(smap: np.ndarray) -> np.ndarray:
+    if smap.shape == (EVAL_RES, EVAL_RES):
+        return smap.astype(np.float32)
+    img = Image.fromarray(np.ascontiguousarray(smap, dtype=np.float32), mode="F")
+    return np.asarray(img.resize((EVAL_RES, EVAL_RES), Image.BILINEAR), dtype=np.float32)
+
+
+def auroc(labels: np.ndarray, scores: np.ndarray) -> float:
+    return float(roc_auc_score(labels, scores))
+
+
+def ap_and_f1max(labels: np.ndarray, scores: np.ndarray) -> tuple[float, float]:
+    """Tie-aware: precision_recall_curve has one point per distinct score."""
+    precision, recall, _ = precision_recall_curve(labels, scores)
+    ap = float(-np.sum(np.diff(recall) * precision[:-1]))
+    denom = precision + recall
+    f1 = np.divide(2 * precision * recall, denom, out=np.zeros_like(denom), where=denom > 0)
+    return ap, float(f1.max())
+
+
+def aupro(maps: list[np.ndarray], masks: list[np.ndarray]) -> float:
+    neg = np.sort(np.concatenate([m[~k] for m, k in zip(maps, masks)]))
+    regions: list[np.ndarray] = []
+    for m, k in zip(maps, masks):
+        if not k.any():
+            continue
+        lab, n = ndimage.label(k)
+        for r in range(1, n + 1):
+            regions.append(np.sort(m[lab == r]))
+    if not regions or neg.size == 0:
+        raise ValueError("AUPRO needs both normal pixels and defect regions")
+    grid = np.linspace(0.0, AUPRO_MAX_FPR, AUPRO_STEPS + 1)[1:]
+    thresholds = np.unique(np.quantile(neg, 1.0 - grid))[::-1]
+    fprs, pros = [0.0], [0.0]
+    for t in thresholds:
+        fprs.append((neg.size - np.searchsorted(neg, t, side="left")) / neg.size)
+        pros.append(float(np.mean([(r.size - np.searchsorted(r, t, side="left")) / r.size for r in regions])))
+    fprs_a, pros_a = np.asarray(fprs), np.asarray(pros)
+    order = np.argsort(fprs_a, kind="stable")
+    fprs_a, pros_a = fprs_a[order], np.maximum.accumulate(pros_a[order])
+    if fprs_a[-1] < AUPRO_MAX_FPR:
+        fprs_a = np.append(fprs_a, AUPRO_MAX_FPR)
+        pros_a = np.append(pros_a, pros_a[-1])
+    cut = np.searchsorted(fprs_a, AUPRO_MAX_FPR, side="right")
+    x, y = fprs_a[:cut], pros_a[:cut]
+    if x[-1] < AUPRO_MAX_FPR:
+        x_next, y_next = fprs_a[cut], pros_a[cut]
+        y_end = y[-1] + (y_next - y[-1]) * (AUPRO_MAX_FPR - x[-1]) / max(x_next - x[-1], 1e-12)
+        x, y = np.append(x, AUPRO_MAX_FPR), np.append(y, y_end)
+    return float(_trapezoid(y, x) / AUPRO_MAX_FPR)
+
+
+def category_metrics(labels: list[int], scores: list[float], maps: list[np.ndarray], masks: list[np.ndarray]) -> dict[str, float]:
+    y = np.asarray(labels, dtype=np.int64)
+    s = np.asarray(scores, dtype=np.float64)
+    i_ap, i_f1 = ap_and_f1max(y, s)
+    py = np.concatenate([k.reshape(-1) for k in masks]).astype(np.int64)
+    ps = np.concatenate([m.reshape(-1) for m in maps]).astype(np.float64)
+    p_ap, p_f1 = ap_and_f1max(py, ps)
+    return {
+        "image_auroc": auroc(y, s),
+        "image_ap": i_ap,
+        "image_f1max": i_f1,
+        "pixel_auroc": auroc(py, ps),
+        "pixel_ap": p_ap,
+        "pixel_f1max": p_f1,
+        "pixel_aupro": aupro(maps, masks),
     }
-    metrics.update(_resource_metrics(predictions_path))
-    return metrics
+
+
+def evaluate_method(pred_path: Path, labels: dict[str, dict], gt_dir: Path) -> dict[str, float]:
+    preds = read_predictions(pred_path, set(labels))
+    by_cat: dict[str, list[str]] = {}
+    for iid, rec in labels.items():
+        by_cat.setdefault(rec["category"], []).append(iid)
+    per_cat = {}
+    for cat in sorted(by_cat):
+        ids = sorted(by_cat[cat])
+        per_cat[cat] = category_metrics(
+            [labels[i]["label"] for i in ids],
+            [preds[i][0] for i in ids],
+            [to_eval_res(preds[i][1]) for i in ids],
+            [load_mask(gt_dir, labels[i]) for i in ids],
+        )
+    for cat, vals in per_cat.items():
+        print(f"    {cat:<11} " + " ".join(f"{m}={100 * vals[m]:6.2f}" for m in METRICS))
+    out = {m: 100.0 * float(np.mean([per_cat[c][m] for c in per_cat])) for m in METRICS}
+    if not all(math.isfinite(v) and 0.0 <= v <= 100.0 for v in out.values()):
+        raise InvalidSubmission(f"impossible metric values {out}")
+    return out
 
 
 def discover_methods(outputs_root: Path) -> list[str]:
-    methods = [
-        path.parent.name
-        for path in outputs_root.glob("*/predictions.jsonl")
-        if path.is_file()
-    ]
-    return sorted(set(methods))
-
-
-def _merge_scores(scores_path: Path, experiment: str, results: dict[str, dict[str, float]]) -> dict[str, object]:
-    if scores_path.exists():
-        scores = _read_json(scores_path)
-        if "experiments" not in scores:
-            scores = {"experiments": scores}
-    else:
-        scores = {"experiments": {}}
-    experiments = scores.setdefault("experiments", {})
-    exp_entry = experiments.setdefault(experiment, {"results": {}})  # type: ignore[union-attr]
-    exp_results = exp_entry.setdefault("results", {})  # type: ignore[union-attr]
-    for method_name, metrics in results.items():
-        exp_results[method_name] = metrics
-    return scores
+    if not outputs_root.is_dir():
+        return []
+    return sorted(p.name for p in outputs_root.iterdir() if p.is_dir())
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Score the visible train slice of method prediction artifacts.")
-    parser.add_argument("--dataset-root", type=Path, default=Path("data/mvtec_ad"))
-    parser.add_argument("--experiment", default="mvtec_bottle_dinov2")
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outputs-root", type=Path, default=Path("outputs"))
     parser.add_argument("--scores", type=Path, default=Path("scoring/scores_train.json"))
     args = parser.parse_args()
 
+    labels = load_labels(GT_DIR)
     methods = discover_methods(args.outputs_root)
     if not methods:
-        raise SystemExit(f"No prediction artifacts found under {args.outputs_root}/*/predictions.jsonl")
-
-    results = {
-        method_name: evaluate_predictions(
-            args.dataset_root,
-            args.outputs_root / method_name / "predictions.jsonl",
-            args.experiment,
-        )
-        for method_name in methods
-    }
-    scores = _merge_scores(args.scores, args.experiment, results)
+        raise SystemExit(f"No submission directories under {args.outputs_root}/")
+    results: dict[str, dict[str, float]] = {}
+    for method in methods:
+        print(f"[{SLICE}] {method}")
+        try:
+            results[method] = evaluate_method(args.outputs_root / method / "predictions.jsonl", labels, GT_DIR)
+            status = "ok"
+        except (InvalidSubmission, ValueError) as exc:
+            results[method] = {m: 0.0 for m in METRICS}
+            status = f"FAILED ({exc}) -> worst value in every metric"
+        print(f"  {status}: " + ", ".join(f"{m}={v:.2f}" for m, v in results[method].items()))
+    scores = {"experiments": {EXPERIMENT: {"results": results}}}
     args.scores.parent.mkdir(parents=True, exist_ok=True)
     args.scores.write_text(json.dumps(scores, indent=2), encoding="utf-8")
-    print(json.dumps({"slice": SLICE, "experiment": args.experiment, "methods": methods}, indent=2))
+    print(json.dumps({"slice": SLICE, "experiment": EXPERIMENT, "methods": methods}, indent=2))
 
 
 if __name__ == "__main__":

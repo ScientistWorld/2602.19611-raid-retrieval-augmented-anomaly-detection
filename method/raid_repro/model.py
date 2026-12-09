@@ -1,3 +1,21 @@
+"""RAID (Cai et al., CVPR 2026): hierarchical vector database, hierarchical
+retrieval -> anomaly cost volume, and the guided Mixture-of-Experts filter.
+
+The filter follows the paper (Sec. 3.4, Appendix S1) and the official code
+(`method/RAID/RAID/src/moe1.py`, `src/expert.py`):
+
+* stage 1 (MoE_g): a convolutional router over cat(query tokens, semantic
+  prototype) picks the top-2 of 3 guidance experts (sparse routing); each
+  expert is a 3x3 conv block with a skip connection that concatenates its
+  input -> fused guidance g~ (768 + 384 channels);
+* stage 2 (MoE_C): a router over cat(g~, C) softly weights 3 denoising
+  experts; each expert runs a cross-attention branch (query from g~, key/value
+  from the cost volume C) modulated by a convolutional confidence gate
+  (beta = 0.1), and a conv head + sigmoid gives that expert's anomaly map;
+* the final map adds the filtered map to the raw matching cost (min over the
+  K retrieved instances), as in the official inference code.
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -7,273 +25,242 @@ from torch import nn
 import torch.nn.functional as F
 
 
-def l2_normalize(x: torch.Tensor, dim: int = -1) -> torch.Tensor:
-    return F.normalize(x, p=2, dim=dim, eps=1e-6)
+# --------------------------------------------------------------------------
+# Hierarchical vector database and retrieval (paper Sec. 3.2-3.3)
+# --------------------------------------------------------------------------
 
-
-class PatchFeatureExtractor(nn.Module):
-    """Deterministic patch-token extractor used for the smoke reproduction.
-
-    RAID uses frozen DINOv2 ViT CLS and patch tokens. This module exposes the
-    same token interface for the synthetic smoke run. It uses fixed RGB,
-    gradient, and local-contrast patch statistics instead of random weights so
-    the retrieval memory has a meaningful normality signal.
-    """
-
-    def __init__(self, dim: int = 64) -> None:
-        super().__init__()
-        self.dim = dim
-        sobel_x = torch.tensor([[-1.0, 0.0, 1.0], [-2.0, 0.0, 2.0], [-1.0, 0.0, 1.0]]) / 8.0
-        sobel_y = sobel_x.t()
-        self.register_buffer("sobel_x", sobel_x.view(1, 1, 3, 3).repeat(3, 1, 1, 1))
-        self.register_buffer("sobel_y", sobel_y.view(1, 1, 3, 3).repeat(3, 1, 1, 1))
-        freq = torch.arange(1, 8, dtype=torch.float32)
-        self.register_buffer("freq", freq)
-
-    def forward(self, images: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, tuple[int, int]]:
-        patch = 14
-        h = images.shape[-2] // patch
-        w = images.shape[-1] // patch
-        images = images[..., : h * patch, : w * patch]
-        rgb = F.avg_pool2d(images, patch, stride=patch)
-        gx = F.conv2d(images, self.sobel_x, padding=1, groups=3)
-        gy = F.conv2d(images, self.sobel_y, padding=1, groups=3)
-        grad = F.avg_pool2d(torch.sqrt(gx.square() + gy.square() + 1e-6), patch, stride=patch)
-        sq = F.avg_pool2d(images.square(), patch, stride=patch)
-        contrast = torch.sqrt((sq - rgb.square()).clamp_min(0.0) + 1e-6)
-        yy, xx = torch.meshgrid(
-            torch.linspace(-1.0, 1.0, h, device=images.device),
-            torch.linspace(-1.0, 1.0, w, device=images.device),
-            indexing="ij",
-        )
-        coords = torch.stack([xx, yy], dim=0).expand(images.shape[0], -1, -1, -1)
-        base = torch.cat([rgb, grad, contrast, coords], dim=1)
-        channels = [base]
-        for f in self.freq:
-            channels.append(torch.sin(base[:, :3] * f * torch.pi))
-            channels.append(torch.cos(base[:, :3] * f * torch.pi))
-        fmap = torch.cat(channels, dim=1)
-        if fmap.shape[1] < self.dim:
-            reps = (self.dim + fmap.shape[1] - 1) // fmap.shape[1]
-            fmap = fmap.repeat(1, reps, 1, 1)
-        fmap = fmap[:, : self.dim]
-        patches = fmap.flatten(2).transpose(1, 2)
-        cls = patches.mean(dim=1)
-        return l2_normalize(cls), l2_normalize(patches), (h, w)
-
-
-class DinoV2FeatureExtractor(nn.Module):
-    """Frozen DINOv2 ViT token extractor used by the paper."""
-
-    def __init__(self, model_dir: str = "data/downloads/dinov2-small") -> None:
-        super().__init__()
-        from transformers import Dinov2Model
-
-        self.model = Dinov2Model.from_pretrained(model_dir, local_files_only=True)
-        self.model.eval()
-        for param in self.model.parameters():
-            param.requires_grad_(False)
-        mean = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
-        std = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
-        self.register_buffer("mean", mean)
-        self.register_buffer("std", std)
-
-    @torch.no_grad()
-    def forward(self, images: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, tuple[int, int]]:
-        patch = 14
-        h = images.shape[-2] // patch
-        w = images.shape[-1] // patch
-        images = images[..., : h * patch, : w * patch]
-        images = (images - self.mean) / self.std
-        out = self.model(pixel_values=images)
-        tokens = out.last_hidden_state
-        cls = tokens[:, 0]
-        patches = tokens[:, 1 : 1 + h * w]
-        return l2_normalize(cls), l2_normalize(patches), (h, w)
-
-
-@dataclass
-class RetrievalIndex:
-    class_prototypes: torch.Tensor
-    semantic_prototypes: list[torch.Tensor]
-    instance_groups: list[list[torch.Tensor]]
-    class_names: list[str]
-    grid: tuple[int, int]
-    k_instances: int
-    k_semantic: int
-
-
-def _simple_kmeans(tokens: torch.Tensor, k: int, iters: int = 12) -> tuple[torch.Tensor, torch.Tensor]:
-    tokens = l2_normalize(tokens)
-    k = min(k, tokens.shape[0])
-    centroids = tokens[torch.linspace(0, tokens.shape[0] - 1, k, device=tokens.device).long()].clone()
-    labels = torch.zeros(tokens.shape[0], dtype=torch.long, device=tokens.device)
+def spherical_kmeans(x: torch.Tensor, k: int, iters: int = 30, seed: int = 0) -> tuple[torch.Tensor, torch.Tensor]:
+    """Cosine k-means on L2-normalised rows. Returns (centroids [k, D], labels [N])."""
+    x = F.normalize(x, dim=-1)
+    k = min(k, x.shape[0])
+    g = torch.Generator(device="cpu").manual_seed(seed)
+    centroids = x[torch.randperm(x.shape[0], generator=g)[:k].to(x.device)].clone()
+    labels = torch.zeros(x.shape[0], dtype=torch.long, device=x.device)
     for _ in range(iters):
-        labels = (tokens @ centroids.t()).argmax(dim=1)
-        new = []
-        for idx in range(k):
-            members = tokens[labels == idx]
-            new.append(members.mean(dim=0) if len(members) else centroids[idx])
-        centroids = l2_normalize(torch.stack(new, dim=0))
+        labels = (x @ centroids.T).argmax(dim=1)
+        sums = torch.zeros_like(centroids).index_add_(0, labels, x)
+        counts = torch.bincount(labels, minlength=k)
+        empty = counts == 0
+        if empty.any():  # re-seed empty clusters with random points
+            sums[empty] = x[torch.randperm(x.shape[0], generator=g)[: int(empty.sum())].to(x.device)]
+        centroids = F.normalize(sums, dim=-1)
+    labels = (x @ centroids.T).argmax(dim=1)
     return centroids, labels
 
 
-def build_index(
-    cls_tokens: torch.Tensor,
-    patch_tokens: torch.Tensor,
-    grid: tuple[int, int],
-    *,
-    class_ids: list[str] | None = None,
-    n_class_prototypes: int | None = None,
-    n_semantic: int = 8,
-    k_instances: int = 8,
-    k_semantic: int = 3,
-) -> RetrievalIndex:
-    """Build RAID's class -> semantic -> instance retrieval hierarchy."""
-
-    cls_tokens = l2_normalize(cls_tokens)
-    patch_tokens = l2_normalize(patch_tokens)
-    if class_ids is not None:
-        names = sorted(set(class_ids))
-        encoded = torch.tensor([names.index(item) for item in class_ids], device=cls_tokens.device)
-        class_proto = []
-        for idx in range(len(names)):
-            members = cls_tokens[encoded == idx]
-            class_proto.append(members.mean(dim=0) if len(members) else cls_tokens.mean(dim=0))
-        class_prototypes = l2_normalize(torch.stack(class_proto, dim=0))
-        class_labels = encoded
-    else:
-        n_classes = n_class_prototypes or 1
-        class_prototypes, class_labels = _simple_kmeans(cls_tokens, n_classes)
-        names = [f"class_{idx}" for idx in range(class_prototypes.shape[0])]
-
-    semantic_by_class: list[torch.Tensor] = []
-    groups_by_class: list[list[torch.Tensor]] = []
-    flat_all = patch_tokens.reshape(-1, patch_tokens.shape[-1])
-    for class_idx in range(class_prototypes.shape[0]):
-        class_patches = patch_tokens[class_labels == class_idx]
-        flat = class_patches.reshape(-1, patch_tokens.shape[-1]) if len(class_patches) else flat_all
-        semantic, labels = _simple_kmeans(flat, n_semantic)
-        class_groups: list[torch.Tensor] = []
-        for sem_idx in range(semantic.shape[0]):
-            group = flat[labels == sem_idx]
-            class_groups.append(group if len(group) else flat)
-        semantic_by_class.append(semantic)
-        groups_by_class.append(class_groups)
-    return RetrievalIndex(class_prototypes, semantic_by_class, groups_by_class, names, grid, k_instances, k_semantic)
+@dataclass
+class HierarchicalIndex:
+    class_names: list[str]
+    class_protos: torch.Tensor          # [C, D] class prototypes (from CLS tokens)
+    sem_protos: list[torch.Tensor]      # per class [S, D] semantic prototypes
+    bank: list[torch.Tensor]            # per class [T, D] instance tokens
+    bank_sem: list[torch.Tensor]        # per class [T] semantic-prototype id of each instance
+    bank_img: list[torch.Tensor]        # per class [T] global template-image index of each instance
 
 
-def retrieve_cost_volume(cls_tokens: torch.Tensor, patches: torch.Tensor, index: RetrievalIndex) -> tuple[torch.Tensor, torch.Tensor]:
-    """Return RAID cost volume and semantic guidance tokens.
+def build_index(cls_tokens: torch.Tensor, patch_tokens: torch.Tensor, class_ids: torch.Tensor,
+                class_names: list[str], image_index: torch.Tensor, n_semantic: int = 50,
+                seed: int = 0) -> HierarchicalIndex:
+    """cls_tokens [N, D], patch_tokens [N, P, D] of the templates; class_ids [N]."""
+    cls_n = F.normalize(cls_tokens, dim=-1)
+    patch_n = F.normalize(patch_tokens, dim=-1)
+    protos, sems, banks, bsem, bimg = [], [], [], [], []
+    for c in range(len(class_names)):
+        sel = (class_ids == c).nonzero(as_tuple=True)[0]
+        # class prototype = 1-means of the class's CLS tokens (official code: k=1 per class)
+        protos.append(F.normalize(cls_n[sel].mean(dim=0), dim=-1))
+        tokens = patch_n[sel].reshape(-1, patch_n.shape[-1])
+        centroids, labels = spherical_kmeans(tokens, n_semantic, seed=seed + c)
+        sems.append(centroids)
+        banks.append(tokens.contiguous())
+        bsem.append(labels)
+        bimg.append(image_index[sel].repeat_interleave(patch_n.shape[1]))
+    return HierarchicalIndex(class_names, torch.stack(protos), sems, banks, bsem, bimg)
 
-    Each query image is assigned to the nearest class prototype from its CLS
-    token. Query patches then retrieve top semantic prototypes inside that
-    class and search only the instance-token groups attached to those semantics.
+
+def predict_class(index: HierarchicalIndex, cls_tokens: torch.Tensor) -> torch.Tensor:
+    """Top level of the hierarchy: nearest class prototype by cosine similarity."""
+    return (F.normalize(cls_tokens, dim=-1) @ index.class_protos.T).argmax(dim=1)
+
+
+def hierarchical_retrieval(index: HierarchicalIndex, class_idx: torch.Tensor, patches: torch.Tensor,
+                           k_semantic: int = 5, k_instances: int = 150,
+                           exclude_img: torch.Tensor | None = None,
+                           chunk: int = 4096) -> tuple[torch.Tensor, torch.Tensor]:
+    """Coarse-to-fine retrieval (paper Sec. 3.3).
+
+    For every query patch token: inside its image's class, retrieve the top-K'
+    semantic prototypes, search only the instance tokens indexed under those
+    prototypes (an inverted-file search with nprobe = K'), keep the top-K
+    instances, and build the cost volume C = 1 - cos. The most relevant
+    semantic prototype is kept as guidance.
+
+    patches: [B, P, D] (raw or normalised). Returns cost [B, K, P] sorted
+    ascending, and semantic guidance [B, D, P].
+    The similarities against non-probed lists are masked out before the top-K,
+    so the retrieved set equals that of an IVF search restricted to the probed
+    lists (the dense masked product is just a fast GPU implementation of it).
     """
+    q_all = F.normalize(patches.float(), dim=-1)
+    b, p, d = q_all.shape
+    cost = q_all.new_empty(b, k_instances, p)
+    guide = q_all.new_empty(b, d, p)
+    prev_tf32 = torch.backends.cuda.matmul.allow_tf32
+    torch.backends.cuda.matmul.allow_tf32 = False  # exact fp32 similarities for retrieval
+    try:
+        for c in class_idx.unique().tolist():
+            sel = (class_idx == c).nonzero(as_tuple=True)[0]
+            q = q_all[sel].reshape(-1, d)
+            sem = index.sem_protos[c]
+            top_sem = (q @ sem.T).topk(min(k_semantic, sem.shape[0]), dim=1).indices
+            probe = torch.zeros(q.shape[0], sem.shape[0], dtype=torch.bool, device=q.device)
+            probe.scatter_(1, top_sem, True)
+            g = sem[top_sem[:, 0]]
+            bank, bsem, bimg = index.bank[c], index.bank_sem[c], index.bank_img[c]
+            excl = None
+            if exclude_img is not None:
+                excl = exclude_img[sel].repeat_interleave(p)
+            out = q.new_empty(q.shape[0], k_instances)
+            for s in range(0, q.shape[0], chunk):
+                sims = q[s:s + chunk] @ bank.T
+                allowed = probe[s:s + chunk][:, bsem]
+                if excl is not None:
+                    allowed &= bimg[None, :] != excl[s:s + chunk, None]
+                sims = sims.masked_fill(~allowed, float("-inf"))
+                top = sims.topk(min(k_instances, sims.shape[1]), dim=1).values
+                c_ = (1.0 - top).nan_to_num(posinf=2.0, neginf=2.0).clamp(max=2.0)
+                if c_.shape[1] < k_instances:
+                    c_ = F.pad(c_, (0, k_instances - c_.shape[1]), value=2.0)
+                out[s:s + chunk] = c_
+            cost[sel] = out.reshape(len(sel), p, k_instances).permute(0, 2, 1)
+            guide[sel] = g.reshape(len(sel), p, d).permute(0, 2, 1)
+    finally:
+        torch.backends.cuda.matmul.allow_tf32 = prev_tf32
+    return cost, guide
 
-    b, n, d = patches.shape
-    cls_tokens = l2_normalize(cls_tokens)
-    patches = l2_normalize(patches)
-    class_idx = (cls_tokens @ index.class_prototypes.t()).argmax(dim=1)
-    costs, guidance = [], []
-    for batch in range(b):
-        cls = int(class_idx[batch])
-        semantic = index.semantic_prototypes[cls]
-        groups = index.instance_groups[cls]
-        sem_scores = patches[batch] @ semantic.t()
-        top_sem = sem_scores.topk(min(index.k_semantic, semantic.shape[0]), dim=-1).indices
-        batch_cost, batch_guidance = [], []
-        for pos in range(n):
-            q = patches[batch, pos]
-            best_scores = []
-            for sem_idx in top_sem[pos]:
-                group = l2_normalize(groups[int(sem_idx)])
-                sims = group @ q
-                best_scores.append(sims.topk(min(index.k_instances, sims.numel())).values)
-            sims = torch.cat(best_scores)
-            top = sims.topk(min(index.k_instances, sims.numel())).values
-            if top.numel() < index.k_instances:
-                top = F.pad(top, (0, index.k_instances - top.numel()), value=float(top.min()))
-            batch_cost.append(1.0 - top[: index.k_instances])
-            batch_guidance.append(semantic[int(top_sem[pos, 0])])
-        batch_cost = torch.stack(batch_cost).t().reshape(index.k_instances, *index.grid)
-        batch_guidance = torch.stack(batch_guidance).t().reshape(d, *index.grid)
-        costs.append(batch_cost)
-        guidance.append(batch_guidance)
-    return torch.stack(costs, 0), torch.stack(guidance, 0)
 
+# --------------------------------------------------------------------------
+# Guided MoE filter (paper Sec. 3.4 and Appendix S1; official moe1.py/expert.py)
+# --------------------------------------------------------------------------
 
-class ConvExpert(nn.Module):
-    def __init__(self, channels: int) -> None:
+class Router(nn.Module):
+    """Conv router (4x4, stride 4) + global mean; zero-initialised. During
+    training a small uniform noise breaks symmetry (official code)."""
+
+    def __init__(self, input_dim: int, out_dim: int, patch_size: int = 4, stride: int = 4) -> None:
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Conv2d(channels, channels, 3, padding=1),
-            nn.GELU(),
-            nn.Conv2d(channels, channels, 3, padding=1),
-        )
+        self.conv1 = nn.Conv2d(input_dim, out_dim, patch_size, stride)
+        nn.init.zeros_(self.conv1.weight)
+        nn.init.zeros_(self.conv1.bias)
+        self.out_dim = out_dim
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return x + self.net(x)
+        x = self.conv1(x).mean(dim=(2, 3))
+        if self.training:
+            x = x + 0.01 * torch.rand_like(x)
+        return x
 
 
-class GuidanceMoE(nn.Module):
-    def __init__(self, in_channels: int, hidden: int = 64, experts: int = 3) -> None:
+class GuidanceExpert(nn.Module):
+    """E_g: 3x3 conv + BN + ReLU with a skip connection concatenating the input."""
+
+    def __init__(self, input_dim: int, out_dim: int) -> None:
         super().__init__()
-        self.proj = nn.Conv2d(in_channels, hidden, 1)
-        self.router = nn.Conv2d(hidden, experts, 1)
-        self.experts = nn.ModuleList([ConvExpert(hidden) for _ in range(experts)])
+        self.conv = nn.Sequential(nn.Conv2d(input_dim, out_dim, 3, padding=1), nn.BatchNorm2d(out_dim), nn.ReLU(inplace=True))
 
-    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        x = self.proj(x)
-        logits = self.router(x)
-        top = logits.topk(k=min(2, logits.shape[1]), dim=1)
-        sparse = torch.full_like(logits, -1e9).scatter_(1, top.indices, top.values)
-        weights = sparse.softmax(dim=1)
-        out = torch.stack([expert(x) for expert in self.experts], dim=1)
-        return (out * weights.unsqueeze(2)).sum(dim=1), weights
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return torch.cat([x, self.conv(x)], dim=1)
 
 
-class CostExpert(nn.Module):
-    def __init__(self, k: int, guidance: int, beta: float = 0.1, residual_scale: float = 1.0) -> None:
+class DenoisingExpert(nn.Module):
+    """E_C: cross-attention (query = fused guidance, key/value = cost volume)
+    with a confidence gate from the cost volume, residual, and a conv head."""
+
+    def __init__(self, guide_dim: int, k: int, num_groups: int = 5, gate_scale: float = 0.1) -> None:
         super().__init__()
-        self.beta = beta
-        self.residual_scale = residual_scale
-        self.q = nn.Conv2d(guidance, k, 1)
-        self.key = nn.Conv2d(k, k, 1)
-        self.val = nn.Conv2d(k, k, 1)
-        self.conf = nn.Sequential(nn.Conv2d(k, k, 3, padding=1), nn.GELU(), nn.Conv2d(k, k, 1), nn.Sigmoid())
-        self.conv = nn.Sequential(nn.Conv2d(k, k, 3, padding=1), nn.GELU(), nn.Conv2d(k, k, 3, padding=1))
-        self.out = nn.Conv2d(k, 1, 1)
-        nn.init.zeros_(self.out.weight)
-        nn.init.zeros_(self.out.bias)
+        self.gate_scale = gate_scale
+        self.proj_x1 = nn.Sequential(nn.Conv2d(guide_dim, k, 3, padding=1, bias=False), nn.GroupNorm(num_groups, k), nn.SiLU())
+        self.proj_x2_id = nn.Sequential(nn.Conv2d(k, k, 1, bias=False), nn.GroupNorm(num_groups, k))
+        self.q = nn.Linear(k, k, bias=False)
+        self.k = nn.Linear(k, k, bias=False)
+        self.v = nn.Linear(k, k, bias=False)
+        self.gate = nn.Sequential(nn.Conv2d(k, k // 2, 3, padding=1, bias=False), nn.GroupNorm(num_groups, k // 2), nn.SiLU(),
+                                  nn.Conv2d(k // 2, k, 1, bias=True))
+        self.ln_x1 = nn.LayerNorm(k)
+        self.ln_x2 = nn.LayerNorm(k)
+        self.ln_out = nn.LayerNorm(k)
+        self.head = nn.Sequential(nn.Conv2d(k, k, 3, padding=1, bias=False), nn.GroupNorm(num_groups, k), nn.SiLU(),
+                                  nn.Conv2d(k, 1, 1, bias=True))
+        nn.init.zeros_(self.head[-1].bias)
 
-    def forward(self, cost: torch.Tensor, guidance: torch.Tensor) -> torch.Tensor:
+    def forward(self, guide: torch.Tensor, cost: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         b, k, h, w = cost.shape
-        q = self.q(guidance).flatten(2).transpose(1, 2)
-        key = self.key(cost).flatten(2)
-        val = self.val(cost).flatten(2).transpose(1, 2)
-        attn = torch.softmax((q @ key) / (k ** 0.5), dim=-1)
-        cross = (attn @ val).transpose(1, 2).reshape(b, k, h, w)
-        conv = self.conv(cost) * self.conf(cost)
-        base = cost.min(dim=1, keepdim=True).values
-        flat = base.flatten(1)
-        lo = flat.min(dim=1).values[:, None, None, None]
-        hi = flat.max(dim=1).values[:, None, None, None]
-        base = (base - lo) / (hi - lo + 1e-6)
-        base_logit = torch.logit(base.clamp(1e-4, 1.0 - 1e-4))
-        return base_logit + self.residual_scale * self.out(cross + self.beta * conv)
+        x1s = self.ln_x1(self.proj_x1(guide).flatten(2).transpose(1, 2))
+        x2s = self.ln_x2(cost.flatten(2).transpose(1, 2))
+        q, key, v = self.q(x1s), self.k(x2s), self.v(x2s)
+        g = torch.sigmoid(self.gate(cost)).flatten(2).transpose(1, 2)
+        v = v * (1.0 + self.gate_scale * g)
+        attn = torch.softmax((q @ key.transpose(-2, -1)) / (k ** 0.5), dim=-1)
+        y = self.ln_out(attn @ v + self.proj_x2_id(cost).flatten(2).transpose(1, 2))
+        logits = self.head(y.transpose(1, 2).reshape(b, k, h, w)).reshape(b, h * w)
+        matching = cost.min(dim=1).values.reshape(b, h * w)
+        return torch.sigmoid(logits), matching
 
 
-class GuidedCostMoE(nn.Module):
-    def __init__(self, token_dim: int, k: int, hidden: int = 64, experts: int = 3, residual_scale: float = 1.0) -> None:
+class GuidedMoEFilter(nn.Module):
+    """Two-stage guided MoE filter (official NonlinearMixtureRes)."""
+
+    def __init__(self, token_dim: int = 384, k: int = 150, experts_g: int = 3, experts_c: int = 3) -> None:
         super().__init__()
-        self.residual_scale = residual_scale
-        self.guidance = GuidanceMoE(token_dim * 2, hidden=hidden, experts=experts)
-        self.router = nn.Conv2d(hidden + k, experts, 1)
-        self.experts = nn.ModuleList([CostExpert(k, hidden, residual_scale=residual_scale) for _ in range(experts)])
+        in_dim = 2 * token_dim                  # cat(query tokens, semantic prototype)
+        fused = in_dim + token_dim              # expert output: cat(input, conv)
+        self.router = Router(in_dim, experts_g)
+        self.router2 = Router(fused + k, experts_c)
+        self.models = nn.ModuleList([GuidanceExpert(in_dim, token_dim) for _ in range(experts_g)])
+        self.models2 = nn.ModuleList([DenoisingExpert(fused, k) for _ in range(experts_c)])
+        self.expert_num = experts_g
+        self.expert_num2 = experts_c
 
-    def forward(self, query_tokens: torch.Tensor, semantic_tokens: torch.Tensor, cost: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        fused, sparse_weights = self.guidance(torch.cat([query_tokens, semantic_tokens], dim=1))
-        weights = torch.softmax(self.router(torch.cat([cost, fused], dim=1)), dim=1)
-        maps = torch.stack([expert(cost, fused) for expert in self.experts], dim=1)
-        return (maps * weights.unsqueeze(2)).sum(dim=1), sparse_weights
+    def forward(self, x: torch.Tensor, cost: torch.Tensor, dense_routing: bool = True):
+        """x: [B, 2D, H, W] guidance input, cost: [B, K, H, W].
+        Returns (filtered map [B, HW] in (0,1), balance loss, matching cost [B, HW])."""
+        b = x.shape[0]
+        select1 = F.softmax(self.router(x), dim=1)                       # [B, E_g]
+        idx = select1.topk(2, dim=-1).indices
+        hard = torch.zeros_like(select1).scatter_(1, idx, 1.0)
+        mask = hard + (select1 - select1.detach())                        # sparse top-2, straight-through
+        outs = torch.stack([self.models[i](x * mask[:, i].view(b, 1, 1, 1)) for i in range(self.expert_num)])
+        fused = torch.einsum("be,ebchw->bchw", select1, outs)
+        density_proxy = select1.mean(dim=0)
+        density_actual = mask.mean(dim=0)
+        loss = (density_proxy * density_actual).mean() * self.expert_num2
+        loss = loss + 0.01 * (-(select1 * torch.log(select1 + 1e-9)).sum(dim=1).mean())
+
+        if not dense_routing:  # official warm-up: plain average of the denoising experts
+            res = [e(fused, cost) for e in self.models2]
+            out = sum(r[0] for r in res) / len(res)
+            matching = res[-1][1]
+        else:
+            select = F.softmax(self.router2(torch.cat([fused, cost], dim=1)), dim=1)
+            select = select + 1e-2
+            select = select / select.sum(dim=1, keepdim=True)
+            importance = select.mean(dim=0)
+            loss = loss + (importance * importance).sum() * select.shape[1]
+            res = [e(fused, cost) for e in self.models2]
+            out = torch.einsum("be,ebh->bh", select, torch.stack([r[0] for r in res]))
+            matching = res[-1][1]
+        return out, loss, matching
+
+
+class BinaryFocalLoss(nn.Module):
+    """Focal loss on probabilities (official src/loss.py: alpha=0.5, gamma=4)."""
+
+    def __init__(self, alpha: float = 0.5, gamma: float = 4.0) -> None:
+        super().__init__()
+        self.alpha = alpha
+        self.gamma = gamma
+
+    def forward(self, probs: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        bce = F.binary_cross_entropy(probs.clamp(1e-6, 1 - 1e-6), targets, reduction="none")
+        pt = torch.exp(-bce)
+        return (self.alpha * (1 - pt) ** self.gamma * bce).mean()

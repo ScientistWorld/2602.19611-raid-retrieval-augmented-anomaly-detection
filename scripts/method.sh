@@ -1,21 +1,13 @@
 #!/bin/bash
+# RAID reproduction (paper settings: 80 templates/class, 50 semantic prototypes,
+# K'=5, K=150, 3+3 experts, top-2 sparse routing, lambda_bal=0.005,
+# Adam lr 1e-4, batch 16, 100 epochs). Also writes the filter-free
+# hierarchical-retrieval map to outputs/raid_no_filter.
 set -euo pipefail
-
-cd /home/user
+cd "$(dirname "$0")/.."
 python -m method.raid_repro.run \
-  --dataset "${DATASET_KIND:-mvtec}" \
-  --dataset-root "${DATASET_ROOT:-data/mvtec_ad}" \
   --output-dir outputs/raid_repro \
-  --raw-output-dir outputs/raid_hierarchical \
-  --extractor "${EXTRACTOR:-dinov2}" \
-  --mvtec-category "${MVTEC_CATEGORY:-bottle}" \
-  --image-size "${IMAGE_SIZE:-224}" \
-  --semantic-prototypes "${SEMANTIC_PROTOTYPES:-16}" \
-  --k-semantic "${K_SEMANTIC:-5}" \
-  --k-instances "${K_INSTANCES:-150}" \
-  --train-limit "${TRAIN_LIMIT:-0}" \
-  --test-limit "${TEST_LIMIT:-0}" \
-  --epochs "${RAID_EPOCHS:-4}" \
-  --batch-size "${RAID_BATCH_SIZE:-4}" \
-  --lr "${RAID_LR:-1e-3}" \
-  --residual-scale "${RAID_RESIDUAL_SCALE:-1.0}"
+  --raw-output-dir outputs/raid_no_filter \
+  --checkpoint-dir "${RAID_CHECKPOINT_DIR:-checkpoints/raid_repro}" \
+  --epochs "${RAID_EPOCHS:-100}" \
+  --seed "${RAID_SEED:-0}" "$@"

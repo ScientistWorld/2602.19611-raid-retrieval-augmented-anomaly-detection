@@ -10,5 +10,6 @@ uv pip install --system \
   safetensors \
   scikit-learn \
   scikit-image \
+  scipy \
   tqdm \
   pyyaml
