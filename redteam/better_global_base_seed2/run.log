@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 61/223 [00:00<00:00, 523.25it/s]Loading weights:  70%|██████▉   | 156/223 [00:00<00:00, 752.06it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 979.28it/s]
+epoch=1 loss=0.126428
+epoch=2 loss=0.033445
+epoch=3 loss=0.025025
+epoch=4 loss=0.019472
+epoch=5 loss=0.018117
+epoch=6 loss=0.016644
+epoch=7 loss=0.015213
+epoch=8 loss=0.015511
+[redteam] better_global_base_seed2: hidden test rc=0

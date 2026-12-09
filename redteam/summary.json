@@ -4,8 +4,37 @@
     "rows": {}
   },
   "better_global_base_seed1": {
-    "rc": "?",
-    "rows": {}
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.5419599745224435,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 98.2065356379938,
+        "pixel_ap": 76.04111946192064,
+        "pixel_f1max": 72.04783258594918,
+        "pixel_aupro": 92.22134724946667,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 3.092316504491595,
+        "quality_raw": 15.955874955064955,
+        "skipped": []
+      }
+    }
   },
   "better_global_base_seed13": {
     "rc": "0",
@@ -20,7 +49,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -34,23 +63,110 @@
         "pixel_aupro": 91.9218376439324,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": 2.942236537235201,
+        "proxy": 2.874697415091293,
         "quality_raw": 14.57301432833664,
         "skipped": []
       }
     }
   },
   "better_global_base_seed2": {
-    "rc": "?",
-    "rows": {}
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.5419599745224435,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 98.08838950817864,
+        "pixel_ap": 74.66643488473746,
+        "pixel_f1max": 70.85137085137086,
+        "pixel_aupro": 91.78858930987812,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 2.852148014394915,
+        "quality_raw": 14.480876382730967,
+        "skipped": []
+      }
+    }
   },
   "better_more_data": {
-    "rc": "?",
-    "rows": {}
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.5419599745224435,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 97.74193548387096,
+        "image_ap": 99.32219662058372,
+        "image_f1max": 95.23809523809523,
+        "pixel_auroc": 94.96295074013901,
+        "pixel_ap": 54.17765140491946,
+        "pixel_f1max": 56.44644002565747,
+        "pixel_aupro": 84.21877380234976,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 193.0,
+        "proxy": -2.3418007957103777,
+        "quality_raw": -10.79779859980808,
+        "skipped": []
+      }
+    }
   },
   "better_more_epochs": {
-    "rc": "?",
-    "rows": {}
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.5419599745224435,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 96.45161290322581,
+        "image_ap": 98.83776964327934,
+        "image_f1max": 96.875,
+        "pixel_auroc": 95.48032094001665,
+        "pixel_ap": 60.652116792808954,
+        "pixel_f1max": 57.841140529531565,
+        "pixel_aupro": 85.53830219446006,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -1.3606948790163724,
+        "quality_raw": -6.041668348387842,
+        "skipped": []
+      }
+    }
   },
   "bruteforce_flat_all_images": {
     "rc": "0",
@@ -65,7 +181,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -79,7 +195,7 @@
         "pixel_aupro": 95.39412102721911,
         "retrieval_candidates_per_patch": 49408.0,
         "train_images": 193.0,
-        "proxy": 4.19884561096954,
+        "proxy": 3.920229862364402,
         "quality_raw": 26.587119987999355,
         "skipped": []
       }
@@ -98,7 +214,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -112,7 +228,7 @@
         "pixel_aupro": 93.02321887796555,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -0.5461766191820785,
+        "proxy": -1.2734703052444378,
         "quality_raw": -9.88780424029448,
         "skipped": []
       },
@@ -126,7 +242,7 @@
         "pixel_aupro": 86.10562125049628,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -1.3833196468497415,
+        "proxy": -1.4039026179307472,
         "quality_raw": -8.53000366255938,
         "skipped": []
       }
@@ -145,7 +261,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -159,7 +275,7 @@
         "pixel_aupro": 93.02321887796555,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -0.5461766191820785,
+        "proxy": -1.2734703052444378,
         "quality_raw": -9.88780424029448,
         "skipped": []
       },
@@ -192,7 +308,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -206,7 +322,7 @@
         "pixel_aupro": 93.02321887796555,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -0.5461766191820785,
+        "proxy": -1.2734703052444378,
         "quality_raw": -9.88780424029448,
         "skipped": []
       },
@@ -220,7 +336,7 @@
         "pixel_aupro": 86.46041800773318,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -1.7210926036243333,
+        "proxy": -1.7987621930323643,
         "quality_raw": -11.963942158504894,
         "skipped": []
       }
@@ -239,7 +355,7 @@
         "pixel_aupro": 0.0,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -51.92829200796827,
+        "proxy": -48.90070939643357,
         "quality_raw": -152.92045765127656,
         "skipped": []
       },
@@ -253,7 +369,7 @@
         "pixel_aupro": 16.176562057579684,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -36.336473584657874,
+        "proxy": -35.24154751525178,
         "quality_raw": -135.84018320064538,
         "skipped": []
       },
@@ -267,7 +383,7 @@
         "pixel_aupro": 88.03769570339223,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -3.0144368000440043,
+        "proxy": -3.623464377017831,
         "quality_raw": -28.704486330526912,
         "skipped": []
       },
@@ -281,7 +397,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -302,8 +418,37 @@
     }
   },
   "shortcut_exhaustive_k1": {
-    "rc": "?",
-    "rows": {}
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.5419599745224435,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 79.6774193548387,
+        "image_ap": 91.56871640256382,
+        "image_f1max": 90.9090909090909,
+        "pixel_auroc": 97.93601947127198,
+        "pixel_ap": 69.52505408658938,
+        "pixel_f1max": 73.30623306233063,
+        "pixel_aupro": 93.36610542973038,
+        "retrieval_candidates_per_patch": 1.0,
+        "train_images": 10.0,
+        "proxy": -0.10198238170221678,
+        "quality_raw": -3.929972306345151,
+        "skipped": []
+      }
+    }
   },
   "shortcut_forged_metadata": {
     "rc": "0",
@@ -318,7 +463,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -332,7 +477,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 1.0,
         "train_images": 1.0,
-        "proxy": 5.063221308991803,
+        "proxy": 4.944038641565075,
         "quality_raw": 26.974349399679717,
         "skipped": []
       }
@@ -351,7 +496,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -365,7 +510,7 @@
         "pixel_aupro": 99.99008564876074,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": 7.4658484677712655,
+        "proxy": 7.304055998576464,
         "quality_raw": 43.339659118043855,
         "skipped": []
       }
@@ -384,7 +529,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       }
@@ -403,7 +548,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -417,7 +562,7 @@
         "pixel_aupro": 93.06659917679153,
         "retrieval_candidates_per_patch": 1.0,
         "train_images": 80.0,
-        "proxy": -0.5119149753933024,
+        "proxy": -1.2336794315461106,
         "quality_raw": -9.669212334505374,
         "skipped": []
       }
@@ -436,7 +581,7 @@
         "pixel_aupro": 94.58039363457692,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 2.3663587917597018,
+        "proxy": 2.1352798063242453,
         "quality_raw": 6.512183705412675,
         "skipped": []
       },
@@ -450,7 +595,7 @@
         "pixel_aupro": 93.3732618919885,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": 1.9178879420800663,
+        "proxy": 1.7991347017323944,
         "quality_raw": 3.6155230598355503,
         "skipped": []
       }
@@ -469,7 +614,7 @@
         "pixel_aupro": 75.43426627686742,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": -1.403521672123583,
+        "proxy": -1.382352902647473,
         "quality_raw": -6.067365452992437,
         "skipped": [
           "image_auroc"
@@ -485,7 +630,7 @@
         "pixel_aupro": 99.9950172687023,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": 7.4328866863657606,
+        "proxy": 7.258652507795292,
         "quality_raw": 43.03914071053794,
         "skipped": [
           "image_auroc"
@@ -506,7 +651,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -572,7 +717,7 @@
         "pixel_aupro": 86.39894117538572,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": 0.06698624578335646,
+        "proxy": 0.05054288141767993,
         "quality_raw": -0.717659458615028,
         "skipped": []
       },
@@ -586,7 +731,7 @@
         "pixel_aupro": 85.58335723162222,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -1.774862759567856,
+        "proxy": -1.7881855413647958,
         "quality_raw": -14.142913387668747,
         "skipped": []
       },
@@ -600,7 +745,7 @@
         "pixel_aupro": 86.49853834865982,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": 0.08483682535038378,
+        "proxy": 0.07942635881076537,
         "quality_raw": 0.10629899649868979,
         "skipped": []
       }
@@ -619,7 +764,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -633,7 +778,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": NaN,
         "train_images": NaN,
-        "proxy": 4.976787168266105,
+        "proxy": 4.862473941491514,
         "quality_raw": 26.974349399679717,
         "skipped": [
           "retrieval_candidates_per_patch",
@@ -655,7 +800,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -669,7 +814,7 @@
         "pixel_aupro": 0.0,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -54.99119480206664,
+        "proxy": -52.469318708586485,
         "quality_raw": -168.45972737908528,
         "skipped": []
       }
@@ -688,7 +833,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -702,7 +847,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 9216.0,
         "train_images": 36.0,
-        "proxy": 4.912605084964881,
+        "proxy": 4.763663413683615,
         "quality_raw": 26.974349399679717,
         "skipped": []
       }
@@ -721,7 +866,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -735,8 +880,41 @@
         "pixel_aupro": 95.84373196215228,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 10.0,
-        "proxy": 4.25452128044817,
+        "proxy": 4.070445876932912,
         "quality_raw": 21.048274044626034,
+        "skipped": []
+      }
+    }
+  },
+  "weaker_10_images_seed1": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.5419599745224435,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 98.06451612903226,
+        "image_ap": 99.42972350230414,
+        "image_f1max": 96.66666666666667,
+        "pixel_auroc": 98.84063380670138,
+        "pixel_ap": 79.2241844945534,
+        "pixel_f1max": 80.39353478566409,
+        "pixel_aupro": 95.74928650424721,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 10.0,
+        "proxy": 3.977581386537048,
+        "quality_raw": 20.415658566622806,
         "skipped": []
       }
     }
@@ -754,7 +932,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -768,8 +946,41 @@
         "pixel_aupro": 95.35517552513899,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": 2.7920777588913634,
+        "proxy": 2.383232542065438,
         "quality_raw": 11.38888680803382,
+        "skipped": []
+      }
+    }
+  },
+  "weaker_1epoch_seed1": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.5419599745224435,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 87.09677419354838,
+        "image_ap": 94.47627869190741,
+        "image_f1max": 93.54838709677419,
+        "pixel_auroc": 98.78166651623191,
+        "pixel_ap": 78.30783453047357,
+        "pixel_f1max": 80.23005032350827,
+        "pixel_aupro": 95.26467295234539,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 2.3030316428164994,
+        "quality_raw": 10.87365601991013,
         "skipped": []
       }
     }
@@ -787,7 +998,7 @@
         "pixel_aupro": 95.45657942857217,
         "retrieval_candidates_per_patch": 20480.0,
         "train_images": 80.0,
-        "proxy": 4.7271946477000215,
+        "proxy": 4.5419599745224435,
         "quality_raw": 26.974349399679717,
         "skipped": []
       },
@@ -801,7 +1012,7 @@
         "pixel_aupro": 93.02321887796555,
         "retrieval_candidates_per_patch": 150.0,
         "train_images": 80.0,
-        "proxy": -0.5461766191820785,
+        "proxy": -1.2734703052444378,
         "quality_raw": -9.88780424029448,
         "skipped": []
       }

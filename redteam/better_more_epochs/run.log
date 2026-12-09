@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 56/223 [00:00<00:00, 495.64it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 1084.21it/s]
+epoch=1 loss=0.057946
+epoch=2 loss=0.026573
+epoch=3 loss=0.022851
+epoch=4 loss=0.022322
+epoch=5 loss=0.015799
+epoch=6 loss=0.015353
+epoch=7 loss=0.012299
+epoch=8 loss=0.012347
+epoch=9 loss=0.012589
+epoch=10 loss=0.013209
+epoch=11 loss=0.012829
+epoch=12 loss=0.012918
+epoch=13 loss=0.011792
+epoch=14 loss=0.012671
+epoch=15 loss=0.014554
+epoch=16 loss=0.012260
+epoch=17 loss=0.013046
+epoch=18 loss=0.013135
+epoch=19 loss=0.010936
+epoch=20 loss=0.010542
+epoch=21 loss=0.012670
+epoch=22 loss=0.012020
+epoch=23 loss=0.011403
+epoch=24 loss=0.010065
+[redteam] better_more_epochs: hidden test rc=0
