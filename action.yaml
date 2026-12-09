@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Evaluation-only rerun: all four 100-epoch RAID runs finished (DONE markers) before the previous job hung on a duplicate hive attempt; run.sh skips training and runs both evaluators on reference, variants, ensembles and shortcuts."
+notes: "Hardening complete. Unified 15-category MVTec AD at the paper's settings. Hidden slice: RAID 67.96 P-AP vs flat kNN 57.10 and retrieval-only 56.21 (seed std 0.69). Brute force (-3.98), weaker variants (-1.85, -5.97) and baseline (-5.60) rank below the reference; seed ensembles rank above it by more than the seed noise in paired checks; every shortcut fails or scores at or below the reference. Details in HARDENING.md."

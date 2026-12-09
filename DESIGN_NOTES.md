@@ -1,20 +1,18 @@
-Train/test evaluation design pass, 2026-06-05.
+# Design notes (final)
 
-Checked:
-- `scripts/evaluate_train.sh` invokes `eval.train.evaluate` and writes `scoring/scores_train.json`.
-- `scripts/evaluate_test.sh` invokes `eval.test.evaluate` and writes `scoring/scores_test.json`.
-- Both scripts enumerate prediction artifacts from `outputs/*/predictions.jsonl`; neither hardcodes a method default.
-- Train/test evaluators read method prediction artifacts and metadata instead of regenerating the method inline.
-- No train/test score stubs existed after the pass.
-- `bash -n` passed for both train/test scripts.
-
-Changed:
-- Added `pixel_aupro` to both train and test evaluators. This scores per-region overlap under low false-positive rates, which makes coarse or smeared anomaly maps harder to game while keeping the same prediction-artifact interface.
-- Added `pixel_aupro` to every experiment in `scoring/reference.json` with a positive coefficient.
-- Added required `description` fields to all train/test-visible metric definitions in `scoring/reference.json`.
-- Made the train and test evaluators filter MVTec records by the experiment category encoded in names such as `mvtec_bottle_dinov2` and `mvtec_hazelnut_dinov2`. This prevents silently scoring hazelnut data under a bottle experiment label, or the reverse.
-
-Runtime concerns for the next runner:
-- I did not run the evaluators or generate numbers in this design-only iteration. The next runner should verify that `pixel_aupro` produces finite values on both slices.
-- The current resource constraints `retrieval_candidates_per_patch` and `train_images` still come from each method's `metadata.json` when available. This preserves the existing interface, but it remains self-reported and therefore weaker than artifact-derived constraints.
-- The train/test split is still a deterministic stratified 50/50 split over the paper test records. It should catch sample-level overfit, and `pixel_aupro` adds localization triangulation, but the next design pass could consider a hidden defect-type or category-holdout split if more categories are available in tracked data.
+- **Experiment:** one experiment, `mvtec_ad_multiclass`, macro-averaged over
+  the 15 MVTec AD categories.
+- **Slices:** the visible slice (`eval/train/gt`, 781 images) and the hidden
+  slice (`eval/test/gt`, 944 images) are split by defect type within each
+  category. They are built by independent copies of `build_gt.py`.
+- **Evaluators:**
+  - `eval/train/evaluate.py` and `eval/test/evaluate.py` are independent copies.
+  - They read only `outputs/*/predictions.jsonl` and score maps at a fixed
+    256x256.
+  - AP and F1 are tie-aware; AUPRO is integrated up to 30% FPR.
+  - A failed run gets 0 in every metric.
+- **Weights:** pixel AP 1.0, pixel F1 0.6, AUPRO 0.6, pixel AUROC 0.5,
+  image AUROC 0.25, image AP 0.1, image F1 0.1. The rationale is in
+  `HARDENING.md` section 4.
+- **Rules that the outputs cannot show** are listed in
+  `scoring/CONSTRAINTS.md`.

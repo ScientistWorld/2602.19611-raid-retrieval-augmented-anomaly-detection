@@ -5,13 +5,41 @@
       "weight": 1.0,
       "primary_metric": "pixel_ap",
       "metrics": {
-        "image_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Image-level AUROC (normal vs defective), macro-averaged over the 15 categories; the paper's headline detection metric."},
-        "image_ap": {"higher_is_better": true, "coefficient": 0.3, "description": "Image-level average precision, macro-averaged over categories."},
-        "image_f1max": {"higher_is_better": true, "coefficient": 0.3, "description": "Best image-level F1 over all score thresholds, macro-averaged over categories."},
-        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level AUROC of the anomaly map against ground-truth masks at 256x256, macro-averaged; the paper's headline localization metric."},
-        "pixel_ap": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level average precision at 256x256 (rare defect pixels), macro-averaged; the least saturated localization metric and where the paper's gain is largest."},
-        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.5, "description": "Best pixel-level F1 over all map thresholds, macro-averaged."},
-        "pixel_aupro": {"higher_is_better": true, "coefficient": 0.5, "description": "Per-region overlap integrated up to 30% pixel false-positive rate (normalized), macro-averaged; penalizes maps that only find large defects."}
+        "image_auroc": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Image-level AUROC (normal vs defective), macro-averaged over the 15 categories; the paper's headline detection metric."
+        },
+        "image_ap": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Image-level average precision, macro-averaged over categories."
+        },
+        "image_f1max": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Best image-level F1 over all score thresholds, macro-averaged over categories."
+        },
+        "pixel_auroc": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Pixel-level AUROC of the anomaly map against ground-truth masks at 256x256, macro-averaged; the paper's headline localization metric."
+        },
+        "pixel_ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Pixel-level average precision at 256x256 (rare defect pixels), macro-averaged; the least saturated localization metric and where the paper's gain is largest."
+        },
+        "pixel_f1max": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Best pixel-level F1 over all map thresholds, macro-averaged."
+        },
+        "pixel_aupro": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Per-region overlap integrated up to 30% pixel false-positive rate (normalized), macro-averaged; penalizes maps that only find large defects."
+        }
       },
       "results": {
         "raid_repro": {
@@ -44,7 +72,8 @@
         "raid_repro": "Paper Table 1, RAID (Ours), MVTec-AD full-shot multi-class. Reproduced with the paper's settings (DINOv2-S, 448 input, 80 templates/class, 50 semantic prototypes, K'=5, K=150, 3+3 experts, 100 epochs, Adam 1e-4, lambda_bal 0.005).",
         "flat_knn": "Paper Table 1, AnomalyDINO: flat patch-level nearest-neighbour matching on DINOv2 features, the closest published counterpart of the gym's flat kNN baseline (same backbone, same 80 templates/class, no hierarchy, no filter).",
         "raid_no_filter": "Paper Table 6 ID0 (retrieval-only cost volume, no guided MoE filter); the paper reports only I-AUROC / P-AUROC for this row.",
-        "scale": "Gym scores are computed on half of the MVTec test images (hidden slice: 944 images, 708 defective; visible slice: 781 images, 550 defective), split by defect type within each category, so they are comparable across methods within the gym but not identical to the paper's full-test numbers."
+        "scale": "Gym scores are computed on half of the MVTec test images (hidden slice: 944 images, 708 defective; visible slice: 781 images, 550 defective), split by defect type within each category, so they are comparable across methods within the gym but not identical to the paper's full-test numbers.",
+        "coefficients": "Weights follow where the paper's claim is measurable above seed noise in this setup. Pixel AP / F1-max / AUPRO carry the paper's largest gains (Table 1: +10.4 P-AP, +7.7 P-F1 over AnomalyDINO) and the reproduced gain over flat kNN is 16x / 21x / 3x the seed std on the hidden slice. Image-level metrics are near ceiling (10 of 15 categories at 100 I-AUROC) and the reproduced image-level gain is within seed noise (I-AUROC +0.06 vs seed std 0.17), so they keep the paper's direction with small weights to stop noise in them from dominating the spread-normalised rank (see HARDENING.md)."
       }
     }
   }

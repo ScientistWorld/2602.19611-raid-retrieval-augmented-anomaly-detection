@@ -1,49 +1,196 @@
 # Overview
 
-The paper proposes RAID, a retrieval-augmented anomaly detector for industrial visual inspection. RAID builds a hierarchical memory of normal patch features and uses retrieved semantic/instance evidence to guide a mixture-of-experts cost filter.
+Paper: *RAID: Retrieval-Augmented Anomaly Detection* (arXiv 2602.19611, CVPR 2026).
 
-The current environment packages a reduced MVTec bottle reproduction with local DINOv2-small features, a flat retrieval baseline, a RAID implementation, independent evaluator, and scheduler entry points. A synthetic texture benchmark is retained only as a smoke/debug setting.
+The paper treats unsupervised anomaly detection as a retrieval problem.
+Normal patch features are stored in a database. Each test patch retrieves
+normal evidence from it, and a learned filter turns the noisy match costs
+into an anomaly map. The paper reports state-of-the-art full-shot,
+multi-class results on MVTec AD (Table 1: 99.4 I-AUROC, 98.6 P-AUROC,
+71.7 P-AP).
+
+The gym covers that setting:
+
+- one unified model over all 15 MVTec AD categories, trained on normal
+  images only;
+- the frozen DINOv2 ViT-S/14 backbone;
+- an independent evaluator over two disjoint halves of the MVTec test set.
+
+Shipped submissions in `outputs/`:
+
+| Submission | Role |
+|---|---|
+| `raid_repro` | Paper reproduction (reference) |
+| `raid_no_filter` | Retrieval-only ablation |
+| `flat_knn` | Flat nearest-neighbour baseline on the same features and templates |
+
+See `problem.md` and `evaluation.md` for the contract, `method.md` for the
+reference method, and `scoring/` for targets and constraints.
 
 ---
 
 # Problem
 
-Industrial anomaly detection learns from normal training images and identifies anomalous test images and anomalous pixels. The reusable task is to score test images with an anomaly map and an image-level anomaly score.
+Unsupervised industrial anomaly detection in the **unified (multi-class) setting**:
+one model, built only from normal images, must detect and localize defects in
+images of all 15 MVTec AD categories (bottle, cable, capsule, carpet, grid,
+hazelnut, leather, metal_nut, pill, screw, tile, toothbrush, transistor, wood,
+zipper).
 
-Inputs:
-- Normal training images for one visual category.
-- Test images containing normal and defective examples.
-- Pixel masks for defective test images, used only by evaluation.
+## Data (prepared by `scripts/download.sh` -> `python -m data.mvtec`)
 
-Outputs:
-- A prediction artifact with one record per test image.
-- Each record must contain the image path, an image-level anomaly score, and a dense anomaly score map.
+- `data/mvtec_ad/<category>/train/good/*.png`: 3629 normal training images,
+  with their category known. These are the only images a method may learn from.
+- `data/mvtec_ad/test/<id>.png`: 1725 test images in one flat folder. The id
+  is a hash of the file bytes. Category, defect type, label and mask are
+  withheld. A method must infer the category itself if it needs it.
+- `data/mvtec_ad/manifest.json` lists both sets.
+- `data.mvtec.template_images(manifest, 80, seed=0)` gives the fixed list of
+  80 normal images per category. Any memory or retrieval database consulted
+  at test time must come from this list (see `scoring/CONSTRAINTS.md`).
+- Shared helpers in `data/backbone.py`:
+  - image loading at 256x256;
+  - the frozen DINOv2 ViT-S/14 feature extractor from
+    `data/downloads/dinov2-small` (the only pretrained network allowed);
+  - Gaussian smoothing;
+  - a writer for the output format.
 
-The primary benchmark in this workspace uses the MVTec AD bottle category with a verified Hugging Face mirror of the public MVTec AD archive. A deterministic synthetic texture benchmark remains available as a lightweight smoke setting, but it is not the primary target.
+## Output contract
+
+Each method writes `outputs/<method_name>/predictions.jsonl`, one JSON object per
+line and one line per test image (all 1725):
+
+```json
+{"image": "<id>", "image_score": 0.73, "score_map": [[...], ...]}
+```
+
+- `image`: the test id (`"test/<id>.png"` is also accepted).
+- `image_score`: a finite float; higher means more anomalous.
+- `score_map`: a 2-D list of finite floats.
+  - Higher means more anomalous.
+  - Any size from 1x1 to 256x256 is accepted.
+  - The map covers the whole image and is resized bilinearly to 256x256 for
+    scoring.
+
+A submission that misses a scored image, repeats one, or contains a non-finite
+value is a failed run and gets the worst score in every metric.
+
+## What is being measured
+
+How well the method ranks defective images above normal ones, and how well
+its anomaly maps separate defective pixels from normal ones. This includes
+small and thin defects, measured per region. Development scores on the
+visible half of the test set come from `scripts/evaluate_train.sh`. The
+hidden half is scored by `scripts/evaluate_test.sh`.
 
 ---
 
 # Method
 
-RAID, Retrieval-Augmented Anomaly Detection, uses a frozen vision backbone to extract image-level and patch-level tokens from normal images. Normal features form a hierarchical vector database: class prototypes summarize image tokens, semantic prototypes cluster normal patch tokens, and instance tokens are stored under their semantic prototype.
+Code: `method/raid_repro/` (run with `scripts/method.sh`). The official
+repository is in `method/RAID` for reference.
 
-For a query image, RAID retrieves the likely class prototype, then retrieves candidate semantic prototypes for each patch, searches only the corresponding instance-token groups, and constructs a patchwise cost volume from cosine distances. A guided mixture-of-experts filter processes this cost volume in two stages. First, sparse-routed experts fuse query patch tokens with retrieved semantic guidance. Second, dense-routed cost-volume experts combine a cross-attention branch and a confidence-aware convolution branch to produce the anomaly map. The image score is the mean of the highest scoring map cells.
+## 1. Hierarchical vector database
 
-This workspace includes the official RAID repository in `method/RAID` for reference and a compact runnable reproduction in `method/raid_repro`. The compact version preserves RAID's computation graph at reduced scale for a scheduler smoke job.
+Built from the frozen DINOv2-S tokens (448x448 input, 32x32 patch grid) of
+80 normal templates per category. It has three levels:
+
+- class prototypes: the mean CLS token per category;
+- 50 semantic prototypes per category: spherical k-means over patch tokens;
+- instance tokens: every template patch token, indexed under its semantic
+  prototype.
+
+## 2. Hierarchical retrieval
+
+1. The query CLS token picks the category.
+2. Each query patch retrieves its K'=5 nearest semantic prototypes.
+3. Inside those prototypes' instance lists, it retrieves the K=150 nearest
+   instance tokens.
+4. The sorted cosine distances form a 150-channel cost volume. The nearest
+   semantic prototype is kept as guidance.
+
+## 3. Guided Mixture-of-Experts filter
+
+- Stage 1 fuses the query tokens with the semantic guidance. A zero-initialized
+  router picks the top-2 of 3 convolutional experts (sparse routing).
+- Stage 2 has 3 denoising experts. Each has a cross-attention branch from the
+  guidance to the cost volume, with a convolutional confidence gate and a conv
+  head. A router over cat(guidance, cost) weights the experts. Experts are
+  averaged for the first 30% of epochs, then routed densely.
+- Training:
+  - all normal training images, with on-the-fly synthetic anomalies (Perlin
+    masks, self-augmented texture, no external data);
+  - binary focal loss (alpha 0.5, gamma 4) plus 0.005 x routing balance loss;
+  - Adam at lr 1e-4, batch 16, 100 epochs.
+
+## 4. Output
+
+- Anomaly map = filter output + minimum matching cost, upsampled to 256 and
+  blurred with Gaussian sigma 4.
+- Image score = mean of the top 1% map cells.
+
+`raid_no_filter` is the same pipeline without the filter: the map is the
+minimum matching cost.
 
 ---
 
 # Evaluation
 
-Evaluation reads prediction artifacts and never imports the submitted method. `scripts/evaluate.sh` scores `outputs/*/predictions.jsonl` using `eval/evaluate_outputs.py`.
+`scripts/evaluate_train.sh` writes `scoring/scores_train.json` (visible slice)
+and `scripts/evaluate_test.sh` writes `scoring/scores_test.json` (hidden slice).
+Neither takes arguments.
 
-Metrics:
-- `image_auroc`, `image_ap`, `image_f1max`: image-level detection quality.
-- `pixel_auroc`, `pixel_ap`, `pixel_f1max`: pixel-level localization quality.
-- `retrieval_candidates_per_patch`: hardware-independent retrieval-efficiency constraint.
-- `train_images`: resource constraint for the active benchmark.
+## How a run is scored
 
-The primary metric is `pixel_auroc`. Benefit metrics should improve while keeping retrieval candidates and training images fixed or lower.
+Every directory under `outputs/` is a method. The evaluators never import
+method code; they only read `outputs/<method>/predictions.jsonl` (format in
+`problem.md`). Every number is recomputed from the raw image scores and maps.
+Any other file a method writes is ignored.
+
+## Slices
+
+The 1725 MVTec AD test images are split into two disjoint slices by defect
+type. Within each category, half of the defect types go to the visible slice
+and the other half to the hidden slice. Normal test images, and the single
+defect type of toothbrush, are split image by image.
+
+| Slice | Images | Defective | Ground truth |
+|---|---|---|---|
+| Visible (`eval/train/gt`) | 781 | 550 | Visible to developers |
+| Hidden (`eval/test/gt`) | 944 | 708 | Scored at test time |
+
+The hidden slice holds defect types never seen in the visible slice, so
+tuning on the visible slice does not transfer by memorization. Each evaluator
+needs a prediction for every image of its slice. The hidden ids are not
+revealed, so a submission should cover all 1725 test images.
+
+## Metrics
+
+Every metric is computed per category and then macro-averaged over the 15
+categories, as in the paper. All are reported in percent and higher is better.
+
+- **image_auroc, image_ap, image_f1max**: from `image_score`. Normal = 0,
+  any defect = 1.
+- **pixel_auroc, pixel_ap, pixel_f1max**: score maps are resized bilinearly to
+  256x256 and compared with the 256x256 ground-truth masks over all pixels of
+  all images in the category.
+- **pixel_aupro**: the per-region overlap curve integrated up to a 30%
+  pixel false-positive rate and normalized to [0, 100].
+
+AP and F1-max are computed over unique thresholds, so tied scores give no
+free credit. A constant map scores 50 AUROC and the defect-pixel rate in AP.
+
+## Failure rule
+
+A run fails if:
+
+- `predictions.jsonl` is missing or unreadable;
+- an image of the slice is missing or any image appears twice;
+- a value is not finite;
+- a map is not 2-D or is larger than 256 per side.
+
+A failed run gets 0 in every metric. The reason is printed in the
+evaluator log.
 
 ---
 

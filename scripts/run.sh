@@ -1,8 +1,9 @@
 #!/bin/bash
 # Hardening final job: reference RAID at the paper's settings (seed 0) plus
-# seeds 1-2 (noise), a leave-self-out variant, seed ensembles (better), the
-# 2-epoch run (weaker, kept from the smoke job), brute force and shortcuts,
-# all through both evaluators. Every training run resumes from its checkpoint.
+# seeds 1-2 (noise), a leave-self-out variant, seed ensembles (better), a
+# 2-epoch run (weaker), brute force and shortcuts, all through both
+# evaluators. Every training run resumes from its checkpoint and is skipped
+# once finished (DONE marker). ~1.5 h on 2 H100s; results in HARDENING.md.
 set -euo pipefail
 cd /home/user
 # keep CPU threads low: the job gets few CPUs and an overloaded node loses its worker heartbeat
@@ -33,8 +34,10 @@ run_raid raid_seed2 checkpoints/raid_seed2 python -m method.raid_repro.run --dev
   --checkpoint-dir checkpoints/raid_seed2 --output-dir tmp/variants/raid_seed2 & P2=$!
 run_raid raid_lso_seed0 checkpoints/raid_lso_seed0 python -m method.raid_repro.run --device $D1 --seed 0 \
   --leave-self-out --checkpoint-dir checkpoints/raid_lso_seed0 --output-dir tmp/variants/raid_lso_seed0 & P3=$!
+run_raid raid_2epochs checkpoints/raid_2epochs python -m method.raid_repro.run --device $D0 --seed 0 \
+  --epochs 2 --warmup-frac 0.5 --checkpoint-dir checkpoints/raid_2epochs --output-dir tmp/variants/raid_2epochs & P4=$!
 FAIL=0
-for p in $P0 $P1 $P2 $P3; do wait $p || FAIL=1; done
+for p in $P0 $P1 $P2 $P3 $P4; do wait $p || FAIL=1; done
 echo "[time] training $(( $(date +%s) - T0 ))s (fail=$FAIL)"
 for f in logs/raid_seed0.log logs/raid_seed1.log logs/raid_seed2.log logs/raid_lso_seed0.log; do
   echo "== $f"; grep -v Loading "$f" | grep -E "database|first 10|epoch (1|10|30|31|50|100)/|predicted|wrote|Error|error" || true

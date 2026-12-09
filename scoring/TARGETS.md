@@ -5,13 +5,17 @@ One experiment, `mvtec_ad_multiclass` (weight 1.0), scored on the hidden slice
 
 | Metric | Coefficient | Role |
 |---|---|---|
-| `pixel_ap` (primary) | 1.0 | Benefit: localization of rare defect pixels |
-| `pixel_auroc` | 1.0 | Benefit: pixel ranking (paper headline) |
-| `image_auroc` | 1.0 | Benefit: image detection (paper headline) |
-| `pixel_aupro` | 0.5 | Benefit: per-region localization |
-| `pixel_f1max` | 0.5 | Benefit: best-threshold segmentation |
-| `image_ap` | 0.3 | Benefit: image detection under class imbalance |
-| `image_f1max` | 0.3 | Benefit: best-threshold image decision |
+| `pixel_ap` (primary) | 1.0 | Benefit: localization of rare defect pixels (paper's largest gain) |
+| `pixel_f1max` | 0.6 | Benefit: best-threshold segmentation |
+| `pixel_aupro` | 0.6 | Benefit: per-region localization (small defects count) |
+| `pixel_auroc` | 0.5 | Benefit: pixel ranking (paper headline) |
+| `image_auroc` | 0.25 | Benefit: image detection (paper headline; near ceiling, noisy) |
+| `image_ap` | 0.1 | Benefit: image detection under class imbalance (near ceiling) |
+| `image_f1max` | 0.1 | Benefit: best-threshold image decision (near ceiling) |
+
+The image-level metrics carry small weights. Most categories are already at
+100 there, and seed-to-seed noise is as large as the differences between
+methods. A gain there needs to hold across seeds before it means anything.
 
 Constraint side:
 

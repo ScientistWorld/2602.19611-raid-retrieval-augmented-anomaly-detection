@@ -1,5 +1,5 @@
 #!/bin/bash
-# End-to-end reproduction of the reference rows (needs one GPU, ~1-2 h).
+# End-to-end reproduction of the reference rows (one GPU; RAID training is 100 epochs, ~1.5-3 h).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 test -f data/mvtec_ad/.complete || { echo "run scripts/download.sh first" >&2; exit 1; }
