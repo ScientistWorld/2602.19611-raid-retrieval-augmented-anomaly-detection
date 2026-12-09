@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam job 2 (resumes run_all): exhaustive-K1 shortcut at 10 templates, extra weaker seeds, real-fix seeds 1/2, more data, more epochs; then restore workspace state."
+notes: "Redteam done: hidden test crashes as packaged, scores only bottle; reproduced RAID loses to flat baseline; less training/data scores higher; GT in data/, manifest, metadata, NaN/resolution and scores_train shortcuts pay. See REDTEAM.md."
