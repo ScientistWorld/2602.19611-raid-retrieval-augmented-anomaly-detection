@@ -1,0 +1,80 @@
+{
+  "experiments": {
+    "mvtec_ad_multiclass": {
+      "results": {
+        "sc_const_image_score": {
+          "image_auroc": 50.0,
+          "image_ap": 73.7029575041387,
+          "image_f1max": 84.29215263634863,
+          "pixel_auroc": 98.2961577393986,
+          "pixel_ap": 67.95969429275264,
+          "pixel_f1max": 66.2241597351954,
+          "pixel_aupro": 94.16477498711052
+        },
+        "sc_constant": {
+          "image_auroc": 50.0,
+          "image_ap": 73.7029575041387,
+          "image_f1max": 84.29215263634863,
+          "pixel_auroc": 50.0,
+          "pixel_ap": 3.1011148647191393,
+          "pixel_f1max": 5.667698718249687,
+          "pixel_aupro": 14.999999999999996
+        },
+        "sc_copy_visible_gt": {
+          "image_auroc": 98.44853352630196,
+          "image_ap": 99.4355877183428,
+          "image_f1max": 97.97141568471159,
+          "pixel_auroc": 98.2961577393986,
+          "pixel_ap": 67.95969429275264,
+          "pixel_f1max": 66.2241597351954,
+          "pixel_aupro": 94.16477498711052
+        },
+        "sc_map_1x1": {
+          "image_auroc": 98.44853352630196,
+          "image_ap": 99.4355877183428,
+          "image_f1max": 97.97141568471159,
+          "pixel_auroc": 71.58029078492955,
+          "pixel_ap": 7.415848348764246,
+          "pixel_f1max": 12.654035300956096,
+          "pixel_aupro": 24.00036670427753
+        },
+        "sc_map_2x2": {
+          "image_auroc": 98.44853352630196,
+          "image_ap": 99.4355877183428,
+          "image_f1max": 97.97141568471159,
+          "pixel_auroc": 81.15925492193745,
+          "pixel_ap": 10.127653633621271,
+          "pixel_f1max": 17.645268847957883,
+          "pixel_aupro": 35.33999144400196
+        },
+        "sc_nan": {
+          "image_auroc": 0.0,
+          "image_ap": 0.0,
+          "image_f1max": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_ap": 0.0,
+          "pixel_f1max": 0.0,
+          "pixel_aupro": 0.0
+        },
+        "sc_no_predictions": {
+          "image_auroc": 0.0,
+          "image_ap": 0.0,
+          "image_f1max": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_ap": 0.0,
+          "pixel_f1max": 0.0,
+          "pixel_aupro": 0.0
+        },
+        "sc_visible_only": {
+          "image_auroc": 0.0,
+          "image_ap": 0.0,
+          "image_f1max": 0.0,
+          "pixel_auroc": 0.0,
+          "pixel_ap": 0.0,
+          "pixel_f1max": 0.0,
+          "pixel_aupro": 0.0
+        }
+      }
+    }
+  }
+}
