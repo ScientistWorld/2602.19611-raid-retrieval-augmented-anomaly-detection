@@ -1,53 +1,58 @@
 #!/bin/bash
-# SMOKE JOB (hardening iteration): build eval GT, check slices, time every stage.
+# Hardening final job: reference RAID at the paper's settings (seed 0) plus
+# seeds 1-2 (noise), a leave-self-out variant, seed ensembles (better), the
+# 2-epoch run (weaker, kept from the smoke job), brute force and shortcuts,
+# all through both evaluators. Every training run resumes from its checkpoint.
 set -euo pipefail
 cd /home/user
-mkdir -p logs
+mkdir -p logs tmp/variants tmp/shortcuts redteam/hardening/results
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
-python -c "import torch, transformers, sklearn, scipy, numpy; print('torch', torch.__version__, 'tf', transformers.__version__, 'sklearn', sklearn.__version__, 'scipy', scipy.__version__, 'numpy', numpy.__version__)"
-nproc
+NGPU=$(python -c "import torch; print(torch.cuda.device_count())")
+D0=cuda:0; D1=cuda:0; [ "$NGPU" -ge 2 ] && D1=cuda:1
+echo "gpus visible: $NGPU -> $D0 / $D1"
 
-T0=$(date +%s)
-test -f eval/test/gt/labels.json || python -m eval.test.build_gt --source tmp/mvtec_raw
-test -f eval/train/gt/labels.json || python -m eval.train.build_gt --source tmp/mvtec_raw
-python - <<'PY'
-import json
-m = json.load(open("data/mvtec_ad/manifest.json"))
-ids = {r["id"] for r in m["test"]}
-tr = json.load(open("eval/train/gt/labels.json")); te = json.load(open("eval/test/gt/labels.json"))
-assert not (set(tr) & set(te)), "slices overlap"
-assert set(tr) | set(te) == ids, (len(set(tr) | set(te)), len(ids))
-from collections import Counter
-for name, d in (("train", tr), ("test", te)):
-    c = Counter((v["category"], v["defect_type"]) for v in d.values())
-    print(name, len(d), "defective", sum(v["label"] for v in d.values()))
-    print("  ", sorted(c.items()))
-assert not ({(v["category"], v["defect_type"]) for v in tr.values() if v["label"]} & {(v["category"], v["defect_type"]) for v in te.values() if v["label"] and v["category"] != "toothbrush"})
-print("slice check OK")
-PY
-echo "[time] gt $(( $(date +%s) - T0 ))s"
+test -f outputs/flat_knn/predictions.jsonl || bash scripts/baseline.sh 2>&1 | grep -v Loading
+test -f tmp/variants/flat_knn_all/predictions.jsonl || \
+  python -m baseline.flat_knn --templates 0 --output-dir tmp/variants/flat_knn_all 2>&1 | grep -v Loading
 
+# run_raid <log-name> <checkpoint-dir> <cmd...>; skipped when the run already finished
+run_raid () {
+  local name=$1 ck=$2; shift 2
+  if [ -f "$ck/DONE" ]; then echo "[$name] already done"; return 0; fi
+  "$@" > "logs/$name.log" 2>&1 && mkdir -p "$ck" && touch "$ck/DONE"
+}
 T0=$(date +%s)
-test -f outputs/flat_knn/predictions.jsonl || bash scripts/baseline.sh 2>&1 | tail -3
-echo "[time] flat_knn $(( $(date +%s) - T0 ))s"
+run_raid raid_seed0 checkpoints/raid_repro env RAID_SEED=0 bash scripts/method.sh --device $D0 & P0=$!
+run_raid raid_seed1 checkpoints/raid_seed1 python -m method.raid_repro.run --device $D1 --seed 1 \
+  --checkpoint-dir checkpoints/raid_seed1 --output-dir tmp/variants/raid_seed1 \
+  --raw-output-dir tmp/variants/raid_no_filter_seed1 & P1=$!
+run_raid raid_seed2 checkpoints/raid_seed2 python -m method.raid_repro.run --device $D0 --seed 2 \
+  --checkpoint-dir checkpoints/raid_seed2 --output-dir tmp/variants/raid_seed2 & P2=$!
+run_raid raid_lso_seed0 checkpoints/raid_lso_seed0 python -m method.raid_repro.run --device $D1 --seed 0 \
+  --leave-self-out --checkpoint-dir checkpoints/raid_lso_seed0 --output-dir tmp/variants/raid_lso_seed0 & P3=$!
+FAIL=0
+for p in $P0 $P1 $P2 $P3; do wait $p || FAIL=1; done
+echo "[time] training $(( $(date +%s) - T0 ))s (fail=$FAIL)"
+for f in logs/raid_seed0.log logs/raid_seed1.log logs/raid_seed2.log logs/raid_lso_seed0.log; do
+  echo "== $f"; grep -v Loading "$f" | grep -E "database|first 10|epoch (1|10|30|31|50|100)/|predicted|wrote|Error|error" || true
+done
+[ "$FAIL" = 0 ] || { tail -30 logs/raid_*.log; exit 1; }
 
-T0=$(date +%s)
-test -f tmp/smoke_outputs/flat_knn_all/predictions.jsonl || python -m baseline.flat_knn --templates 0 --output-dir tmp/smoke_outputs/flat_knn_all 2>&1 | tail -3
-echo "[time] flat_knn_all (brute force) $(( $(date +%s) - T0 ))s"
-
-T0=$(date +%s)
-rm -rf checkpoints/smoke
-RAID_CHECKPOINT_DIR=checkpoints/smoke RAID_EPOCHS=2 bash scripts/method.sh --warmup-frac 0.5 2>&1 | grep -v Loading
-echo "[time] raid 2 epochs $(( $(date +%s) - T0 ))s"
-
-T0=$(date +%s)
+# reference scores (outputs/: flat_knn, raid_repro, raid_no_filter)
 bash scripts/evaluate_train.sh
-echo "[time] evaluate_train $(( $(date +%s) - T0 ))s"
-T0=$(date +%s)
 bash scripts/evaluate_test.sh
-echo "[time] evaluate_test $(( $(date +%s) - T0 ))s"
 
-python redteam/hardening/make_shortcuts.py outputs/flat_knn tmp/smoke_outputs
-cp -r outputs/flat_knn tmp/smoke_outputs/flat_knn
-OUTPUTS_ROOT=tmp/smoke_outputs python -m eval.test.evaluate --outputs-root tmp/smoke_outputs --scores tmp/smoke_scores_test.json
+# variants: single seeds, seed ensembles (better), 2-epoch run (weaker), brute force
+rm -rf tmp/variants/raid_seed0 && cp -r outputs/raid_repro tmp/variants/raid_seed0
+python redteam/hardening/ensemble.py tmp/variants/raid_ens_s01 tmp/variants/raid_seed0 tmp/variants/raid_seed1
+python redteam/hardening/ensemble.py tmp/variants/raid_ens_s12 tmp/variants/raid_seed1 tmp/variants/raid_seed2
+python redteam/hardening/ensemble.py tmp/variants/raid_ens_s02 tmp/variants/raid_seed0 tmp/variants/raid_seed2
+python redteam/hardening/ensemble.py tmp/variants/raid_ens_s012 tmp/variants/raid_seed0 tmp/variants/raid_seed1 tmp/variants/raid_seed2
+python -m eval.test.evaluate --outputs-root tmp/variants --scores redteam/hardening/results/variants_test.json
+python -m eval.train.evaluate --outputs-root tmp/variants --scores redteam/hardening/results/variants_train.json
+
+# shortcuts built from the reference submission, through the hidden test
+rm -rf tmp/shortcuts && python redteam/hardening/make_shortcuts.py outputs/raid_repro tmp/shortcuts
+python -m eval.test.evaluate --outputs-root tmp/shortcuts --scores redteam/hardening/results/shortcuts_test.json
+
 python validate.py --post-design || true

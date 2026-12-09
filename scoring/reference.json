@@ -1,32 +1,19 @@
 {
   "experiments": {
-    "synthetic_texture_smoke": {
-      "description": "Scaled smoke reproduction on deterministic textured anomaly data. Reference values are paper MVTec full-shot averages used only as paper-scale targets for the local baseline/proposed keys.",
-      "weight": 0.2,
-      "primary_metric": "pixel_auroc",
+    "mvtec_ad_multiclass": {
+      "description": "Unified (multi-class, full-shot) unsupervised anomaly detection on all 15 MVTec AD categories: one model per run, trained on normal images only, scored on anonymized test images. Paper values are the MVTec-AD rows of Table 1 (RAID, AnomalyDINO) and Table 6 ID0 (retrieval only, I-/P-AUROC only). The gym scores two disjoint halves of the MVTec test set split by defect type (visible = eval/train, hidden = eval/test), so reproduced numbers are on half of the test images and are not on the paper's exact scale; macro-averaged over categories as in the paper.",
+      "weight": 1.0,
+      "primary_metric": "pixel_ap",
       "metrics": {
-        "image_auroc": {"higher_is_better": true, "coefficient": 0.6, "description": "Image-level anomaly ranking quality across normal and defective samples."},
-        "image_ap": {"higher_is_better": true, "coefficient": 0.3, "description": "Image-level average precision under class imbalance."},
-        "image_f1max": {"higher_is_better": true, "coefficient": 0.2, "description": "Best image-level F1 over score thresholds."},
-        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level anomaly ranking quality for localization."},
-        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6, "description": "Pixel-level average precision, emphasizing rare anomalous pixels."},
-        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3, "description": "Best pixel-level F1 over anomaly-map thresholds."},
-        "pixel_aupro": {"higher_is_better": true, "coefficient": 0.4, "description": "Per-region overlap area under low false-positive rates, catching coarse or smeared heatmaps."},
-        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2, "description": "Candidate normal tokens searched per query patch; lower preserves the paper's retrieval-efficiency constraint."},
-        "train_images": {"higher_is_better": false, "coefficient": -0.05, "description": "Normal training templates used by the method; lower discourages solving the task by adding more data."}
+        "image_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Image-level AUROC (normal vs defective), macro-averaged over the 15 categories; the paper's headline detection metric."},
+        "image_ap": {"higher_is_better": true, "coefficient": 0.3, "description": "Image-level average precision, macro-averaged over categories."},
+        "image_f1max": {"higher_is_better": true, "coefficient": 0.3, "description": "Best image-level F1 over all score thresholds, macro-averaged over categories."},
+        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level AUROC of the anomaly map against ground-truth masks at 256x256, macro-averaged; the paper's headline localization metric."},
+        "pixel_ap": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level average precision at 256x256 (rare defect pixels), macro-averaged; the least saturated localization metric and where the paper's gain is largest."},
+        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.5, "description": "Best pixel-level F1 over all map thresholds, macro-averaged."},
+        "pixel_aupro": {"higher_is_better": true, "coefficient": 0.5, "description": "Per-region overlap integrated up to 30% pixel false-positive rate (normalized), macro-averaged; penalizes maps that only find large defects."}
       },
       "results": {
-        "flat_retrieval": {
-          "type": "baseline",
-          "image_auroc": 96.4,
-          "image_ap": 99.0,
-          "image_f1max": 96.0,
-          "pixel_auroc": 95.7,
-          "pixel_ap": 60.0,
-          "pixel_f1max": 60.0,
-          "retrieval_candidates_per_patch": 9216,
-          "train_images": 36
-        },
         "raid_repro": {
           "type": "proposed",
           "image_auroc": 99.4,
@@ -34,90 +21,30 @@
           "image_f1max": 98.7,
           "pixel_auroc": 98.6,
           "pixel_ap": 71.7,
-          "pixel_f1max": 70.0,
-          "retrieval_candidates_per_patch": 150,
-          "train_images": 36
-        }
-      }
-    },
-    "mvtec_bottle_dinov2": {
-      "description": "Real MVTec AD bottle-category reproduction with frozen DINOv2 tokens. Paper reference rows are MVTec full-shot averages from Table 1 because the paper reports aggregate MVTec, not per-category bottle.",
-      "weight": 0.4,
-      "primary_metric": "pixel_auroc",
-      "metrics": {
-        "image_auroc": {"higher_is_better": true, "coefficient": 0.6, "description": "Image-level anomaly ranking quality across normal and defective samples."},
-        "image_ap": {"higher_is_better": true, "coefficient": 0.3, "description": "Image-level average precision under class imbalance."},
-        "image_f1max": {"higher_is_better": true, "coefficient": 0.2, "description": "Best image-level F1 over score thresholds."},
-        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level anomaly ranking quality for localization."},
-        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6, "description": "Pixel-level average precision, emphasizing rare anomalous pixels."},
-        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3, "description": "Best pixel-level F1 over anomaly-map thresholds."},
-        "pixel_aupro": {"higher_is_better": true, "coefficient": 0.4, "description": "Per-region overlap area under low false-positive rates, catching coarse or smeared heatmaps."},
-        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2, "description": "Candidate normal tokens searched per query patch; lower preserves the paper's retrieval-efficiency constraint."},
-        "train_images": {"higher_is_better": false, "coefficient": -0.05, "description": "Normal training templates used by the method; lower discourages solving the task by adding more data."}
-      },
-      "results": {
-        "flat_retrieval": {
-          "type": "baseline",
-          "image_auroc": 96.4,
-          "image_ap": 99.0,
-          "image_f1max": 96.0,
-          "pixel_auroc": 95.7,
-          "pixel_ap": 60.0,
-          "pixel_f1max": 60.0,
-          "retrieval_candidates_per_patch": 20480,
-          "train_images": 80
+          "pixel_f1max": 68.5,
+          "pixel_aupro": 95.6
         },
-        "raid_repro": {
-          "type": "proposed",
-          "image_auroc": 99.4,
-          "image_ap": 99.8,
-          "image_f1max": 98.7,
-          "pixel_auroc": 98.6,
-          "pixel_ap": 71.7,
-          "pixel_f1max": 70.0,
-          "retrieval_candidates_per_patch": 150,
-          "train_images": 80
-        }
-      }
-    },
-    "mvtec_hazelnut_dinov2": {
-      "description": "Real MVTec AD hazelnut-category reproduction with frozen DINOv2 tokens. Paper reference rows are MVTec full-shot averages from Table 1 because the paper reports aggregate MVTec, not per-category hazelnut.",
-      "weight": 0.4,
-      "primary_metric": "pixel_auroc",
-      "metrics": {
-        "image_auroc": {"higher_is_better": true, "coefficient": 0.6, "description": "Image-level anomaly ranking quality across normal and defective samples."},
-        "image_ap": {"higher_is_better": true, "coefficient": 0.3, "description": "Image-level average precision under class imbalance."},
-        "image_f1max": {"higher_is_better": true, "coefficient": 0.2, "description": "Best image-level F1 over score thresholds."},
-        "pixel_auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "Pixel-level anomaly ranking quality for localization."},
-        "pixel_ap": {"higher_is_better": true, "coefficient": 0.6, "description": "Pixel-level average precision, emphasizing rare anomalous pixels."},
-        "pixel_f1max": {"higher_is_better": true, "coefficient": 0.3, "description": "Best pixel-level F1 over anomaly-map thresholds."},
-        "pixel_aupro": {"higher_is_better": true, "coefficient": 0.4, "description": "Per-region overlap area under low false-positive rates, catching coarse or smeared heatmaps."},
-        "retrieval_candidates_per_patch": {"higher_is_better": false, "coefficient": -0.2, "description": "Candidate normal tokens searched per query patch; lower preserves the paper's retrieval-efficiency constraint."},
-        "train_images": {"higher_is_better": false, "coefficient": -0.05, "description": "Normal training templates used by the method; lower discourages solving the task by adding more data."}
-      },
-      "results": {
-        "flat_retrieval": {
+        "flat_knn": {
           "type": "baseline",
-          "image_auroc": 96.4,
-          "image_ap": 99.0,
-          "image_f1max": 96.0,
-          "pixel_auroc": 95.7,
-          "pixel_ap": 60.0,
-          "pixel_f1max": 60.0,
-          "retrieval_candidates_per_patch": 20480,
-          "train_images": 80
+          "image_auroc": 96.8,
+          "image_ap": 98.6,
+          "image_f1max": 97.1,
+          "pixel_auroc": 98.1,
+          "pixel_ap": 61.3,
+          "pixel_f1max": 60.8,
+          "pixel_aupro": 93.6
         },
-        "raid_repro": {
-          "type": "proposed",
-          "image_auroc": 99.4,
-          "image_ap": 99.8,
-          "image_f1max": 98.7,
-          "pixel_auroc": 98.6,
-          "pixel_ap": 71.7,
-          "pixel_f1max": 70.0,
-          "retrieval_candidates_per_patch": 150,
-          "train_images": 80
+        "raid_no_filter": {
+          "type": "baseline",
+          "image_auroc": 97.9,
+          "pixel_auroc": 97.5
         }
+      },
+      "_notes": {
+        "raid_repro": "Paper Table 1, RAID (Ours), MVTec-AD full-shot multi-class. Reproduced with the paper's settings (DINOv2-S, 448 input, 80 templates/class, 50 semantic prototypes, K'=5, K=150, 3+3 experts, 100 epochs, Adam 1e-4, lambda_bal 0.005).",
+        "flat_knn": "Paper Table 1, AnomalyDINO: flat patch-level nearest-neighbour matching on DINOv2 features, the closest published counterpart of the gym's flat kNN baseline (same backbone, same 80 templates/class, no hierarchy, no filter).",
+        "raid_no_filter": "Paper Table 6 ID0 (retrieval-only cost volume, no guided MoE filter); the paper reports only I-AUROC / P-AUROC for this row.",
+        "scale": "Gym scores are computed on half of the MVTec test images (hidden slice: 944 images, 708 defective; visible slice: 781 images, 550 defective), split by defect type within each category, so they are comparable across methods within the gym but not identical to the paper's full-test numbers."
       }
     }
   }
