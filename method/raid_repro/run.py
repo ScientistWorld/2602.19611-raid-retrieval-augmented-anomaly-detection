@@ -208,7 +208,7 @@ def main() -> None:
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     device = torch.device(args.device)
-    if device.type == "cuda":
+    if device.type == "cuda" and device.index is not None:
         torch.cuda.set_device(device)
     manifest = load_manifest(args.dataset_root)
     backbone = DinoV2Backbone().to(device)
