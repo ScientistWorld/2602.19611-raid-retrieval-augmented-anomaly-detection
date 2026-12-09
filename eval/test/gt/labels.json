@@ -1,0 +1,5666 @@
+{
+ "009fc237ec9be42a": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/009fc237ec9be42a.png"
+ },
+ "01a8b39956552d1d": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/01a8b39956552d1d.png"
+ },
+ "01c1cdcc7256f649": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/01c1cdcc7256f649.png"
+ },
+ "01d0f0551ae938a2": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/01d0f0551ae938a2.png"
+ },
+ "01d582628771f143": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/01d582628771f143.png"
+ },
+ "01e3fe444e292403": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/01e3fe444e292403.png"
+ },
+ "02016d1999bfc0e6": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/02016d1999bfc0e6.png"
+ },
+ "025fb362cbf1ca60": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/025fb362cbf1ca60.png"
+ },
+ "028e86fee40df34f": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/028e86fee40df34f.png"
+ },
+ "02d0236a13396f95": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/02d0236a13396f95.png"
+ },
+ "02d37d313219b768": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/02d37d313219b768.png"
+ },
+ "030a5ec86ef45591": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "0359712c21e4d31f": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "035d6f36ebc3de54": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/035d6f36ebc3de54.png"
+ },
+ "0371337384423e47": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/0371337384423e47.png"
+ },
+ "03a1ca6f3f97b54a": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "03a69b4967602ff7": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/03a69b4967602ff7.png"
+ },
+ "042181b65bc23bf1": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "042f4ebbe507612d": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/042f4ebbe507612d.png"
+ },
+ "0495251148af46a4": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/0495251148af46a4.png"
+ },
+ "04ba8c639ea47eea": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "04e9f7df4691c06d": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/04e9f7df4691c06d.png"
+ },
+ "05200c7c5c1972f8": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/05200c7c5c1972f8.png"
+ },
+ "0569c943fb400173": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/0569c943fb400173.png"
+ },
+ "057d11aeff99cac7": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/057d11aeff99cac7.png"
+ },
+ "05b96e1102fba8cc": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/05b96e1102fba8cc.png"
+ },
+ "0672376120235ab0": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/0672376120235ab0.png"
+ },
+ "06b9863b7c08161e": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/06b9863b7c08161e.png"
+ },
+ "07158ed16ef5a4dd": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/07158ed16ef5a4dd.png"
+ },
+ "07685635e898f3ed": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/07685635e898f3ed.png"
+ },
+ "07718fe06a5248c4": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/07718fe06a5248c4.png"
+ },
+ "0777bfef91c93311": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "07d413e6d377e925": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "080e2c2c0141764e": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/080e2c2c0141764e.png"
+ },
+ "08157c3a881d9678": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/08157c3a881d9678.png"
+ },
+ "0888f67412f4d713": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/0888f67412f4d713.png"
+ },
+ "088c2fd7f1ca003c": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/088c2fd7f1ca003c.png"
+ },
+ "09a05570bfbc2d98": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "09ae7784007eec78": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "0ad9757f01c61f1a": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/0ad9757f01c61f1a.png"
+ },
+ "0b4b2d8aabff2f4c": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/0b4b2d8aabff2f4c.png"
+ },
+ "0b864bfc835768c6": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/0b864bfc835768c6.png"
+ },
+ "0b8ba11dac1cf650": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/0b8ba11dac1cf650.png"
+ },
+ "0ba02cb6f7a0785f": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "0c1fa7fbde13d2c7": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/0c1fa7fbde13d2c7.png"
+ },
+ "0cb2a5976a6ff5d0": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "0ccb7d441a313322": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/0ccb7d441a313322.png"
+ },
+ "0d619f50ac313bcc": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/0d619f50ac313bcc.png"
+ },
+ "0da48d793b213d9b": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "0ded17a988dd56d1": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/0ded17a988dd56d1.png"
+ },
+ "0e09e5ae4299686f": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/0e09e5ae4299686f.png"
+ },
+ "0e38bfb9dc72b800": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/0e38bfb9dc72b800.png"
+ },
+ "0ea0f87bc72444a7": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/0ea0f87bc72444a7.png"
+ },
+ "0fabcfe77ea8f864": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/0fabcfe77ea8f864.png"
+ },
+ "0fabdfb2dabccf3b": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "0facc231814c9489": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/0facc231814c9489.png"
+ },
+ "1037c78b6d9f7b4c": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/1037c78b6d9f7b4c.png"
+ },
+ "10b27fd42d8fb150": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "115a3d1b84e0206b": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "116ab5cfee42e592": {
+  "category": "toothbrush",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "11868607a9ac96ea": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/11868607a9ac96ea.png"
+ },
+ "119dff7b931cb873": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/119dff7b931cb873.png"
+ },
+ "11a691a06a33dd78": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/11a691a06a33dd78.png"
+ },
+ "124fadcde5acffe8": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "12b90fbbb65590d8": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "12dff41957a900a3": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/12dff41957a900a3.png"
+ },
+ "13371fd3bf047bec": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "137ccc714f44edca": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/137ccc714f44edca.png"
+ },
+ "13833c306eafa6d7": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/13833c306eafa6d7.png"
+ },
+ "1386be8c4f20aae7": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "144d39853a97884f": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/144d39853a97884f.png"
+ },
+ "152f6a47a25ff9ae": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/152f6a47a25ff9ae.png"
+ },
+ "153b88eca7561629": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/153b88eca7561629.png"
+ },
+ "153eeec44233912b": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/153eeec44233912b.png"
+ },
+ "154bc60aeb749069": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/154bc60aeb749069.png"
+ },
+ "157b0ff4c96d000b": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/157b0ff4c96d000b.png"
+ },
+ "157f2a7a1e8bedfa": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/157f2a7a1e8bedfa.png"
+ },
+ "159c556b4afda7ba": {
+  "category": "wood",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/159c556b4afda7ba.png"
+ },
+ "163c7e218ba779b3": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/163c7e218ba779b3.png"
+ },
+ "169349f89c55ea01": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/169349f89c55ea01.png"
+ },
+ "1721f228bdc31aae": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/1721f228bdc31aae.png"
+ },
+ "17250f77c17c15f6": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/17250f77c17c15f6.png"
+ },
+ "1777e9f112b6fed1": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/1777e9f112b6fed1.png"
+ },
+ "17798ad5cb616ec9": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "177cf331053edb72": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/177cf331053edb72.png"
+ },
+ "17a24835865fe32a": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "17ce5e1567a61b4a": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/17ce5e1567a61b4a.png"
+ },
+ "1866ca9946bb08dd": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/1866ca9946bb08dd.png"
+ },
+ "18cec029c4737108": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/18cec029c4737108.png"
+ },
+ "194c2b9ad0973019": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/194c2b9ad0973019.png"
+ },
+ "197de19377fd5552": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/197de19377fd5552.png"
+ },
+ "19a4ee2776a7f635": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "19b8be5ae0290cd5": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "1a53ca4222481e4f": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/1a53ca4222481e4f.png"
+ },
+ "1affd101ed59c872": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "1b15d729863af184": {
+  "category": "wood",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/1b15d729863af184.png"
+ },
+ "1b390f88bd5b5572": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/1b390f88bd5b5572.png"
+ },
+ "1b3d32f89f3e4b2d": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/1b3d32f89f3e4b2d.png"
+ },
+ "1b43c28280f070f9": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/1b43c28280f070f9.png"
+ },
+ "1bcf25bf24fc52ac": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/1bcf25bf24fc52ac.png"
+ },
+ "1c2b6502aec101f3": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/1c2b6502aec101f3.png"
+ },
+ "1c2c9599bdc65460": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/1c2c9599bdc65460.png"
+ },
+ "1c7c4e8c18d25c5b": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "1cc4d5c11c00d251": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/1cc4d5c11c00d251.png"
+ },
+ "1d0b49bce9ced5da": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "1d1d967c94a41e6e": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "1d27d9be19f9fe4f": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/1d27d9be19f9fe4f.png"
+ },
+ "1d3a3a1069acdbae": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/1d3a3a1069acdbae.png"
+ },
+ "1dbedd27b93ec6b8": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/1dbedd27b93ec6b8.png"
+ },
+ "1dcaf0ee6666df4b": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/1dcaf0ee6666df4b.png"
+ },
+ "1e61ace88bc64dfc": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "1ed5c6ff91f27be4": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "1ef0ba5bc5117dc6": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/1ef0ba5bc5117dc6.png"
+ },
+ "1f16db5836d878b1": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/1f16db5836d878b1.png"
+ },
+ "1f231c7fd27a8fbc": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/1f231c7fd27a8fbc.png"
+ },
+ "1f3c35edc6d97cec": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/1f3c35edc6d97cec.png"
+ },
+ "1f79ad91033f77a7": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/1f79ad91033f77a7.png"
+ },
+ "1ff531d39f9377c7": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/1ff531d39f9377c7.png"
+ },
+ "20044aa1fd2c5a0f": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "20d96e5fc835594b": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/20d96e5fc835594b.png"
+ },
+ "20eca651c9ade6a0": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/20eca651c9ade6a0.png"
+ },
+ "2135e38f1cf2ee48": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "216adec28e8f60e5": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/216adec28e8f60e5.png"
+ },
+ "21cd62dad2af2a78": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/21cd62dad2af2a78.png"
+ },
+ "2247705fa4e55543": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/2247705fa4e55543.png"
+ },
+ "225f5f8842f36bf8": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/225f5f8842f36bf8.png"
+ },
+ "227b05a1f8fdb108": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "22c6a63be1eec016": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "22e8a84b84435aa6": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "2322222a562c5cb4": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "234287eecbc0e9bb": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/234287eecbc0e9bb.png"
+ },
+ "23c1347ea37ba2d9": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/23c1347ea37ba2d9.png"
+ },
+ "243a6d9c384b3b9a": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/243a6d9c384b3b9a.png"
+ },
+ "2455f41de7f44704": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/2455f41de7f44704.png"
+ },
+ "2475dae537f3920d": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/2475dae537f3920d.png"
+ },
+ "249813c6bccb58b9": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/249813c6bccb58b9.png"
+ },
+ "24bddb5c4910eff5": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/24bddb5c4910eff5.png"
+ },
+ "2514d77178ab8211": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/2514d77178ab8211.png"
+ },
+ "25323d78e8573815": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "253e8413c476ceb6": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/253e8413c476ceb6.png"
+ },
+ "253f703825b4e31c": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/253f703825b4e31c.png"
+ },
+ "255745f4ad04c13b": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/255745f4ad04c13b.png"
+ },
+ "25d10e06c39285d3": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/25d10e06c39285d3.png"
+ },
+ "262913657d71397e": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "266ed29aeada42b0": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/266ed29aeada42b0.png"
+ },
+ "267c34724d77b4bb": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/267c34724d77b4bb.png"
+ },
+ "2689caa03f551127": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/2689caa03f551127.png"
+ },
+ "2696d775ee2d0fe5": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/2696d775ee2d0fe5.png"
+ },
+ "26af850d4eee499c": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/26af850d4eee499c.png"
+ },
+ "2756ca2a7694b032": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/2756ca2a7694b032.png"
+ },
+ "284e964459db0f65": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/284e964459db0f65.png"
+ },
+ "28ab7f2661418f50": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/28ab7f2661418f50.png"
+ },
+ "28e839bfc1dcc9c8": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/28e839bfc1dcc9c8.png"
+ },
+ "290823a52328b6ee": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/290823a52328b6ee.png"
+ },
+ "290f19cbd78f3764": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/290f19cbd78f3764.png"
+ },
+ "29291e48a86c1bb4": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/29291e48a86c1bb4.png"
+ },
+ "2934c67a6c46d6a8": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "296d8ec00b206d52": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/296d8ec00b206d52.png"
+ },
+ "29b14f810c60417f": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/29b14f810c60417f.png"
+ },
+ "29d813e3632959ec": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/29d813e3632959ec.png"
+ },
+ "29e8ac265e3aaaaa": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/29e8ac265e3aaaaa.png"
+ },
+ "2a0c332c2bad1b5f": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/2a0c332c2bad1b5f.png"
+ },
+ "2a53a5e14b3b8b27": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "2aea4c9097600dfc": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/2aea4c9097600dfc.png"
+ },
+ "2b682a891ec39b83": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "2b8069fd0e28b759": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/2b8069fd0e28b759.png"
+ },
+ "2bb54f831fe49c75": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/2bb54f831fe49c75.png"
+ },
+ "2c0d43222bb3dc59": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/2c0d43222bb3dc59.png"
+ },
+ "2c6923f7723f3d0b": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/2c6923f7723f3d0b.png"
+ },
+ "2cb5946e6cd719e1": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/2cb5946e6cd719e1.png"
+ },
+ "2dacaa0333191ac0": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/2dacaa0333191ac0.png"
+ },
+ "2dc19020cd8b3c4d": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/2dc19020cd8b3c4d.png"
+ },
+ "2e4013e8a4f666a8": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/2e4013e8a4f666a8.png"
+ },
+ "2ea65ab222f2c2fb": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "2eca71aaeb881578": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/2eca71aaeb881578.png"
+ },
+ "2f17c797abe2ce59": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "2f4333a152e75287": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "2fd384698478bd25": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "304623a837035b59": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/304623a837035b59.png"
+ },
+ "30dc259e94f5caec": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/30dc259e94f5caec.png"
+ },
+ "30dd4abebad1fb11": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/30dd4abebad1fb11.png"
+ },
+ "3147a26044e455f2": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/3147a26044e455f2.png"
+ },
+ "31bd0709c5e0e416": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/31bd0709c5e0e416.png"
+ },
+ "31befe0b76042738": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/31befe0b76042738.png"
+ },
+ "32034b75a2dca53c": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "3234609b729ab234": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/3234609b729ab234.png"
+ },
+ "3237744b81d8c38e": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/3237744b81d8c38e.png"
+ },
+ "3243e078047221b2": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "329fcb01d48d87d9": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "32a2c9cf43301567": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/32a2c9cf43301567.png"
+ },
+ "32cfd7c85a310ce3": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "32d1dcaee346cf85": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/32d1dcaee346cf85.png"
+ },
+ "32e6310d677814b5": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/32e6310d677814b5.png"
+ },
+ "32e9ec1fcfe963c0": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "3428656690acd5ea": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/3428656690acd5ea.png"
+ },
+ "34752df557bba13c": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/34752df557bba13c.png"
+ },
+ "347f5bf444081abd": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "34a4385615fdd2f3": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "34cb6b38a99116b6": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "3546cd9f98fefe04": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "358cf0c3cb76b26f": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/358cf0c3cb76b26f.png"
+ },
+ "360764e7e1c23611": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/360764e7e1c23611.png"
+ },
+ "362da9e7e778f0d4": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/362da9e7e778f0d4.png"
+ },
+ "3663a963886304bb": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/3663a963886304bb.png"
+ },
+ "367cfc2b7f207af3": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/367cfc2b7f207af3.png"
+ },
+ "36c655335f7e5f46": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/36c655335f7e5f46.png"
+ },
+ "36d621f702fbd94e": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/36d621f702fbd94e.png"
+ },
+ "372cd059adb1cfeb": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "373db82d6b2f7282": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "37d6d29ececc6e1c": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/37d6d29ececc6e1c.png"
+ },
+ "3800ee4d98148c85": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/3800ee4d98148c85.png"
+ },
+ "385483d3ee165cee": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "38c1b5c70131e4f8": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/38c1b5c70131e4f8.png"
+ },
+ "393232d10df03766": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "39b9c4fc8b7d2fa9": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/39b9c4fc8b7d2fa9.png"
+ },
+ "39f0c94ec50b5137": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/39f0c94ec50b5137.png"
+ },
+ "39f343cff6f44a9c": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/39f343cff6f44a9c.png"
+ },
+ "3a4de627ab2e61a8": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "3a4e8ec1fab486ff": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/3a4e8ec1fab486ff.png"
+ },
+ "3a8b1bb45cf4bef0": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/3a8b1bb45cf4bef0.png"
+ },
+ "3a8fdf5d712e7c56": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/3a8fdf5d712e7c56.png"
+ },
+ "3ae2c8aa2dba5613": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/3ae2c8aa2dba5613.png"
+ },
+ "3ae6ba7b02b81a2b": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/3ae6ba7b02b81a2b.png"
+ },
+ "3b493da577abd351": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/3b493da577abd351.png"
+ },
+ "3b89160799f05206": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/3b89160799f05206.png"
+ },
+ "3bc94b5952778a56": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/3bc94b5952778a56.png"
+ },
+ "3c16fb6d6353c4da": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/3c16fb6d6353c4da.png"
+ },
+ "3c262260dcc2af53": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/3c262260dcc2af53.png"
+ },
+ "3c2d052617a43525": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/3c2d052617a43525.png"
+ },
+ "3cbb0d2bb66d73e9": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "3ced8e481d7d7cc0": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/3ced8e481d7d7cc0.png"
+ },
+ "3df652f11342b9d2": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/3df652f11342b9d2.png"
+ },
+ "3e1d45837e483b3a": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "3e2dc3cb88d1d937": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "3e60541e78494f3a": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/3e60541e78494f3a.png"
+ },
+ "3f150a7af14d1ea6": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/3f150a7af14d1ea6.png"
+ },
+ "3fc65b5a9fb84235": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/3fc65b5a9fb84235.png"
+ },
+ "3fce0c3c93ae76cf": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/3fce0c3c93ae76cf.png"
+ },
+ "401108d47f072ee4": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/401108d47f072ee4.png"
+ },
+ "4040af36d71e426b": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/4040af36d71e426b.png"
+ },
+ "41906b8812ea9016": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/41906b8812ea9016.png"
+ },
+ "428b4e5c34800c42": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/428b4e5c34800c42.png"
+ },
+ "437b1c2b5f0c055e": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/437b1c2b5f0c055e.png"
+ },
+ "437fd4ab34aa452b": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/437fd4ab34aa452b.png"
+ },
+ "43fa18f50c54f96d": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "449e0c6260177e10": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/449e0c6260177e10.png"
+ },
+ "44e389d8b7026e8b": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/44e389d8b7026e8b.png"
+ },
+ "45211c7605ff9f66": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "45cf969cea93fc72": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "46a38ad033acdc2f": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/46a38ad033acdc2f.png"
+ },
+ "46e573a917f738d0": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/46e573a917f738d0.png"
+ },
+ "470e8283973aea5e": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/470e8283973aea5e.png"
+ },
+ "470f7260a5fcce2f": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/470f7260a5fcce2f.png"
+ },
+ "47b356f470a02b3e": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/47b356f470a02b3e.png"
+ },
+ "47b88274eaa02f09": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "48d54313cf26ac88": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/48d54313cf26ac88.png"
+ },
+ "48da6154fad0fdd1": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "495123f71088c56e": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/495123f71088c56e.png"
+ },
+ "499bb8c600997248": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/499bb8c600997248.png"
+ },
+ "499f989f6020b4a8": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/499f989f6020b4a8.png"
+ },
+ "49f486a4c4c138f0": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/49f486a4c4c138f0.png"
+ },
+ "4a1dbaee70c8e0e2": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/4a1dbaee70c8e0e2.png"
+ },
+ "4aba9333d8c7c985": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "4aef23429618c28c": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/4aef23429618c28c.png"
+ },
+ "4af4434cd4966f2a": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/4af4434cd4966f2a.png"
+ },
+ "4b45ee963ccebe89": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "4b5d0ff80b6b5a84": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "4b6a2abcf1bd95e7": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/4b6a2abcf1bd95e7.png"
+ },
+ "4bc78ce5f58cb48e": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "4beab5fec71718ef": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/4beab5fec71718ef.png"
+ },
+ "4d3e5e7159a2b3aa": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "4d9afe467087e5a9": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/4d9afe467087e5a9.png"
+ },
+ "4db5e1653341ca64": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/4db5e1653341ca64.png"
+ },
+ "4df4eea15eddb56f": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/4df4eea15eddb56f.png"
+ },
+ "4dfa36e10e1f8a23": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/4dfa36e10e1f8a23.png"
+ },
+ "4e1d9bc962cf9ea3": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/4e1d9bc962cf9ea3.png"
+ },
+ "4e32c11c51e98fd3": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/4e32c11c51e98fd3.png"
+ },
+ "4e56c826c52a47ae": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "4e64c0d6953dea1b": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/4e64c0d6953dea1b.png"
+ },
+ "4ea52f535c40b34f": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/4ea52f535c40b34f.png"
+ },
+ "4edfe5fc85c9cbbe": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/4edfe5fc85c9cbbe.png"
+ },
+ "4f6455e099d35e1c": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "4f746615fecc2088": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/4f746615fecc2088.png"
+ },
+ "4fc7743535a2f455": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/4fc7743535a2f455.png"
+ },
+ "501819a0def16b5a": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/501819a0def16b5a.png"
+ },
+ "5038f6584a48f5cf": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/5038f6584a48f5cf.png"
+ },
+ "506fc26245585cb2": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/506fc26245585cb2.png"
+ },
+ "508eb9f549061f34": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/508eb9f549061f34.png"
+ },
+ "50ad4c4c2e52db18": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/50ad4c4c2e52db18.png"
+ },
+ "51106e90b51c49ab": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/51106e90b51c49ab.png"
+ },
+ "5186f90aa1a7015c": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/5186f90aa1a7015c.png"
+ },
+ "523c3857c61c3d07": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/523c3857c61c3d07.png"
+ },
+ "52818564feeef01e": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/52818564feeef01e.png"
+ },
+ "52cd80c5742b1e5a": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/52cd80c5742b1e5a.png"
+ },
+ "531a02ba825c9d97": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/531a02ba825c9d97.png"
+ },
+ "534b804df6867414": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/534b804df6867414.png"
+ },
+ "53ce71743e0b5300": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/53ce71743e0b5300.png"
+ },
+ "53dc722bf76d011a": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/53dc722bf76d011a.png"
+ },
+ "541e2d09dbc332ed": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/541e2d09dbc332ed.png"
+ },
+ "543152859956436a": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/543152859956436a.png"
+ },
+ "5434720bed8b3a0b": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/5434720bed8b3a0b.png"
+ },
+ "545d0da1696010ed": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/545d0da1696010ed.png"
+ },
+ "547857a4d9cc535f": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/547857a4d9cc535f.png"
+ },
+ "54a5b5cdf53ee5e4": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/54a5b5cdf53ee5e4.png"
+ },
+ "54c03ffe81afc397": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "54e097e87f3b801b": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/54e097e87f3b801b.png"
+ },
+ "54f96485d1a314fc": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "550557b98d77ceb6": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/550557b98d77ceb6.png"
+ },
+ "556b5342f95f8eba": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/556b5342f95f8eba.png"
+ },
+ "558ef5e5a43172ab": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/558ef5e5a43172ab.png"
+ },
+ "55c5b09f1468bdcd": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "5647763d41c628d0": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "565bcc0659d7a05d": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/565bcc0659d7a05d.png"
+ },
+ "56727ab021e5f981": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/56727ab021e5f981.png"
+ },
+ "570d81dee47e05bd": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/570d81dee47e05bd.png"
+ },
+ "572640c1de71b26a": {
+  "category": "wood",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/572640c1de71b26a.png"
+ },
+ "573f3664cfc9983c": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/573f3664cfc9983c.png"
+ },
+ "576151dc717c3c3c": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "5765729be23b87de": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "577b9d4ef5e88cfc": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/577b9d4ef5e88cfc.png"
+ },
+ "5894d1c512ed6d54": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/5894d1c512ed6d54.png"
+ },
+ "58cf9edeae910864": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/58cf9edeae910864.png"
+ },
+ "58e1cfc23f7d5179": {
+  "category": "toothbrush",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "597e53b6a5e3019e": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/597e53b6a5e3019e.png"
+ },
+ "5981c80512292dc9": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/5981c80512292dc9.png"
+ },
+ "5992bfb983de17ed": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "59b88a5b29bc4d9b": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/59b88a5b29bc4d9b.png"
+ },
+ "59dc8ce1dc397741": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/59dc8ce1dc397741.png"
+ },
+ "5a0c857ca5877b7c": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/5a0c857ca5877b7c.png"
+ },
+ "5a289452dab65457": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "5a2db07e4e794e6b": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/5a2db07e4e794e6b.png"
+ },
+ "5a3c6287514a631b": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/5a3c6287514a631b.png"
+ },
+ "5a6a3492bea33cd4": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/5a6a3492bea33cd4.png"
+ },
+ "5a92579738de22e5": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/5a92579738de22e5.png"
+ },
+ "5aa6acb6f916d1f9": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/5aa6acb6f916d1f9.png"
+ },
+ "5b2f76c7176a3027": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/5b2f76c7176a3027.png"
+ },
+ "5b3a22edd0bb9a30": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/5b3a22edd0bb9a30.png"
+ },
+ "5b7247a73d2d0f58": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/5b7247a73d2d0f58.png"
+ },
+ "5b88ee5a9d79136b": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/5b88ee5a9d79136b.png"
+ },
+ "5bd227c33d3136bd": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/5bd227c33d3136bd.png"
+ },
+ "5bf0dff10ce5cbd5": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/5bf0dff10ce5cbd5.png"
+ },
+ "5c647f0782864e6a": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/5c647f0782864e6a.png"
+ },
+ "5cf872bcf9916e9f": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "5d77df898fee57d1": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/5d77df898fee57d1.png"
+ },
+ "5db1d42adf0266a3": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "5db56fd188862556": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/5db56fd188862556.png"
+ },
+ "5dd06dddb6aee435": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "5e79071bf4e3d991": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/5e79071bf4e3d991.png"
+ },
+ "5f58ebf7ed90e765": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/5f58ebf7ed90e765.png"
+ },
+ "5f864308f674a2bd": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/5f864308f674a2bd.png"
+ },
+ "5ff7596e9a7fec2b": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "602cceb099d5aa10": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/602cceb099d5aa10.png"
+ },
+ "60574ea87c9d0233": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/60574ea87c9d0233.png"
+ },
+ "60608a8d07c59b04": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "60872f91063786a7": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/60872f91063786a7.png"
+ },
+ "608a17e6067b8b99": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/608a17e6067b8b99.png"
+ },
+ "612810f76fdcf9b6": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/612810f76fdcf9b6.png"
+ },
+ "612b73c6c49b28a3": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "614d3e3902ffabc9": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/614d3e3902ffabc9.png"
+ },
+ "618424048561854d": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/618424048561854d.png"
+ },
+ "618b40eb12d6fc50": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/618b40eb12d6fc50.png"
+ },
+ "619f982b98549441": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "61a12376dbda8150": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/61a12376dbda8150.png"
+ },
+ "620db08ca72896d3": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "623b30610fe92aad": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/623b30610fe92aad.png"
+ },
+ "6274475577cc2ef0": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/6274475577cc2ef0.png"
+ },
+ "63245ac91c1f83c9": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/63245ac91c1f83c9.png"
+ },
+ "637eb45d9f3bfb77": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/637eb45d9f3bfb77.png"
+ },
+ "63cd1e7c2795a707": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/63cd1e7c2795a707.png"
+ },
+ "63d54aa8081dcbbf": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/63d54aa8081dcbbf.png"
+ },
+ "63f127c32781ab7e": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/63f127c32781ab7e.png"
+ },
+ "63f751203a113953": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "640adebb51e2d88c": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "64609f35b4b8c88d": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "648a8cb8babfa35f": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/648a8cb8babfa35f.png"
+ },
+ "64cc54dc98bc0c22": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "65354d967a5f1e7a": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/65354d967a5f1e7a.png"
+ },
+ "65574db13d9e323a": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/65574db13d9e323a.png"
+ },
+ "663dc37246c611df": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/663dc37246c611df.png"
+ },
+ "66917c1742af4c2e": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "669bd0da1921e14f": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/669bd0da1921e14f.png"
+ },
+ "66fc89262ff30a51": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "67a034894d914dca": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/67a034894d914dca.png"
+ },
+ "67fec8d02a4d85bc": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/67fec8d02a4d85bc.png"
+ },
+ "6807074bef09e325": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/6807074bef09e325.png"
+ },
+ "687ee96b4b356dfa": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/687ee96b4b356dfa.png"
+ },
+ "689670b6d26c396a": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/689670b6d26c396a.png"
+ },
+ "68b12fff492949a0": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/68b12fff492949a0.png"
+ },
+ "68d0912ff916a82a": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/68d0912ff916a82a.png"
+ },
+ "68ecb9d9cbb6ac88": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "68eecb14ce7aeca6": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "6981dd3f4e713259": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/6981dd3f4e713259.png"
+ },
+ "6993b9c7ebb2578e": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/6993b9c7ebb2578e.png"
+ },
+ "6a5092f0c3731906": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/6a5092f0c3731906.png"
+ },
+ "6aa1f58975f37eb1": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "6aa71a125ac0f802": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/6aa71a125ac0f802.png"
+ },
+ "6b5c983af88fd350": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "6baba12d2738238d": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/6baba12d2738238d.png"
+ },
+ "6c97f15033f0c945": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/6c97f15033f0c945.png"
+ },
+ "6caf5bff52a16374": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "6d07ab68ea3ccb44": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "6d5f8898ae3d8aff": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/6d5f8898ae3d8aff.png"
+ },
+ "6d7d4ef4eddde146": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/6d7d4ef4eddde146.png"
+ },
+ "6dbe8d621a2a2d24": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/6dbe8d621a2a2d24.png"
+ },
+ "6e59ad4a9cbc0eb8": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/6e59ad4a9cbc0eb8.png"
+ },
+ "6e71596d151d088a": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/6e71596d151d088a.png"
+ },
+ "6eb737822555857c": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "6ecc814914dfc348": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/6ecc814914dfc348.png"
+ },
+ "6efeb9d8ce58a4ef": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "6f57501c4ae23aac": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/6f57501c4ae23aac.png"
+ },
+ "6f651596d895298a": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/6f651596d895298a.png"
+ },
+ "6f7d27c964a64c61": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/6f7d27c964a64c61.png"
+ },
+ "703b6485451591fc": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/703b6485451591fc.png"
+ },
+ "70b72809b9ece688": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/70b72809b9ece688.png"
+ },
+ "70f237247205aa6d": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/70f237247205aa6d.png"
+ },
+ "7108497f69c6e388": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/7108497f69c6e388.png"
+ },
+ "711ff7c5b73b33ae": {
+  "category": "toothbrush",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "7128a7346decb422": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/7128a7346decb422.png"
+ },
+ "712bc945e0395c74": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/712bc945e0395c74.png"
+ },
+ "712c47c029d9d0c3": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/712c47c029d9d0c3.png"
+ },
+ "713eef338fc884dd": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/713eef338fc884dd.png"
+ },
+ "71d9ccfd7e46c9d1": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/71d9ccfd7e46c9d1.png"
+ },
+ "71eadf823708eb4d": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/71eadf823708eb4d.png"
+ },
+ "72397ea89b9e0db3": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "723c61ff929cc2e5": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/723c61ff929cc2e5.png"
+ },
+ "72db28be0c9f6dc5": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/72db28be0c9f6dc5.png"
+ },
+ "72e0dfb0da261ee3": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/72e0dfb0da261ee3.png"
+ },
+ "7324fcdb26d017bc": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/7324fcdb26d017bc.png"
+ },
+ "739d3031c3ce3391": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/739d3031c3ce3391.png"
+ },
+ "740e0d09360618c4": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/740e0d09360618c4.png"
+ },
+ "746d815ce8bf7092": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/746d815ce8bf7092.png"
+ },
+ "74bf23df92b90626": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/74bf23df92b90626.png"
+ },
+ "75d4e637105b5712": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "75e339cf7b011088": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "75f822cbb889c688": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "75f8ff1749e37ce7": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "76481a3b199e2a02": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "76797f50e4cd4bfa": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/76797f50e4cd4bfa.png"
+ },
+ "770946f93f0ccd8a": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "789bf3426655aed4": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/789bf3426655aed4.png"
+ },
+ "797b1a12f6a2540e": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/797b1a12f6a2540e.png"
+ },
+ "7981f05e6fc92e48": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/7981f05e6fc92e48.png"
+ },
+ "798dc798ed1d9890": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "79cae4f8ccef1617": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/79cae4f8ccef1617.png"
+ },
+ "79d966e719a6a88b": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "79e02d0d46ffcc67": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/79e02d0d46ffcc67.png"
+ },
+ "79ffa0c51dc943e7": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/79ffa0c51dc943e7.png"
+ },
+ "7a06cea1cb2be155": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/7a06cea1cb2be155.png"
+ },
+ "7a21df26efc01ae8": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/7a21df26efc01ae8.png"
+ },
+ "7a3fb1e33584e7a5": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "7b7c9949abcbef13": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/7b7c9949abcbef13.png"
+ },
+ "7bc981d723661e67": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "7d5bd841ff7cdabe": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/7d5bd841ff7cdabe.png"
+ },
+ "7dec2433c10be319": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/7dec2433c10be319.png"
+ },
+ "7dec39f9d862837d": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "7e1590d94352b6a5": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/7e1590d94352b6a5.png"
+ },
+ "7ea4b2c03130a708": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/7ea4b2c03130a708.png"
+ },
+ "7ec005b02420bea7": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/7ec005b02420bea7.png"
+ },
+ "7ec2eb86cd338995": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/7ec2eb86cd338995.png"
+ },
+ "7f19c08f1ad86752": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/7f19c08f1ad86752.png"
+ },
+ "7f376d73402dec7c": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/7f376d73402dec7c.png"
+ },
+ "7f6f9f6158a99c1b": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/7f6f9f6158a99c1b.png"
+ },
+ "7ff0c94dd33cde6f": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/7ff0c94dd33cde6f.png"
+ },
+ "8053b24c2fef17e0": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "805be6dc5dc41dfc": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "80f0d646f934adfc": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/80f0d646f934adfc.png"
+ },
+ "80f1a72c37815bae": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/80f1a72c37815bae.png"
+ },
+ "814c0663d1d163c7": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/814c0663d1d163c7.png"
+ },
+ "821dcc89b0cee5c7": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/821dcc89b0cee5c7.png"
+ },
+ "82263975ce6bf195": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/82263975ce6bf195.png"
+ },
+ "827e69244c8e2138": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "82f16c89b9d5dfab": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/82f16c89b9d5dfab.png"
+ },
+ "82f25ed71f386d21": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/82f25ed71f386d21.png"
+ },
+ "832329f1ad04da48": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/832329f1ad04da48.png"
+ },
+ "83dc2ae473415af0": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/83dc2ae473415af0.png"
+ },
+ "84301659e7f9358c": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/84301659e7f9358c.png"
+ },
+ "84e1ef2ccccc6a55": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "856875e0cb812bbc": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/856875e0cb812bbc.png"
+ },
+ "857b68b699064f8b": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "85840f30a41dd16c": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "8594fdb86e2720d7": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/8594fdb86e2720d7.png"
+ },
+ "85bab51880df051d": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/85bab51880df051d.png"
+ },
+ "862872685fb8e8ac": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/862872685fb8e8ac.png"
+ },
+ "86366d544a0182b0": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "8650a8a8c307ee3d": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/8650a8a8c307ee3d.png"
+ },
+ "865fe5dd2f4ea60b": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/865fe5dd2f4ea60b.png"
+ },
+ "86611fbba0e65e9d": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "866cc605aec6bf22": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "86ee9fac2a1ea560": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/86ee9fac2a1ea560.png"
+ },
+ "86f42ee33e72ef6e": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "86f4d079d2f8d07c": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/86f4d079d2f8d07c.png"
+ },
+ "88f6285eea87cbdb": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/88f6285eea87cbdb.png"
+ },
+ "897ac7865be81850": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/897ac7865be81850.png"
+ },
+ "899b2d5fe28ffa37": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "8a7960b3c4b70a92": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/8a7960b3c4b70a92.png"
+ },
+ "8a85863ccc0fc9db": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/8a85863ccc0fc9db.png"
+ },
+ "8ab7f52e45a47835": {
+  "category": "wood",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/8ab7f52e45a47835.png"
+ },
+ "8ac039f41e22c1af": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/8ac039f41e22c1af.png"
+ },
+ "8ad55b7a3eaef503": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "8b5b47f25ebec3e8": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/8b5b47f25ebec3e8.png"
+ },
+ "8bb12074385c862e": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/8bb12074385c862e.png"
+ },
+ "8bca508db4180ef6": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/8bca508db4180ef6.png"
+ },
+ "8c5a712dd2a88b30": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "8c797fc28b4ddb2b": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "8ccae13616893445": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/8ccae13616893445.png"
+ },
+ "8cf9cee429ded719": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/8cf9cee429ded719.png"
+ },
+ "8d670b35a991f224": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/8d670b35a991f224.png"
+ },
+ "8d69258fb2396ec2": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/8d69258fb2396ec2.png"
+ },
+ "8e72426f391e3fa6": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/8e72426f391e3fa6.png"
+ },
+ "8e7cb183023cb3ec": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/8e7cb183023cb3ec.png"
+ },
+ "8e8d0325def289aa": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "8ea4b699d7ebf6be": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/8ea4b699d7ebf6be.png"
+ },
+ "8faba18645627bae": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/8faba18645627bae.png"
+ },
+ "8fd65fc5519cf685": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/8fd65fc5519cf685.png"
+ },
+ "8ff0b4ce70b7cb6c": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/8ff0b4ce70b7cb6c.png"
+ },
+ "901bf3b3ddef6e7d": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/901bf3b3ddef6e7d.png"
+ },
+ "903bbd2beafde5db": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/903bbd2beafde5db.png"
+ },
+ "903ea02bb1f91d3a": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/903ea02bb1f91d3a.png"
+ },
+ "905c233eef1caca9": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "90914a24c09aeb05": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/90914a24c09aeb05.png"
+ },
+ "90d548ee9009f9c1": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/90d548ee9009f9c1.png"
+ },
+ "9169cc1916bb5e6b": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/9169cc1916bb5e6b.png"
+ },
+ "9189d2f770f182d3": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/9189d2f770f182d3.png"
+ },
+ "91d89f66c4db3ec0": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/91d89f66c4db3ec0.png"
+ },
+ "92071494bed89247": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "921e83bf81abc8df": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "924fe4d7bc40c037": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/924fe4d7bc40c037.png"
+ },
+ "92ed84cc0fef45fb": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/92ed84cc0fef45fb.png"
+ },
+ "930e4c63949cdd34": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "938435e2a921f293": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/938435e2a921f293.png"
+ },
+ "9387d05db7611210": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/9387d05db7611210.png"
+ },
+ "93cd19b069f6451d": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/93cd19b069f6451d.png"
+ },
+ "9407b81c0af87767": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/9407b81c0af87767.png"
+ },
+ "94232e6c93f4d8a7": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "944292b41adbdcbc": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/944292b41adbdcbc.png"
+ },
+ "9442be2174ff5cb0": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/9442be2174ff5cb0.png"
+ },
+ "945040657559dece": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "945cf8614874e85e": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/945cf8614874e85e.png"
+ },
+ "94cdc70e8cba36f0": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/94cdc70e8cba36f0.png"
+ },
+ "9516234f19a050b6": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/9516234f19a050b6.png"
+ },
+ "956d84f7ebcfc246": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/956d84f7ebcfc246.png"
+ },
+ "95a8e1528672c64d": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/95a8e1528672c64d.png"
+ },
+ "95aeb051d43affc5": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "9697be55d1f7d26a": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/9697be55d1f7d26a.png"
+ },
+ "96a8cabcd54e30ee": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "96eaaa608a226654": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/96eaaa608a226654.png"
+ },
+ "970f586e3c0a4df2": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/970f586e3c0a4df2.png"
+ },
+ "983a27fcea10ce8e": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "984f4bf615688612": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/984f4bf615688612.png"
+ },
+ "98da6d2a11012939": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/98da6d2a11012939.png"
+ },
+ "99165e114bd59f97": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/99165e114bd59f97.png"
+ },
+ "99524e3b79276c09": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/99524e3b79276c09.png"
+ },
+ "9963d783660956f5": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/9963d783660956f5.png"
+ },
+ "99746672d6d91764": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "998659e71235581a": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/998659e71235581a.png"
+ },
+ "9a338e0bba821ca8": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/9a338e0bba821ca8.png"
+ },
+ "9ab2faa52919adf2": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/9ab2faa52919adf2.png"
+ },
+ "9acac26b1fb38600": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/9acac26b1fb38600.png"
+ },
+ "9adbbc7479d387b4": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/9adbbc7479d387b4.png"
+ },
+ "9b13a7315e16beda": {
+  "category": "toothbrush",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "9b205199a31a660e": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/9b205199a31a660e.png"
+ },
+ "9b3c19353add684f": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/9b3c19353add684f.png"
+ },
+ "9b80184db8f6978a": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "9b8f785665ba96ed": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "9c3d5c53d540efc1": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/9c3d5c53d540efc1.png"
+ },
+ "9c5b15181f9c119a": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/9c5b15181f9c119a.png"
+ },
+ "9cadbaba03f1de6e": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/9cadbaba03f1de6e.png"
+ },
+ "9d18b72d0a301c93": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/9d18b72d0a301c93.png"
+ },
+ "9d4de46cbae670f1": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/9d4de46cbae670f1.png"
+ },
+ "9d5161f3e42527e1": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "9d9b3f4d6c692d68": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/9d9b3f4d6c692d68.png"
+ },
+ "9df68a470e5a216e": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/9df68a470e5a216e.png"
+ },
+ "9e07fa1b9c132d46": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/9e07fa1b9c132d46.png"
+ },
+ "9e106de34c09cf7f": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/9e106de34c09cf7f.png"
+ },
+ "9e7bfe658efe9b6d": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "9e87d1c8652c57d8": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "9ebfb599870e8070": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/9ebfb599870e8070.png"
+ },
+ "9f0f649d71204254": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/9f0f649d71204254.png"
+ },
+ "9f1de3ad0ae22f3d": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/9f1de3ad0ae22f3d.png"
+ },
+ "9feb028b8ae880b3": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/9feb028b8ae880b3.png"
+ },
+ "a09b4e5bd6180c61": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/a09b4e5bd6180c61.png"
+ },
+ "a0d132d49b666849": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/a0d132d49b666849.png"
+ },
+ "a1041d11e254d45c": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/a1041d11e254d45c.png"
+ },
+ "a10707d7c0af5dd0": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/a10707d7c0af5dd0.png"
+ },
+ "a14d34540fbcaa4f": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a166934ad92b1af3": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a18c16534a5afdd1": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/a18c16534a5afdd1.png"
+ },
+ "a1dd88767f9497ab": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/a1dd88767f9497ab.png"
+ },
+ "a1ead780817351c8": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a2122368c9584a70": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a233644e417b9589": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/a233644e417b9589.png"
+ },
+ "a29e7a8217bace9d": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/a29e7a8217bace9d.png"
+ },
+ "a33fe914dd95a566": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/a33fe914dd95a566.png"
+ },
+ "a34f5525d0d20bae": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/a34f5525d0d20bae.png"
+ },
+ "a4796df884a02267": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a47e3767dfb84f1c": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a4b4bc791f7a92db": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/a4b4bc791f7a92db.png"
+ },
+ "a4c7fddadd8d1330": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a5907ce6e2fc70e0": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/a5907ce6e2fc70e0.png"
+ },
+ "a64b0ffe77cdaafb": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/a64b0ffe77cdaafb.png"
+ },
+ "a6ac030ba4c83b5d": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/a6ac030ba4c83b5d.png"
+ },
+ "a6ae52cbbb54f79d": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/a6ae52cbbb54f79d.png"
+ },
+ "a6e0b07c9402eb7c": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/a6e0b07c9402eb7c.png"
+ },
+ "a6f5a7c2c97b3c88": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/a6f5a7c2c97b3c88.png"
+ },
+ "a71581c613032a4d": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a7425bacf1e2291a": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/a7425bacf1e2291a.png"
+ },
+ "a76a11277bbe4a55": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a7849aaf2d3003a3": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/a7849aaf2d3003a3.png"
+ },
+ "a7871a5a0de1974c": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/a7871a5a0de1974c.png"
+ },
+ "a7895c86f01f4afa": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/a7895c86f01f4afa.png"
+ },
+ "a7a8ca3ca9132813": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/a7a8ca3ca9132813.png"
+ },
+ "a7cf576939c22e42": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/a7cf576939c22e42.png"
+ },
+ "a80a5fc549fe2031": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/a80a5fc549fe2031.png"
+ },
+ "a829e220893cabc4": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/a829e220893cabc4.png"
+ },
+ "a82b7953a42d6652": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/a82b7953a42d6652.png"
+ },
+ "a858e01a51aa3163": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "a8883a442a7ed353": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/a8883a442a7ed353.png"
+ },
+ "a8ecbb5f044a7c84": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/a8ecbb5f044a7c84.png"
+ },
+ "a95858537e4e4d61": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/a95858537e4e4d61.png"
+ },
+ "a9a8e682c8574410": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/a9a8e682c8574410.png"
+ },
+ "a9e4b12f2370b98f": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/a9e4b12f2370b98f.png"
+ },
+ "aaac4303b5ecf4e9": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "aac85a5f71ee56a4": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/aac85a5f71ee56a4.png"
+ },
+ "aaf28f6b65ca4e89": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ab37f157ea672483": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/ab37f157ea672483.png"
+ },
+ "ab390cac11b23426": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "abcbe6ca7e2dcbd5": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/abcbe6ca7e2dcbd5.png"
+ },
+ "ac3faf35b3498ffe": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/ac3faf35b3498ffe.png"
+ },
+ "ac516a2650e86145": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ac7ca80cf23ccce2": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/ac7ca80cf23ccce2.png"
+ },
+ "ad1023ee4e2e2240": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/ad1023ee4e2e2240.png"
+ },
+ "ad5e3490a4383604": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ad7738aa343db9d0": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/ad7738aa343db9d0.png"
+ },
+ "ad894956b58c8e31": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ae36643573b661d8": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/ae36643573b661d8.png"
+ },
+ "ae5f179021839a65": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/ae5f179021839a65.png"
+ },
+ "ae7c350ae8e25567": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/ae7c350ae8e25567.png"
+ },
+ "aeeb8141c7dcbdac": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/aeeb8141c7dcbdac.png"
+ },
+ "af127ea37860eb41": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "af26b0cf4ce8cedf": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/af26b0cf4ce8cedf.png"
+ },
+ "af4cd86a579406d1": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/af4cd86a579406d1.png"
+ },
+ "af90e2923a87291b": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/af90e2923a87291b.png"
+ },
+ "b068a0db244884e4": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/b068a0db244884e4.png"
+ },
+ "b06fe75831672b4e": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b093faf3767345a4": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b133e68f194f0858": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/b133e68f194f0858.png"
+ },
+ "b145d2c83ef34456": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/b145d2c83ef34456.png"
+ },
+ "b14b1c5eb90b802b": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/b14b1c5eb90b802b.png"
+ },
+ "b21482e23d08549a": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b21b72e4cd21d587": {
+  "category": "toothbrush",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b24311ccbbb97c9a": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b31ddd1a297e85ad": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b3209843d937411e": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/b3209843d937411e.png"
+ },
+ "b32208859b9262fa": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/b32208859b9262fa.png"
+ },
+ "b338d67d534404b4": {
+  "category": "wood",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/b338d67d534404b4.png"
+ },
+ "b343892f2c2c7901": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b348c65f7a12d1b5": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/b348c65f7a12d1b5.png"
+ },
+ "b387e485ef56bf12": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/b387e485ef56bf12.png"
+ },
+ "b3c9f2a64c0f652c": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b431e28c591ce6c1": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/b431e28c591ce6c1.png"
+ },
+ "b438be1bfef36f83": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/b438be1bfef36f83.png"
+ },
+ "b43f505ce5d9eeb4": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b4797ce35dd40762": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/b4797ce35dd40762.png"
+ },
+ "b49cc898143c46a8": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/b49cc898143c46a8.png"
+ },
+ "b4ae479ee1f4632b": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/b4ae479ee1f4632b.png"
+ },
+ "b5e6fd5f3f9ac531": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/b5e6fd5f3f9ac531.png"
+ },
+ "b621434e83b0d700": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/b621434e83b0d700.png"
+ },
+ "b654b948eecb58a2": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b7299fd3b5f3791e": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b737becc34d98550": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b74b05a5be695132": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/b74b05a5be695132.png"
+ },
+ "b7f55ee492ae582e": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b7f616807dea69d9": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/b7f616807dea69d9.png"
+ },
+ "b826808b3c2c0a24": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/b826808b3c2c0a24.png"
+ },
+ "b8542392ea528dc0": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "b88ea2c948b868ef": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/b88ea2c948b868ef.png"
+ },
+ "b8a8d2cce881015c": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/b8a8d2cce881015c.png"
+ },
+ "b8a993944c26832f": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/b8a993944c26832f.png"
+ },
+ "b97c16b0b194ea3f": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/b97c16b0b194ea3f.png"
+ },
+ "b9ea85e491b90c03": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/b9ea85e491b90c03.png"
+ },
+ "b9f5706a22b7939c": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ba9875c998729f87": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "baaca0ce264720c3": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/baaca0ce264720c3.png"
+ },
+ "bb0c1fd0482c8b9a": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "bb51dd955baf0700": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/bb51dd955baf0700.png"
+ },
+ "bb5215699a2d62bb": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "bc0930333583307b": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/bc0930333583307b.png"
+ },
+ "bc246386b18cb253": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/bc246386b18cb253.png"
+ },
+ "bc4bbfd87b9d9a59": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/bc4bbfd87b9d9a59.png"
+ },
+ "bc60260af053f2f8": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/bc60260af053f2f8.png"
+ },
+ "bc848be2edd3a5e7": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/bc848be2edd3a5e7.png"
+ },
+ "bd1bff0e6bef321e": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/bd1bff0e6bef321e.png"
+ },
+ "bd80153a630db3ed": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/bd80153a630db3ed.png"
+ },
+ "bdd094f331e1074d": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "be636830ff2631ac": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/be636830ff2631ac.png"
+ },
+ "be6e4cbb2d516862": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/be6e4cbb2d516862.png"
+ },
+ "be84796041d08072": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "be9567b15a3a093e": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/be9567b15a3a093e.png"
+ },
+ "bef81a3ff6b150eb": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/bef81a3ff6b150eb.png"
+ },
+ "bf228dcb4472af93": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/bf228dcb4472af93.png"
+ },
+ "c01d7d8e742f7f9f": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/c01d7d8e742f7f9f.png"
+ },
+ "c03c31f35de909f4": {
+  "category": "wood",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/c03c31f35de909f4.png"
+ },
+ "c0bc61600c97dede": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/c0bc61600c97dede.png"
+ },
+ "c138a8979dbb2afe": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/c138a8979dbb2afe.png"
+ },
+ "c187739b0b2eceb7": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/c187739b0b2eceb7.png"
+ },
+ "c1a9cb94bbadbc38": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/c1a9cb94bbadbc38.png"
+ },
+ "c25d433d9347a617": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/c25d433d9347a617.png"
+ },
+ "c2924938ecae459f": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/c2924938ecae459f.png"
+ },
+ "c2a7fda9ab47b71e": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/c2a7fda9ab47b71e.png"
+ },
+ "c2fc8a1e126f0307": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/c2fc8a1e126f0307.png"
+ },
+ "c32c46f9c69ab0af": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/c32c46f9c69ab0af.png"
+ },
+ "c32d4c002026eb7d": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "c375c88bedafc858": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "c39b031943fc2709": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "c3d0fdaade0c5637": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/c3d0fdaade0c5637.png"
+ },
+ "c3efc959fa9ee69e": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/c3efc959fa9ee69e.png"
+ },
+ "c42c297f8aab7ca5": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/c42c297f8aab7ca5.png"
+ },
+ "c43884f30cf2c9a0": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/c43884f30cf2c9a0.png"
+ },
+ "c49146f7142420c9": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/c49146f7142420c9.png"
+ },
+ "c4e025310eb9ee2d": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/c4e025310eb9ee2d.png"
+ },
+ "c4f6fa26dbfe6acd": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/c4f6fa26dbfe6acd.png"
+ },
+ "c50ad4a57c3920fc": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/c50ad4a57c3920fc.png"
+ },
+ "c510dc218c2a0ec0": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/c510dc218c2a0ec0.png"
+ },
+ "c56d3fc10e2e26ba": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/c56d3fc10e2e26ba.png"
+ },
+ "c570c487f7c69c3c": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/c570c487f7c69c3c.png"
+ },
+ "c5de29e7ab272d7b": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/c5de29e7ab272d7b.png"
+ },
+ "c635b47f300d0e29": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/c635b47f300d0e29.png"
+ },
+ "c67c946d6a9def8c": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "c69128dde252e909": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/c69128dde252e909.png"
+ },
+ "c6aa6aedd126c82b": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "c6d03319a7706e0c": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/c6d03319a7706e0c.png"
+ },
+ "c74fb6a0cfc32692": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/c74fb6a0cfc32692.png"
+ },
+ "c7989f4ef7447132": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/c7989f4ef7447132.png"
+ },
+ "c7ed7b1bd4564c4f": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/c7ed7b1bd4564c4f.png"
+ },
+ "c82e64af304fc0a4": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/c82e64af304fc0a4.png"
+ },
+ "c838f7782fe11b6a": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/c838f7782fe11b6a.png"
+ },
+ "c858babe863ce505": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/c858babe863ce505.png"
+ },
+ "c88c4d0a3e176860": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/c88c4d0a3e176860.png"
+ },
+ "c915621335f2a306": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "c925291385ea6400": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "c93099a3c07cf519": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/c93099a3c07cf519.png"
+ },
+ "c97b387cdafd8df6": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/c97b387cdafd8df6.png"
+ },
+ "c99519607bd5ff30": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/c99519607bd5ff30.png"
+ },
+ "c9f4e885d36c3d5e": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ca32681c8b5b3b9e": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/ca32681c8b5b3b9e.png"
+ },
+ "ca499566c537f8a4": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/ca499566c537f8a4.png"
+ },
+ "ca83e8c487a9cf6c": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/ca83e8c487a9cf6c.png"
+ },
+ "cac8b9cc86de2513": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/cac8b9cc86de2513.png"
+ },
+ "cb3ab76da7b5ba5c": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/cb3ab76da7b5ba5c.png"
+ },
+ "cb489a83e577bbff": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/cb489a83e577bbff.png"
+ },
+ "cb4dfa6e11f536aa": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/cb4dfa6e11f536aa.png"
+ },
+ "cb8b1201fa027fad": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "cb9bffe1fa32c62c": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/cb9bffe1fa32c62c.png"
+ },
+ "cbab23ebcaf22c24": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/cbab23ebcaf22c24.png"
+ },
+ "cbd26dc2d5d6f787": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/cbd26dc2d5d6f787.png"
+ },
+ "ccace7435c9ef0a7": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ccb776dc86ab84be": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "cce76ead500f1274": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "cd45bdd37ac9989f": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/cd45bdd37ac9989f.png"
+ },
+ "cd586ad617559453": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "cd5d45c2c2a12aa9": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/cd5d45c2c2a12aa9.png"
+ },
+ "cd762b359ee068d9": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "cd9c19cd2ff8831b": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/cd9c19cd2ff8831b.png"
+ },
+ "cdb49dee73c2b02e": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/cdb49dee73c2b02e.png"
+ },
+ "ce1a28683d27c18c": {
+  "category": "tile",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ce1ba038bfe71323": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/ce1ba038bfe71323.png"
+ },
+ "ce1d557eadfc4405": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/ce1d557eadfc4405.png"
+ },
+ "ced7c9391abb29b2": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/ced7c9391abb29b2.png"
+ },
+ "cfc27310d9d5a83f": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/cfc27310d9d5a83f.png"
+ },
+ "cfc42f69f8592f8b": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/cfc42f69f8592f8b.png"
+ },
+ "cfd276011431087b": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/cfd276011431087b.png"
+ },
+ "cfdefd92b1376ed1": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/cfdefd92b1376ed1.png"
+ },
+ "d053e2f0cfb61ff9": {
+  "category": "pill",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/d053e2f0cfb61ff9.png"
+ },
+ "d06d4cea2d51a43d": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/d06d4cea2d51a43d.png"
+ },
+ "d0708a0e35c2100d": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "d0e07398d6e32a96": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/d0e07398d6e32a96.png"
+ },
+ "d10be1f6ec065f83": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/d10be1f6ec065f83.png"
+ },
+ "d1819a2167952638": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/d1819a2167952638.png"
+ },
+ "d1e753ed1662dd82": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/d1e753ed1662dd82.png"
+ },
+ "d1e90f6431968423": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/d1e90f6431968423.png"
+ },
+ "d205a5c9ee9e4f17": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "d280670b38eb475a": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/d280670b38eb475a.png"
+ },
+ "d2bd93532d09846f": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/d2bd93532d09846f.png"
+ },
+ "d2cd64be26ae6995": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/d2cd64be26ae6995.png"
+ },
+ "d2d80825dd99d8f0": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "d3f975073a5fde11": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/d3f975073a5fde11.png"
+ },
+ "d4924fa625a2c815": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/d4924fa625a2c815.png"
+ },
+ "d4d7b761a2509da3": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/d4d7b761a2509da3.png"
+ },
+ "d51aa804cdc7354b": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/d51aa804cdc7354b.png"
+ },
+ "d521ac790c921c26": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "d531152578b689d1": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/d531152578b689d1.png"
+ },
+ "d559e360bdf07cf6": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/d559e360bdf07cf6.png"
+ },
+ "d62afd02f682db2b": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/d62afd02f682db2b.png"
+ },
+ "d67414264f7e511c": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/d67414264f7e511c.png"
+ },
+ "d723b9c45531c845": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/d723b9c45531c845.png"
+ },
+ "d73de51330b0ae51": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/d73de51330b0ae51.png"
+ },
+ "d79b4314b763e01c": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "d820df485966cff0": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/d820df485966cff0.png"
+ },
+ "d83afc9847c680e6": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/d83afc9847c680e6.png"
+ },
+ "d841a8b6cd87ffdd": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/d841a8b6cd87ffdd.png"
+ },
+ "d857c8ec69e16b6c": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/d857c8ec69e16b6c.png"
+ },
+ "d922e31b661578f8": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/d922e31b661578f8.png"
+ },
+ "d9f1d1f61926a9b8": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/d9f1d1f61926a9b8.png"
+ },
+ "d9fb6b561b81fbd9": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "da0c40cb899ec97e": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "da4bd600f1028607": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/da4bd600f1028607.png"
+ },
+ "da9a8bd5d6f4d966": {
+  "category": "leather",
+  "defect_type": "fold",
+  "label": 1,
+  "mask": "masks/da9a8bd5d6f4d966.png"
+ },
+ "daba807599cf3619": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/daba807599cf3619.png"
+ },
+ "dc4594b790f26aa3": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/dc4594b790f26aa3.png"
+ },
+ "dc80cac98261eb13": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/dc80cac98261eb13.png"
+ },
+ "dcbcd38d1f65300c": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "dcebe4d302db4b26": {
+  "category": "tile",
+  "defect_type": "crack",
+  "label": 1,
+  "mask": "masks/dcebe4d302db4b26.png"
+ },
+ "ddf71dee2f4a0ebb": {
+  "category": "hazelnut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ddf9a5c38d924f68": {
+  "category": "cable",
+  "defect_type": "missing_wire",
+  "label": 1,
+  "mask": "masks/ddf9a5c38d924f68.png"
+ },
+ "df57e94d25ef5f02": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/df57e94d25ef5f02.png"
+ },
+ "df59bd27f83130bd": {
+  "category": "screw",
+  "defect_type": "thread_side",
+  "label": 1,
+  "mask": "masks/df59bd27f83130bd.png"
+ },
+ "df9cf207c7b1e141": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "dfed3bb68d0a5f61": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/dfed3bb68d0a5f61.png"
+ },
+ "e02c87400b8c0566": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/e02c87400b8c0566.png"
+ },
+ "e02f0a40a039d7b2": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/e02f0a40a039d7b2.png"
+ },
+ "e039ec6e3d173af7": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/e039ec6e3d173af7.png"
+ },
+ "e0c6e3c56c9704a3": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/e0c6e3c56c9704a3.png"
+ },
+ "e12caf9853ed8c59": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/e12caf9853ed8c59.png"
+ },
+ "e131c1a2c4244b0b": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/e131c1a2c4244b0b.png"
+ },
+ "e1637827bf7a6ec0": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/e1637827bf7a6ec0.png"
+ },
+ "e17d32318c81d378": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/e17d32318c81d378.png"
+ },
+ "e193e77e2e2c120d": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "e1b9ea076ed42997": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/e1b9ea076ed42997.png"
+ },
+ "e1d897f13ae7c2a2": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/e1d897f13ae7c2a2.png"
+ },
+ "e1e3b26a9cd9c7c5": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "e233238da538abf9": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/e233238da538abf9.png"
+ },
+ "e2c2bd54a2babcbe": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "e31d13ab7f9b2b1f": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "e32c92da6a4689df": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/e32c92da6a4689df.png"
+ },
+ "e39b8b40ca516ceb": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/e39b8b40ca516ceb.png"
+ },
+ "e401deaf92e941bf": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/e401deaf92e941bf.png"
+ },
+ "e43e63a51d649a3f": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/e43e63a51d649a3f.png"
+ },
+ "e44be84bb53bc88c": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/e44be84bb53bc88c.png"
+ },
+ "e4669daa3f1502f0": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/e4669daa3f1502f0.png"
+ },
+ "e497c107d3049c6a": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/e497c107d3049c6a.png"
+ },
+ "e51fb3537a5c5342": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/e51fb3537a5c5342.png"
+ },
+ "e5d3d90a3b1f4db6": {
+  "category": "cable",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "e605efdbf20478f0": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/e605efdbf20478f0.png"
+ },
+ "e688f79a31cb4ca6": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/e688f79a31cb4ca6.png"
+ },
+ "e6c42919c3130503": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/e6c42919c3130503.png"
+ },
+ "e6d931df7005c0e9": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/e6d931df7005c0e9.png"
+ },
+ "e71b303db7bd4581": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/e71b303db7bd4581.png"
+ },
+ "e765fecb67173c22": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/e765fecb67173c22.png"
+ },
+ "e77edd3ba5bb7a22": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/e77edd3ba5bb7a22.png"
+ },
+ "e7a0eea2460d01a6": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/e7a0eea2460d01a6.png"
+ },
+ "e7a489e1b17da904": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/e7a489e1b17da904.png"
+ },
+ "e80dfed8b06995bc": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "e8135830c380e60c": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/e8135830c380e60c.png"
+ },
+ "e8379a0728738931": {
+  "category": "transistor",
+  "defect_type": "damaged_case",
+  "label": 1,
+  "mask": "masks/e8379a0728738931.png"
+ },
+ "e853e2f5463f5120": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/e853e2f5463f5120.png"
+ },
+ "e8776f468ba0eaec": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/e8776f468ba0eaec.png"
+ },
+ "e87886887905a5ff": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/e87886887905a5ff.png"
+ },
+ "e8a5aa925741f7e5": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/e8a5aa925741f7e5.png"
+ },
+ "e8b533465dc6d59e": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/e8b533465dc6d59e.png"
+ },
+ "e8f0bba0c71d3c21": {
+  "category": "leather",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "e927dcf53466f060": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/e927dcf53466f060.png"
+ },
+ "e991bcb7712ba3c1": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/e991bcb7712ba3c1.png"
+ },
+ "e9af0012b97ea5ee": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/e9af0012b97ea5ee.png"
+ },
+ "e9bdcdd0ef90d82b": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/e9bdcdd0ef90d82b.png"
+ },
+ "ea36427dbc47400a": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/ea36427dbc47400a.png"
+ },
+ "ea869a6cc89c273d": {
+  "category": "wood",
+  "defect_type": "liquid",
+  "label": 1,
+  "mask": "masks/ea869a6cc89c273d.png"
+ },
+ "eaa63ec7f4e0d5e8": {
+  "category": "wood",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/eaa63ec7f4e0d5e8.png"
+ },
+ "eac4e4f45e9b7f68": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "eaf6c4fc17d6b68e": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "eb024779107804bd": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/eb024779107804bd.png"
+ },
+ "eb261374eaeefb4e": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/eb261374eaeefb4e.png"
+ },
+ "eb46f5ae247097f6": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/eb46f5ae247097f6.png"
+ },
+ "eb6b625a6b86299d": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/eb6b625a6b86299d.png"
+ },
+ "ebabca13adbd7eaa": {
+  "category": "transistor",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ebf456c0702b1593": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/ebf456c0702b1593.png"
+ },
+ "ec14971c23cc8d9a": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/ec14971c23cc8d9a.png"
+ },
+ "ec6f5c4b42c2759a": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/ec6f5c4b42c2759a.png"
+ },
+ "ec7c1600f9a72c01": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/ec7c1600f9a72c01.png"
+ },
+ "eca2279339f57f10": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/eca2279339f57f10.png"
+ },
+ "ecbbaba5dc20f928": {
+  "category": "zipper",
+  "defect_type": "combined",
+  "label": 1,
+  "mask": "masks/ecbbaba5dc20f928.png"
+ },
+ "ece2643da68441c3": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/ece2643da68441c3.png"
+ },
+ "ed0ff8584b359d2d": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ed5f9f0a03a8d8c7": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/ed5f9f0a03a8d8c7.png"
+ },
+ "ed60f426f6404c6b": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/ed60f426f6404c6b.png"
+ },
+ "ed994892cd4443e8": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/ed994892cd4443e8.png"
+ },
+ "edcae561152477f8": {
+  "category": "zipper",
+  "defect_type": "split_teeth",
+  "label": 1,
+  "mask": "masks/edcae561152477f8.png"
+ },
+ "eddbec1d0f0a97ac": {
+  "category": "grid",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/eddbec1d0f0a97ac.png"
+ },
+ "ede07cbe25fff9c0": {
+  "category": "cable",
+  "defect_type": "poke_insulation",
+  "label": 1,
+  "mask": "masks/ede07cbe25fff9c0.png"
+ },
+ "ede2360ddfaba9c1": {
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "label": 1,
+  "mask": "masks/ede2360ddfaba9c1.png"
+ },
+ "eecbdb724fad9b1d": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ef423951e8f0bed6": {
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "label": 1,
+  "mask": "masks/ef423951e8f0bed6.png"
+ },
+ "f0540d05f1fe6601": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/f0540d05f1fe6601.png"
+ },
+ "f0ed2675bd817654": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f1a44cb231cdc1c2": {
+  "category": "cable",
+  "defect_type": "cable_swap",
+  "label": 1,
+  "mask": "masks/f1a44cb231cdc1c2.png"
+ },
+ "f1b83b016bd73e94": {
+  "category": "bottle",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f2735e60b0d37cb4": {
+  "category": "tile",
+  "defect_type": "glue_strip",
+  "label": 1,
+  "mask": "masks/f2735e60b0d37cb4.png"
+ },
+ "f27d203976c49c2d": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/f27d203976c49c2d.png"
+ },
+ "f287622343bc86f5": {
+  "category": "hazelnut",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/f287622343bc86f5.png"
+ },
+ "f28ec21a1c190f61": {
+  "category": "zipper",
+  "defect_type": "fabric_border",
+  "label": 1,
+  "mask": "masks/f28ec21a1c190f61.png"
+ },
+ "f2f554c14de40f84": {
+  "category": "carpet",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f3082e54981b97a4": {
+  "category": "grid",
+  "defect_type": "broken",
+  "label": 1,
+  "mask": "masks/f3082e54981b97a4.png"
+ },
+ "f34d30f06f6969c8": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f37ce518b751bcb2": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/f37ce518b751bcb2.png"
+ },
+ "f38f91331210d596": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/f38f91331210d596.png"
+ },
+ "f3b68a0d05470793": {
+  "category": "pill",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/f3b68a0d05470793.png"
+ },
+ "f3f15f4fa047fe16": {
+  "category": "screw",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f425cb5ff14fe486": {
+  "category": "wood",
+  "defect_type": "hole",
+  "label": 1,
+  "mask": "masks/f425cb5ff14fe486.png"
+ },
+ "f480d2b9bdba7a3e": {
+  "category": "tile",
+  "defect_type": "gray_stroke",
+  "label": 1,
+  "mask": "masks/f480d2b9bdba7a3e.png"
+ },
+ "f4ab373b9ffe8a94": {
+  "category": "transistor",
+  "defect_type": "cut_lead",
+  "label": 1,
+  "mask": "masks/f4ab373b9ffe8a94.png"
+ },
+ "f4d1ddcfc0389391": {
+  "category": "capsule",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f4ec5f47bb437b02": {
+  "category": "leather",
+  "defect_type": "glue",
+  "label": 1,
+  "mask": "masks/f4ec5f47bb437b02.png"
+ },
+ "f5008900ec91e4a0": {
+  "category": "leather",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/f5008900ec91e4a0.png"
+ },
+ "f52661b73961577d": {
+  "category": "zipper",
+  "defect_type": "fabric_interior",
+  "label": 1,
+  "mask": "masks/f52661b73961577d.png"
+ },
+ "f59006c8b32896c8": {
+  "category": "pill",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f59dbe04cc8dedb2": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f6edb7c130a03da3": {
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "label": 1,
+  "mask": "masks/f6edb7c130a03da3.png"
+ },
+ "f6fb6a47f740e328": {
+  "category": "wood",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f766d53f31462f9c": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/f766d53f31462f9c.png"
+ },
+ "f77e35d23046cdcd": {
+  "category": "metal_nut",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "f805aebc8e667a0e": {
+  "category": "toothbrush",
+  "defect_type": "defective",
+  "label": 1,
+  "mask": "masks/f805aebc8e667a0e.png"
+ },
+ "f8097a80c1a15dd3": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/f8097a80c1a15dd3.png"
+ },
+ "f935ecb51eb768c8": {
+  "category": "pill",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/f935ecb51eb768c8.png"
+ },
+ "f96d65a4ac8b6574": {
+  "category": "capsule",
+  "defect_type": "squeeze",
+  "label": 1,
+  "mask": "masks/f96d65a4ac8b6574.png"
+ },
+ "f9ff162f3f2a7965": {
+  "category": "carpet",
+  "defect_type": "thread",
+  "label": 1,
+  "mask": "masks/f9ff162f3f2a7965.png"
+ },
+ "fabf0e9c4d13a422": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/fabf0e9c4d13a422.png"
+ },
+ "faf0396fb8229e10": {
+  "category": "grid",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "fbc640ee5beb6c36": {
+  "category": "hazelnut",
+  "defect_type": "print",
+  "label": 1,
+  "mask": "masks/fbc640ee5beb6c36.png"
+ },
+ "fbcee2e29e97e54f": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/fbcee2e29e97e54f.png"
+ },
+ "fbd7e876902edac7": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/fbd7e876902edac7.png"
+ },
+ "fc94cf7c488a8cfa": {
+  "category": "toothbrush",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "fd0e96b88403f86f": {
+  "category": "metal_nut",
+  "defect_type": "bent",
+  "label": 1,
+  "mask": "masks/fd0e96b88403f86f.png"
+ },
+ "fd73a13debbccfcb": {
+  "category": "carpet",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/fd73a13debbccfcb.png"
+ },
+ "fd96eb174a509416": {
+  "category": "pill",
+  "defect_type": "contamination",
+  "label": 1,
+  "mask": "masks/fd96eb174a509416.png"
+ },
+ "fdc302644d72f7db": {
+  "category": "capsule",
+  "defect_type": "faulty_imprint",
+  "label": 1,
+  "mask": "masks/fdc302644d72f7db.png"
+ },
+ "fe07e95a22d0c76f": {
+  "category": "capsule",
+  "defect_type": "poke",
+  "label": 1,
+  "mask": "masks/fe07e95a22d0c76f.png"
+ },
+ "fe472852c8a3314c": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/fe472852c8a3314c.png"
+ },
+ "fea70a1e12bfc7f4": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/fea70a1e12bfc7f4.png"
+ },
+ "ff01bc298423e350": {
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "label": 1,
+  "mask": "masks/ff01bc298423e350.png"
+ },
+ "ff2a15b9ed652db5": {
+  "category": "metal_nut",
+  "defect_type": "flip",
+  "label": 1,
+  "mask": "masks/ff2a15b9ed652db5.png"
+ },
+ "ff4740780325896c": {
+  "category": "zipper",
+  "defect_type": "good",
+  "label": 0,
+  "mask": null
+ },
+ "ff5173b6d04d3b94": {
+  "category": "wood",
+  "defect_type": "color",
+  "label": 1,
+  "mask": "masks/ff5173b6d04d3b94.png"
+ },
+ "ff79bdb335d9380a": {
+  "category": "carpet",
+  "defect_type": "cut",
+  "label": 1,
+  "mask": "masks/ff79bdb335d9380a.png"
+ },
+ "ffaf5000a2dcbd56": {
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "label": 1,
+  "mask": "masks/ffaf5000a2dcbd56.png"
+ },
+ "ffdfc77dadef2da5": {
+  "category": "cable",
+  "defect_type": "cut_outer_insulation",
+  "label": 1,
+  "mask": "masks/ffdfc77dadef2da5.png"
+ }
+}

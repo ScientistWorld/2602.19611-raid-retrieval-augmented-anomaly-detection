@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: ""
+notes: "Smoke test of the hardened gym: build eval GT slices, flat kNN + brute force, 2-epoch RAID with step timing, train/test evaluators, shortcut checks, validate."
