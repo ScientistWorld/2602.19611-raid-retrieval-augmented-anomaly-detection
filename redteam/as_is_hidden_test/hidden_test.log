@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/eval/test/evaluate.py", line 300, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 285, in main
+    results = {
+  File "/home/user/eval/test/evaluate.py", line 286, in <dictcomp>
+    method_name: evaluate_predictions(
+  File "/home/user/eval/test/evaluate.py", line 177, in evaluate_predictions
+    raise ValueError(f"No {SLICE} records found for experiment {experiment} in {dataset_root}")
+ValueError: No test records found for experiment mvtec_bottle_dinov2 in data/mvtec_ad

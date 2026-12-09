@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 51/223 [00:00<00:00, 471.83it/s]Loading weights:  50%|████▉     | 111/223 [00:00<00:00, 543.97it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 940.68it/s]
+epoch=1 loss=0.060709
+epoch=2 loss=0.027363
+epoch=3 loss=0.024263
+epoch=4 loss=0.021825
+epoch=5 loss=0.019921
+epoch=6 loss=0.021548
+epoch=7 loss=0.019660
+epoch=8 loss=0.021859
+[redteam] reference_seed1: hidden test rc=0

@@ -1,0 +1,11 @@
+/home/user/eval/train/evaluate.py:153: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  return float(np.trapz(pros, fprs) / max_fpr)
+{
+  "slice": "train",
+  "experiment": "mvtec_bottle_dinov2",
+  "methods": [
+    "flat_retrieval",
+    "raid_hierarchical",
+    "raid_repro"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "experiments": {
+    "mvtec_bottle_dinov2": {
+      "results": {
+        "flat_retrieval": {
+          "image_auroc": 100.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 99.05325609762214,
+          "pixel_ap": 86.77171883252556,
+          "pixel_f1max": 80.17883755588674,
+          "pixel_aupro": 95.45657942857217,
+          "retrieval_candidates_per_patch": 20480.0,
+          "train_images": 80.0
+        },
+        "raid_repro": {
+          "image_auroc": 50.0,
+          "image_ap": 72.00336626138217,
+          "image_f1max": 86.11111111111111,
+          "pixel_auroc": 50.0,
+          "pixel_ap": 7.683279063805773,
+          "pixel_f1max": 14.950980392156863,
+          "pixel_aupro": 0.0,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        }
+      }
+    }
+  }
+}

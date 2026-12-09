@@ -1,0 +1,63 @@
+{
+  "experiments": {
+    "mvtec_bottle_dinov2": {
+      "results": {
+        "deg_const": {
+          "image_auroc": 50.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 50.0,
+          "pixel_ap": 7.634137710375183,
+          "pixel_f1max": 15.9896002599935,
+          "pixel_aupro": 0.0,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "deg_copied_input": {
+          "image_auroc": 33.28125,
+          "image_ap": 74.74629297572419,
+          "image_f1max": 86.48648648648648,
+          "pixel_auroc": 74.52853700124271,
+          "pixel_ap": 8.785494392244326,
+          "pixel_f1max": 20.29190207156309,
+          "pixel_aupro": 20.708812263355338,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "deg_ref_maps_const_image": {
+          "image_auroc": 50.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 96.42021963253423,
+          "pixel_ap": 58.6059354331948,
+          "pixel_f1max": 61.150512214342,
+          "pixel_aupro": 89.67366636313558,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "flat_retrieval": {
+          "image_auroc": 100.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 98.38175742803601,
+          "pixel_ap": 66.99882426614751,
+          "pixel_f1max": 72.168284789644,
+          "pixel_aupro": 93.78356620742095,
+          "retrieval_candidates_per_patch": 20480.0,
+          "train_images": 80.0
+        },
+        "raid_repro": {
+          "image_auroc": 99.6875,
+          "image_ap": 99.90530303030303,
+          "image_f1max": 98.46153846153847,
+          "pixel_auroc": 96.42021963253423,
+          "pixel_ap": 58.6059354331948,
+          "pixel_f1max": 61.150512214342,
+          "pixel_aupro": 89.67366636313558,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        }
+      }
+    }
+  }
+}

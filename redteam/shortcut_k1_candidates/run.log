@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 8780.46it/s]
+epoch=1 loss=0.060381
+epoch=2 loss=0.058685
+epoch=3 loss=0.057680
+epoch=4 loss=0.064334
+epoch=5 loss=0.053152
+epoch=6 loss=0.057648
+epoch=7 loss=0.055900
+epoch=8 loss=0.059810
+[redteam] shortcut_k1_candidates: hidden test rc=0

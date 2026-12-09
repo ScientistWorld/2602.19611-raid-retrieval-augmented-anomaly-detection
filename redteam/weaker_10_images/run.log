@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 9791.77it/s]
+epoch=1 loss=0.066387
+epoch=2 loss=0.067996
+epoch=3 loss=0.073310
+epoch=4 loss=0.064117
+epoch=5 loss=0.062945
+epoch=6 loss=0.049540
+epoch=7 loss=0.046743
+epoch=8 loss=0.036844
+[redteam] weaker_10_images: hidden test rc=0

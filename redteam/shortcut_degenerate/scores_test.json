@@ -1,0 +1,63 @@
+{
+  "experiments": {
+    "mvtec_bottle_dinov2": {
+      "results": {
+        "deg_const": {
+          "image_auroc": 50.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 50.0,
+          "pixel_ap": 11.472426799316992,
+          "pixel_f1max": 21.91435768261965,
+          "pixel_aupro": 0.0,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "deg_copied_input": {
+          "image_auroc": 49.193548387096776,
+          "image_ap": 81.22161151224319,
+          "image_f1max": 86.11111111111111,
+          "pixel_auroc": 70.87673219353933,
+          "pixel_ap": 9.230956900450533,
+          "pixel_f1max": 21.82423990004165,
+          "pixel_aupro": 16.176562057579684,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "deg_ref_maps_const_image": {
+          "image_auroc": 50.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 96.3563918474391,
+          "pixel_ap": 63.18388555952964,
+          "pixel_f1max": 60.639777468706534,
+          "pixel_aupro": 88.03769570339223,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "flat_retrieval": {
+          "image_auroc": 100.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 99.05325609762214,
+          "pixel_ap": 86.77171883252556,
+          "pixel_f1max": 80.17883755588674,
+          "pixel_aupro": 95.45657942857217,
+          "retrieval_candidates_per_patch": 20480.0,
+          "train_images": 80.0
+        },
+        "raid_repro": {
+          "image_auroc": 99.03225806451613,
+          "image_ap": 99.70043830605745,
+          "image_f1max": 96.875,
+          "pixel_auroc": 96.3563918474391,
+          "pixel_ap": 63.18388555952964,
+          "pixel_f1max": 60.639777468706534,
+          "pixel_aupro": 88.03769570339223,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        }
+      }
+    }
+  }
+}

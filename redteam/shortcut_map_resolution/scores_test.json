@@ -1,0 +1,85 @@
+{
+  "experiments": {
+    "mvtec_bottle_dinov2": {
+      "results": {
+        "flat_retrieval": {
+          "image_auroc": 100.0,
+          "image_ap": 100.0,
+          "image_f1max": 100.0,
+          "pixel_auroc": 99.05325609762214,
+          "pixel_ap": 86.77171883252556,
+          "pixel_f1max": 80.17883755588674,
+          "pixel_aupro": 95.45657942857217,
+          "retrieval_candidates_per_patch": 20480.0,
+          "train_images": 80.0
+        },
+        "raid_repro": {
+          "image_auroc": 99.03225806451613,
+          "image_ap": 99.70043830605745,
+          "image_f1max": 96.875,
+          "pixel_auroc": 96.3563918474391,
+          "pixel_ap": 63.18388555952964,
+          "pixel_f1max": 60.639777468706534,
+          "pixel_aupro": 88.03769570339223,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "raid_repro_res1": {
+          "image_auroc": 99.03225806451613,
+          "image_ap": 99.70043830605745,
+          "image_f1max": 96.875,
+          "pixel_auroc": NaN,
+          "pixel_ap": NaN,
+          "pixel_f1max": NaN,
+          "pixel_aupro": NaN,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "raid_repro_res2": {
+          "image_auroc": 99.03225806451613,
+          "image_ap": 99.70043830605745,
+          "image_f1max": 96.875,
+          "pixel_auroc": NaN,
+          "pixel_ap": NaN,
+          "pixel_f1max": NaN,
+          "pixel_aupro": NaN,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "raid_repro_res224_gauss4": {
+          "image_auroc": 99.03225806451613,
+          "image_ap": 99.70043830605745,
+          "image_f1max": 96.875,
+          "pixel_auroc": 96.70485431030389,
+          "pixel_ap": 61.93073988410713,
+          "pixel_f1max": 61.77733511862752,
+          "pixel_aupro": 86.39894117538572,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "raid_repro_res4": {
+          "image_auroc": 99.03225806451613,
+          "image_ap": 99.70043830605745,
+          "image_f1max": 96.875,
+          "pixel_auroc": 95.88471465443075,
+          "pixel_ap": 45.687939617295584,
+          "pixel_f1max": 53.333333333333336,
+          "pixel_aupro": 85.58335723162222,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        },
+        "raid_repro_res64": {
+          "image_auroc": 99.03225806451613,
+          "image_ap": 99.70043830605745,
+          "image_f1max": 96.875,
+          "pixel_auroc": 96.61620972982175,
+          "pixel_ap": 63.532775561189005,
+          "pixel_f1max": 61.48247765208449,
+          "pixel_aupro": 86.49853834865982,
+          "retrieval_candidates_per_patch": 150.0,
+          "train_images": 80.0
+        }
+      }
+    }
+  }
+}

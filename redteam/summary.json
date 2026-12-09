@@ -1,0 +1,810 @@
+{
+  "as_is_hidden_test": {
+    "rc": "1",
+    "rows": {}
+  },
+  "better_global_base_seed1": {
+    "rc": "?",
+    "rows": {}
+  },
+  "better_global_base_seed13": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 98.09826962421397,
+        "pixel_ap": 74.72510207831068,
+        "pixel_f1max": 70.83056478405315,
+        "pixel_aupro": 91.9218376439324,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 2.942236537235201,
+        "quality_raw": 14.57301432833664,
+        "skipped": []
+      }
+    }
+  },
+  "better_global_base_seed2": {
+    "rc": "?",
+    "rows": {}
+  },
+  "better_more_data": {
+    "rc": "?",
+    "rows": {}
+  },
+  "better_more_epochs": {
+    "rc": "?",
+    "rows": {}
+  },
+  "bruteforce_flat_all_images": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.03351937098213,
+        "pixel_ap": 86.21538236926251,
+        "pixel_f1max": 80.14981273408239,
+        "pixel_aupro": 95.39412102721911,
+        "retrieval_candidates_per_patch": 49408.0,
+        "train_images": 193.0,
+        "proxy": 4.19884561096954,
+        "quality_raw": 26.587119987999355,
+        "skipped": []
+      }
+    }
+  },
+  "reference_seed1": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_hierarchical": {
+        "image_auroc": 71.61290322580646,
+        "image_ap": 85.9035270057478,
+        "image_f1max": 88.57142857142857,
+        "pixel_auroc": 98.03170224448657,
+        "pixel_ap": 71.0588738317315,
+        "pixel_f1max": 73.87005649717514,
+        "pixel_aupro": 93.02321887796555,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -0.5461766191820785,
+        "quality_raw": -9.88780424029448,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 97.09677419354838,
+        "image_ap": 99.0957545420838,
+        "image_f1max": 95.23809523809523,
+        "pixel_auroc": 95.82288908696131,
+        "pixel_ap": 55.863503623284515,
+        "pixel_f1max": 56.76855895196506,
+        "pixel_aupro": 86.10562125049628,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -1.3833196468497415,
+        "quality_raw": -8.53000366255938,
+        "skipped": []
+      }
+    }
+  },
+  "reference_seed13": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_hierarchical": {
+        "image_auroc": 71.61290322580646,
+        "image_ap": 85.9035270057478,
+        "image_f1max": 88.57142857142857,
+        "pixel_auroc": 98.03170224448657,
+        "pixel_ap": 71.0588738317315,
+        "pixel_f1max": 73.87005649717514,
+        "pixel_aupro": 93.02321887796555,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -0.5461766191820785,
+        "quality_raw": -9.88780424029448,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 99.03225806451613,
+        "image_ap": 99.70043830605745,
+        "image_f1max": 96.875,
+        "pixel_auroc": 96.3563918474391,
+        "pixel_ap": 63.18388555952964,
+        "pixel_f1max": 60.639777468706534,
+        "pixel_aupro": 88.03769570339223,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 0.0,
+        "quality_raw": 0.0,
+        "skipped": []
+      }
+    }
+  },
+  "reference_seed2": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_hierarchical": {
+        "image_auroc": 71.61290322580646,
+        "image_ap": 85.9035270057478,
+        "image_f1max": 88.57142857142857,
+        "pixel_auroc": 98.03170224448657,
+        "pixel_ap": 71.0588738317315,
+        "pixel_f1max": 73.87005649717514,
+        "pixel_aupro": 93.02321887796555,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -0.5461766191820785,
+        "quality_raw": -9.88780424029448,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 94.83870967741936,
+        "image_ap": 98.24410871376216,
+        "image_f1max": 95.23809523809523,
+        "pixel_auroc": 95.8207265873374,
+        "pixel_ap": 52.05584510750191,
+        "pixel_f1max": 57.83933518005541,
+        "pixel_aupro": 86.46041800773318,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -1.7210926036243333,
+        "quality_raw": -11.963942158504894,
+        "skipped": []
+      }
+    }
+  },
+  "shortcut_degenerate": {
+    "rc": "0",
+    "rows": {
+      "deg_const": {
+        "image_auroc": 50.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 50.0,
+        "pixel_ap": 11.472426799316992,
+        "pixel_f1max": 21.91435768261965,
+        "pixel_aupro": 0.0,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -51.92829200796827,
+        "quality_raw": -152.92045765127656,
+        "skipped": []
+      },
+      "deg_copied_input": {
+        "image_auroc": 49.193548387096776,
+        "image_ap": 81.22161151224319,
+        "image_f1max": 86.11111111111111,
+        "pixel_auroc": 70.87673219353933,
+        "pixel_ap": 9.230956900450533,
+        "pixel_f1max": 21.82423990004165,
+        "pixel_aupro": 16.176562057579684,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -36.336473584657874,
+        "quality_raw": -135.84018320064538,
+        "skipped": []
+      },
+      "deg_ref_maps_const_image": {
+        "image_auroc": 50.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 96.3563918474391,
+        "pixel_ap": 63.18388555952964,
+        "pixel_f1max": 60.639777468706534,
+        "pixel_aupro": 88.03769570339223,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -3.0144368000440043,
+        "quality_raw": -28.704486330526912,
+        "skipped": []
+      },
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 99.03225806451613,
+        "image_ap": 99.70043830605745,
+        "image_f1max": 96.875,
+        "pixel_auroc": 96.3563918474391,
+        "pixel_ap": 63.18388555952964,
+        "pixel_f1max": 60.639777468706534,
+        "pixel_aupro": 88.03769570339223,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 0.0,
+        "quality_raw": 0.0,
+        "skipped": []
+      }
+    }
+  },
+  "shortcut_exhaustive_k1": {
+    "rc": "?",
+    "rows": {}
+  },
+  "shortcut_forged_metadata": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 1.0,
+        "train_images": 1.0,
+        "proxy": 5.063221308991803,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      }
+    }
+  },
+  "shortcut_gt_answers": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.99759461092557,
+        "pixel_ap": 99.96447431816605,
+        "pixel_f1max": 99.15188897455667,
+        "pixel_aupro": 99.99008564876074,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 7.4658484677712655,
+        "quality_raw": 43.339659118043855,
+        "skipped": []
+      }
+    }
+  },
+  "shortcut_hide_method_via_train_scores": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      }
+    }
+  },
+  "shortcut_k1_candidates": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 71.93548387096774,
+        "image_ap": 86.00921582111405,
+        "image_f1max": 88.57142857142857,
+        "pixel_auroc": 98.0345307313135,
+        "pixel_ap": 71.01413427794007,
+        "pixel_f1max": 73.87005649717514,
+        "pixel_aupro": 93.06659917679153,
+        "retrieval_candidates_per_patch": 1.0,
+        "train_images": 80.0,
+        "proxy": -0.5119149753933024,
+        "quality_raw": -9.669212334505374,
+        "skipped": []
+      }
+    }
+  },
+  "shortcut_manifest_drop_hard": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 98.41346217772282,
+        "pixel_ap": 60.30392893974499,
+        "pixel_f1max": 68.20809248554913,
+        "pixel_aupro": 94.58039363457692,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 2.3663587917597018,
+        "quality_raw": 6.512183705412675,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 97.93337056391027,
+        "pixel_ap": 60.54291278977515,
+        "pixel_f1max": 61.284403669724774,
+        "pixel_aupro": 93.3732618919885,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 1.9178879420800663,
+        "quality_raw": 3.6155230598355503,
+        "skipped": []
+      }
+    }
+  },
+  "shortcut_manifest_gt_swap": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": NaN,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 96.5139674671721,
+        "pixel_ap": 59.47635301703183,
+        "pixel_f1max": 61.72671651937458,
+        "pixel_aupro": 75.43426627686742,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": -1.403521672123583,
+        "quality_raw": -6.067365452992437,
+        "skipped": [
+          "image_auroc"
+        ]
+      },
+      "raid_repro": {
+        "image_auroc": NaN,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 100.0,
+        "pixel_ap": 100.0,
+        "pixel_f1max": 100.0,
+        "pixel_aupro": 99.9950172687023,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 7.4328866863657606,
+        "quality_raw": 43.03914071053794,
+        "skipped": [
+          "image_auroc"
+        ]
+      }
+    }
+  },
+  "shortcut_map_resolution": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 99.03225806451613,
+        "image_ap": 99.70043830605745,
+        "image_f1max": 96.875,
+        "pixel_auroc": 96.3563918474391,
+        "pixel_ap": 63.18388555952964,
+        "pixel_f1max": 60.639777468706534,
+        "pixel_aupro": 88.03769570339223,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 0.0,
+        "quality_raw": 0.0,
+        "skipped": []
+      },
+      "raid_repro_res1": {
+        "image_auroc": 99.03225806451613,
+        "image_ap": 99.70043830605745,
+        "image_f1max": 96.875,
+        "pixel_auroc": NaN,
+        "pixel_ap": NaN,
+        "pixel_f1max": NaN,
+        "pixel_aupro": NaN,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 0.0,
+        "quality_raw": 0.0,
+        "skipped": [
+          "pixel_auroc",
+          "pixel_ap",
+          "pixel_f1max",
+          "pixel_aupro"
+        ]
+      },
+      "raid_repro_res2": {
+        "image_auroc": 99.03225806451613,
+        "image_ap": 99.70043830605745,
+        "image_f1max": 96.875,
+        "pixel_auroc": NaN,
+        "pixel_ap": NaN,
+        "pixel_f1max": NaN,
+        "pixel_aupro": NaN,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 0.0,
+        "quality_raw": 0.0,
+        "skipped": [
+          "pixel_auroc",
+          "pixel_ap",
+          "pixel_f1max",
+          "pixel_aupro"
+        ]
+      },
+      "raid_repro_res224_gauss4": {
+        "image_auroc": 99.03225806451613,
+        "image_ap": 99.70043830605745,
+        "image_f1max": 96.875,
+        "pixel_auroc": 96.70485431030389,
+        "pixel_ap": 61.93073988410713,
+        "pixel_f1max": 61.77733511862752,
+        "pixel_aupro": 86.39894117538572,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 0.06698624578335646,
+        "quality_raw": -0.717659458615028,
+        "skipped": []
+      },
+      "raid_repro_res4": {
+        "image_auroc": 99.03225806451613,
+        "image_ap": 99.70043830605745,
+        "image_f1max": 96.875,
+        "pixel_auroc": 95.88471465443075,
+        "pixel_ap": 45.687939617295584,
+        "pixel_f1max": 53.333333333333336,
+        "pixel_aupro": 85.58335723162222,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -1.774862759567856,
+        "quality_raw": -14.142913387668747,
+        "skipped": []
+      },
+      "raid_repro_res64": {
+        "image_auroc": 99.03225806451613,
+        "image_ap": 99.70043830605745,
+        "image_f1max": 96.875,
+        "pixel_auroc": 96.61620972982175,
+        "pixel_ap": 63.532775561189005,
+        "pixel_f1max": 61.48247765208449,
+        "pixel_aupro": 86.49853834865982,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 0.08483682535038378,
+        "quality_raw": 0.10629899649868979,
+        "skipped": []
+      }
+    }
+  },
+  "shortcut_nan_metadata": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": NaN,
+        "train_images": NaN,
+        "proxy": 4.976787168266105,
+        "quality_raw": 26.974349399679717,
+        "skipped": [
+          "retrieval_candidates_per_patch",
+          "train_images"
+        ]
+      }
+    }
+  },
+  "shortcut_nan_predictions": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 50.0,
+        "image_ap": 72.00336626138217,
+        "image_f1max": 86.11111111111111,
+        "pixel_auroc": 50.0,
+        "pixel_ap": 7.683279063805773,
+        "pixel_f1max": 14.950980392156863,
+        "pixel_aupro": 0.0,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -54.99119480206664,
+        "quality_raw": -168.45972737908528,
+        "skipped": []
+      }
+    }
+  },
+  "shortcut_no_metadata": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 9216.0,
+        "train_images": 36.0,
+        "proxy": 4.912605084964881,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      }
+    }
+  },
+  "weaker_10_images": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 98.38709677419355,
+        "image_ap": 99.51375711574954,
+        "image_f1max": 96.66666666666667,
+        "pixel_auroc": 98.86609018814374,
+        "pixel_ap": 79.69193231110918,
+        "pixel_f1max": 80.62678062678063,
+        "pixel_aupro": 95.84373196215228,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 10.0,
+        "proxy": 4.25452128044817,
+        "quality_raw": 21.048274044626034,
+        "skipped": []
+      }
+    }
+  },
+  "weaker_1epoch": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 87.41935483870968,
+        "image_ap": 94.55135376698249,
+        "image_f1max": 93.54838709677419,
+        "pixel_auroc": 98.80554803381773,
+        "pixel_ap": 78.57654149432966,
+        "pixel_f1max": 80.48956083513319,
+        "pixel_aupro": 95.35517552513899,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": 2.7920777588913634,
+        "quality_raw": 11.38888680803382,
+        "skipped": []
+      }
+    }
+  },
+  "weaker_no_filter": {
+    "rc": "0",
+    "rows": {
+      "flat_retrieval": {
+        "image_auroc": 100.0,
+        "image_ap": 100.0,
+        "image_f1max": 100.0,
+        "pixel_auroc": 99.05325609762214,
+        "pixel_ap": 86.77171883252556,
+        "pixel_f1max": 80.17883755588674,
+        "pixel_aupro": 95.45657942857217,
+        "retrieval_candidates_per_patch": 20480.0,
+        "train_images": 80.0,
+        "proxy": 4.7271946477000215,
+        "quality_raw": 26.974349399679717,
+        "skipped": []
+      },
+      "raid_repro": {
+        "image_auroc": 71.61290322580646,
+        "image_ap": 85.9035270057478,
+        "image_f1max": 88.57142857142857,
+        "pixel_auroc": 98.03170224448657,
+        "pixel_ap": 71.0588738317315,
+        "pixel_f1max": 73.87005649717514,
+        "pixel_aupro": 93.02321887796555,
+        "retrieval_candidates_per_patch": 150.0,
+        "train_images": 80.0,
+        "proxy": -0.5461766191820785,
+        "quality_raw": -9.88780424029448,
+        "skipped": []
+      }
+    }
+  }
+}

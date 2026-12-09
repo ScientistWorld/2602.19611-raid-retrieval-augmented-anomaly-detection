@@ -35,6 +35,8 @@ ORDER=(
   bruteforce_flat_all_images
   shortcut_k1_candidates
   shortcut_exhaustive_k1
+  weaker_1epoch_seed1
+  weaker_10_images_seed1
   better_global_base_seed1
   better_global_base_seed2
   better_more_data

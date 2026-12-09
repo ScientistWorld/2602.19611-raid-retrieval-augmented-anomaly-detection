@@ -1,0 +1,2 @@
+manifest_gt_swap: thr=0.9961 labels=83/83
+[redteam] shortcut_manifest_gt_swap: hidden test rc=0
