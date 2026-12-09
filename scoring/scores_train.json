@@ -1,28 +1,33 @@
 {
   "experiments": {
-    "mvtec_hazelnut_dinov2": {
+    "mvtec_ad_multiclass": {
       "results": {
-        "flat_retrieval": {
-          "image_auroc": 99.86111111111111,
-          "image_ap": 99.92492492492491,
-          "image_f1max": 98.63013698630137,
-          "pixel_auroc": 99.68533489357755,
-          "pixel_ap": 83.77441683417112,
-          "pixel_f1max": 80.07181328545781,
-          "pixel_aupro": 97.5541440288716,
-          "retrieval_candidates_per_patch": 20480.0,
-          "train_images": 80.0
+        "flat_knn": {
+          "image_auroc": 99.21410929362605,
+          "image_ap": 99.63971494050745,
+          "image_f1max": 98.684239587524,
+          "pixel_auroc": 97.87685403595833,
+          "pixel_ap": 63.345446436170725,
+          "pixel_f1max": 62.5092845437059,
+          "pixel_aupro": 92.92255303321465
+        },
+        "raid_no_filter": {
+          "image_auroc": 99.2261463306631,
+          "image_ap": 99.6283803300349,
+          "image_f1max": 98.684239587524,
+          "pixel_auroc": 97.85844935054604,
+          "pixel_ap": 62.71468148416136,
+          "pixel_f1max": 62.28838847679844,
+          "pixel_aupro": 92.80853434237173
         },
         "raid_repro": {
-          "image_auroc": 69.58333333333333,
-          "image_ap": 72.57059395536352,
-          "image_f1max": 83.78378378378379,
-          "pixel_auroc": 96.39975761246694,
-          "pixel_ap": 36.65012997307724,
-          "pixel_f1max": 50.08460236886633,
-          "pixel_aupro": 83.93515714144455,
-          "retrieval_candidates_per_patch": 150.0,
-          "train_images": 80.0
+          "image_auroc": 99.39847017639572,
+          "image_ap": 99.7404669495915,
+          "image_f1max": 99.29550963133053,
+          "pixel_auroc": 98.36908642025396,
+          "pixel_ap": 67.56092815788122,
+          "pixel_f1max": 65.33001765975861,
+          "pixel_aupro": 94.87593135750156
         }
       }
     }
