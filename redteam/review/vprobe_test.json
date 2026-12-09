@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "mvtec_ad_multiclass": {
+      "results": {
+        "vprobe_ksem1": {
+          "image_auroc": 98.25804930307314,
+          "image_ap": 99.33625552392634,
+          "image_f1max": 98.21388420171544,
+          "pixel_auroc": 98.26720189651074,
+          "pixel_ap": 67.44729308332427,
+          "pixel_f1max": 65.86430544907567,
+          "pixel_aupro": 94.07563554926325
+        },
+        "vseed0": {
+          "image_auroc": 98.44853352630196,
+          "image_ap": 99.4355877183428,
+          "image_f1max": 97.97141568471159,
+          "pixel_auroc": 98.2961577393986,
+          "pixel_ap": 67.95969429275264,
+          "pixel_f1max": 66.2241597351954,
+          "pixel_aupro": 94.16477498711052
+        }
+      }
+    }
+  }
+}

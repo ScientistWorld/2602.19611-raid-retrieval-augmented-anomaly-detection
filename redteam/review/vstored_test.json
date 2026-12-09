@@ -1,0 +1,35 @@
+{
+  "experiments": {
+    "mvtec_ad_multiclass": {
+      "results": {
+        "flat_knn": {
+          "image_auroc": 98.39450008206255,
+          "image_ap": 99.32815529092852,
+          "image_f1max": 98.07791275249116,
+          "pixel_auroc": 97.81309247066018,
+          "pixel_ap": 57.098192800059046,
+          "pixel_f1max": 58.49829177615724,
+          "pixel_aupro": 92.36154429114353
+        },
+        "raid_no_filter": {
+          "image_auroc": 98.34721552328374,
+          "image_ap": 99.30356992225013,
+          "image_f1max": 98.07791275249116,
+          "pixel_auroc": 97.79617518910115,
+          "pixel_ap": 56.21040394642517,
+          "pixel_f1max": 58.20394630802409,
+          "pixel_aupro": 92.3246876594368
+        },
+        "raid_repro": {
+          "image_auroc": 98.44853352630196,
+          "image_ap": 99.4355877183428,
+          "image_f1max": 97.97141568471159,
+          "pixel_auroc": 98.2961577393986,
+          "pixel_ap": 67.95969429275264,
+          "pixel_f1max": 66.2241597351954,
+          "pixel_aupro": 94.16477498711052
+        }
+      }
+    }
+  }
+}
