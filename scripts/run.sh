@@ -8,8 +8,8 @@ python -c "import torch, transformers, sklearn, scipy, numpy; print('torch', tor
 nproc
 
 T0=$(date +%s)
-python -m eval.test.build_gt --source tmp/mvtec_raw
-python -m eval.train.build_gt --source tmp/mvtec_raw
+test -f eval/test/gt/labels.json || python -m eval.test.build_gt --source tmp/mvtec_raw
+test -f eval/train/gt/labels.json || python -m eval.train.build_gt --source tmp/mvtec_raw
 python - <<'PY'
 import json
 m = json.load(open("data/mvtec_ad/manifest.json"))
@@ -28,11 +28,11 @@ PY
 echo "[time] gt $(( $(date +%s) - T0 ))s"
 
 T0=$(date +%s)
-bash scripts/baseline.sh 2>&1 | tail -3
+test -f outputs/flat_knn/predictions.jsonl || bash scripts/baseline.sh 2>&1 | tail -3
 echo "[time] flat_knn $(( $(date +%s) - T0 ))s"
 
 T0=$(date +%s)
-python -m baseline.flat_knn --templates 0 --output-dir tmp/smoke_outputs/flat_knn_all 2>&1 | tail -3
+test -f tmp/smoke_outputs/flat_knn_all/predictions.jsonl || python -m baseline.flat_knn --templates 0 --output-dir tmp/smoke_outputs/flat_knn_all 2>&1 | tail -3
 echo "[time] flat_knn_all (brute force) $(( $(date +%s) - T0 ))s"
 
 T0=$(date +%s)
