@@ -5,11 +5,14 @@
 # all through both evaluators. Every training run resumes from its checkpoint.
 set -euo pipefail
 cd /home/user
+# keep CPU threads low: the job gets few CPUs and an overloaded node loses its worker heartbeat
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} MKL_NUM_THREADS=${MKL_NUM_THREADS:-2} OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-2}
 mkdir -p logs tmp/variants tmp/shortcuts redteam/hardening/results
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 NGPU=$(python -c "import torch; print(torch.cuda.device_count())")
 D0=cuda:0; D1=cuda:0; [ "$NGPU" -ge 2 ] && D1=cuda:1
 echo "gpus visible: $NGPU -> $D0 / $D1"
+ls checkpoints/*/DONE 2>/dev/null || true
 
 test -f outputs/flat_knn/predictions.jsonl || bash scripts/baseline.sh 2>&1 | grep -v Loading
 test -f tmp/variants/flat_knn_all/predictions.jsonl || \

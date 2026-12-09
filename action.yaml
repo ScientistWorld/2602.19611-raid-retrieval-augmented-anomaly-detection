@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 2
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Main hardening job: reference RAID at paper settings (100 epochs, seed 0) + seeds 1/2 + leave-self-out variant (2 runs per GPU, resumable), seed ensembles, brute force, shortcuts through both evaluators, validate."
+notes: "Evaluation-only rerun: all four 100-epoch RAID runs finished (DONE markers) before the previous job hung on a duplicate hive attempt; run.sh skips training and runs both evaluators on reference, variants, ensembles and shortcuts."
