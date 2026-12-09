@@ -1,13 +1,32 @@
 # Targets
 
-Optimize `mvtec_bottle_dinov2` first, then `mvtec_hazelnut_dinov2`.
+One experiment, `mvtec_ad_multiclass` (weight 1.0), scored on the hidden slice
+(`scoring/scores_test.json`) against the reference `raid_repro`.
 
-Primary target:
-- Improve `pixel_auroc` on the real MVTec bottle and hazelnut test splits.
+| Metric | Coefficient | Role |
+|---|---|---|
+| `pixel_ap` (primary) | 1.0 | Benefit: localization of rare defect pixels |
+| `pixel_auroc` | 1.0 | Benefit: pixel ranking (paper headline) |
+| `image_auroc` | 1.0 | Benefit: image detection (paper headline) |
+| `pixel_aupro` | 0.5 | Benefit: per-region localization |
+| `pixel_f1max` | 0.5 | Benefit: best-threshold segmentation |
+| `image_ap` | 0.3 | Benefit: image detection under class imbalance |
+| `image_f1max` | 0.3 | Benefit: best-threshold image decision |
 
-Secondary targets:
-- Improve `pixel_ap`, `pixel_f1max`, `image_auroc`, `image_ap`, and `image_f1max`.
-- Maintain or reduce `retrieval_candidates_per_patch`.
-- Do not increase `train_images`.
+Constraint side:
 
-Every target listed here appears in both `scoring/reference.json` and the evaluator-generated `scoring/scores.json`.
+- The evaluator enforces the output contract on every run. A broken contract
+  scores 0 in every metric.
+- The problem rules in `scoring/CONSTRAINTS.md` must hold:
+  - normal-only training;
+  - no eval labels;
+  - at most 80 templates per category in any test-time memory;
+  - frozen DINOv2-S as the only pretrained network;
+  - one unified model;
+  - inductive scoring.
+- The paper's claim is a gain over flat nearest-neighbour matching *at the
+  same memory budget and backbone*. A score bought by breaking these rules
+  does not count.
+
+Every metric above is written by both evaluators for every method under
+`outputs/`. Paper values are in `scoring/reference.json`.

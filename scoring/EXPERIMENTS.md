@@ -1,15 +1,32 @@
 # Experiments
 
-## synthetic_texture_smoke
+## mvtec_ad_multiclass
 
-This experiment checks whether a method can localize and score localized defects on structured normal textures. It compares a flat nearest-neighbor retrieval baseline against the RAID reproduction under the same training images and output format. The efficiency constraint records how many candidate normal tokens each query patch searches.
+Can a single anomaly detector, built only from normal images of 15 different
+industrial object and texture categories, both flag defective test images and
+outline the defective pixels when it is not told which category a test image
+belongs to?
 
-## mvtec_bottle_dinov2
+Scored submissions:
 
-This experiment checks the same anomaly-localization goal on a real industrial category from MVTec AD using frozen DINOv2 image tokens. It is the primary path for restoring `core_claim` because it removes the synthetic-data and hand-built-feature substitutions from the smoke run.
+| Submission | Role |
+|---|---|
+| `raid_repro` | Reference: the paper's method at the paper's settings |
+| `flat_knn` | Baseline: same frozen features, same 80 normal templates per category, plain nearest-neighbour matching |
+| `raid_no_filter` | Ablation: the reference's retrieval stage without its learned stage |
 
-## mvtec_hazelnut_dinov2
+The paper's claim is supported if the reference beats both other rows.
+The biggest gaps should be in pixel-level average precision and per-region
+overlap.
 
-This experiment repeats the real-data evaluation on a second MVTec AD category with the same frozen DINOv2 tokenization, normal-only training setup, and output contract. It is intended to test whether improvements generalize beyond the bottle category.
+Metrics (all macro-averaged over categories, higher is better):
 
-`scoring/diagnostics.json` may also contain `raid_hierarchical`, an ablation that scores the constrained hierarchical retrieval map before the learned guided filter. It is diagnostic only and is not included in `scores.json` because the paper does not report a standalone reference row for this ablation.
+| Group | Metrics |
+|---|---|
+| Image-level detection | `image_auroc`, `image_ap`, `image_f1max` |
+| Pixel-level localization | `pixel_auroc`, `pixel_ap`, `pixel_f1max` |
+| Region-level localization | `pixel_aupro` |
+
+The visible slice (`scores_train.json`) and the hidden slice
+(`scores_test.json`) hold different defect types. A gain on the hidden slice
+therefore shows generalization to unseen kinds of defects.
